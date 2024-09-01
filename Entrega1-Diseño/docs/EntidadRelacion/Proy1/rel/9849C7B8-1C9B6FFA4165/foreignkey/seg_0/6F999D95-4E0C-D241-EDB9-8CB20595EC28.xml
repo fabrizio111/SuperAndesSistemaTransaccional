@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="6F999D95-4E0C-D241-EDB9-8CB20595EC28" containerWithKeyObject="79A64F7C-20DC-B98F-97A2-02014BE3DD9F" localFKIndex="12874E15-6C89-5EA3-F3FF-A595935E712B" name="RecepcionesProductos_OrdenesDeCompras_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>D6FD97C4-F30D-5C1A-7422-49E46736235C</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<referredTableLongName>OrdenesDeCompras</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>63218C4F-7828-7537-13EB-6602857CB120</referredTableID>
+<keyObject>789931CF-A998-2C0D-86DB-A5588CE9CBE0</keyObject>
+<referredKeyID>789931CF-A998-2C0D-86DB-A5588CE9CBE0</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>IDOrdenCompra</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

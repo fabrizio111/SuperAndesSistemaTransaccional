@@ -1,0 +1,164 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="93B17E74-6D33-1E95-2F18-CD3F889B95B1" name="Productos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>396571C2-0353-2A3F-2981-EE49C42C8A26</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Nombre" id="FECA59E9-D872-E2FC-3C4F-B3231205621A">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>BD09632F-1CFF-61AA-CC62-391A9039C237</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80 CHAR</dataTypeSize>
+<ownDataTypeParameters>80 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CostoBodega" id="0EE2E35B-4CCF-2F05-B9C3-94FB9A829474">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>DD4991E4-F100-9F8A-71A5-C6EC3FD49FC2</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PrecioUnitario" id="044880B1-8AF4-4951-A34C-ADA5A394B74F">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>B881EF18-3E6E-53F8-A8EC-D0142834346A</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Presentacion" id="463B1B2C-BA69-A7FE-724F-9956CD3188D6">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>8055C2D1-7750-FEBA-5CDB-3F4E3C926D45</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80 CHAR</dataTypeSize>
+<ownDataTypeParameters>80 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Cantidad" id="1A640AE6-6E6E-5151-ECCC-91F912299848">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>338051D1-54C0-4415-7F3B-78ED37F26B71</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="UnidadMedida" id="627E0C5A-B18B-D4D2-85EC-374E755FD9CB">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>552883EE-084E-0D75-85EC-7C17C42ED997</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2 CHAR</dataTypeSize>
+<ownDataTypeParameters>2 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="EspecificacionEmp" id="EEC6875A-7862-3EF1-0D18-0231300BC8B0">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>0C2FA069-A7DB-B947-F20E-24C9BC06DD08</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 CHAR</dataTypeSize>
+<ownDataTypeParameters>15 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FechaExpiracion" id="9DC508BF-9FCC-74CA-5779-DF58F72C18DA">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>001D8CE0-8C3A-7555-8068-8DC1DB9C34A6</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CodigoBarras" id="F34DF9E9-195C-103B-8398-CEBC7DFDED68">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>44C9789F-0DBC-1D95-0359-2B8B25A42197</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Categorias_CodigoCategorias" id="CB56CF2B-F341-9628-FE9D-227B5AC51D2E">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>E66A3C06-11D6-3368-03AF-CA696354BD4D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="904047D6-9C86-94D4-F010-08C13F8CE069" referredColumn="30CAA3B8-71F2-3CCE-779C-CA3B4E7D8C28"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A553B790-55F1-3DEF-73FD-B5A3025D2828" name="Productos_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>24E58D0F-E62F-7911-A541-CCF6C75EDB2D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F34DF9E9-195C-103B-8398-CEBC7DFDED68"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6047CC17-BF72-53FA-0E1E-CE17CC7A72E3" name="Productos_Categorias_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>190275F0-3FE5-13DB-3DD2-12C8B736DD12</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CB56CF2B-F341-9628-FE9D-227B5AC51D2E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

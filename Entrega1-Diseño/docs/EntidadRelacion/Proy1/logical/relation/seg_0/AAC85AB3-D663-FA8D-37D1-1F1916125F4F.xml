@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Ubicacion" directorySegmentName="seg_0" id="AAC85AB3-D663-FA8D-37D1-1F1916125F4F">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 13:37:36 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<targetPk>C86BE01B-9CF5-C451-1C20-CF3477485736</targetPk>
+<identifying>false</identifying>
+<nameOnSource>en</nameOnSource>
+<nameOnTarget>tiene</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>43B644E1-B458-4640-D20A-8AB841229093</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>52DE7E57-29B0-7332-3527-5444F663EE5C</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

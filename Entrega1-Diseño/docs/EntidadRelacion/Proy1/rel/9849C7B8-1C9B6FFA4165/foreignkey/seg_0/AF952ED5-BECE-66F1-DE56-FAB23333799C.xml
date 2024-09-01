@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="AF952ED5-BECE-66F1-DE56-FAB23333799C" containerWithKeyObject="DA393CBE-EE2E-94C4-45E4-3C782D863669" localFKIndex="9C6167C4-F9F1-D40A-53BA-21D249F7AF2B" name="NoPerecederos_Categorias_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>1C1FB64F-C09B-6A40-9BCE-48E4A8183DBC</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<referredTableLongName>Categorias</referredTableLongName>
+<arc>E624D873-85CF-F61B-181D-5C75991C6A3A</arc>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>42E5D110-EDEE-8542-ED1E-253A72E75BCB</referredTableID>
+<keyObject>01E7B3DA-D678-D1C6-A16A-AB5BBA8261C5</keyObject>
+<referredKeyID>01E7B3DA-D678-D1C6-A16A-AB5BBA8261C5</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>CodigoCategorias</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

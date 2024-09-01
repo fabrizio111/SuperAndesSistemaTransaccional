@@ -1,0 +1,112 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="79A64F7C-20DC-B98F-97A2-02014BE3DD9F" name="RecepcionesProductos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>33250A1A-8730-7826-53DE-17531567B861</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="IDRecepcion" id="B3FC9E8A-C602-1EA7-6652-03F6CA6D7F41">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>637EDB81-A7EC-792A-9B5E-93AB93097029</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Fecha" id="B3604B61-912C-8051-EE6E-4D058BE9EA7A">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>19B9FA89-7A20-82C2-49B8-8B45B62D3DF8</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Bodegas_IDBodega" id="C12EAE8C-F91A-7EED-6DA2-D979EB7882E5">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>063FFCA4-74B1-CA66-839C-461B2676C75E</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6FF541CF-F357-E038-D8D1-D5557E0A1437" referredColumn="7510D143-4073-6A32-E8E3-08340E908411"/>
+</associations>
+</Column>
+<Column name="OrdenesDeCompras_IDOrdenCompra" id="330A2EFD-DF0B-BE6D-1FFC-596CFB8A73DE">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>58E0BF15-38D9-8CA0-E0ED-33399E9C0BFB</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6F999D95-4E0C-D241-EDB9-8CB20595EC28" referredColumn="09863A3B-F4DE-5C8B-B551-CCA55581E77A"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B040DDF0-D53E-DDD0-532C-4947B87B07E7" name="RecepcionesProductos_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>BB465413-01A9-C0A8-BEB0-72638267561C</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B3FC9E8A-C602-1EA7-6652-03F6CA6D7F41"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="54A1B753-454F-8A4E-8C1A-ABC7A70BB3DE" name="RecepcionesProductos__IDX">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<relationGeneratorID>D6FD97C4-F30D-5C1A-7422-49E46736235C</relationGeneratorID>
+<indexColumnUsage>
+<colUsage columnID="330A2EFD-DF0B-BE6D-1FFC-596CFB8A73DE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="74AED47A-3199-63C3-9624-153D9F3CC2E8" name="RecepcionesProductos_Bodegas_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>3B8ABAA6-3860-B544-6196-88C46804867F</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C12EAE8C-F91A-7EED-6DA2-D979EB7882E5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="12874E15-6C89-5EA3-F3FF-A595935E712B" name="RecepcionesProductos_OrdenesDeCompras_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>D6FD97C4-F30D-5C1A-7422-49E46736235C</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="330A2EFD-DF0B-BE6D-1FFC-596CFB8A73DE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

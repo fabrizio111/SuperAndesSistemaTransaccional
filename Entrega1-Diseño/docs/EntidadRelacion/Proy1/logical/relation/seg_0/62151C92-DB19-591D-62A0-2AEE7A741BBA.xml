@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Almacenamiento" directorySegmentName="seg_0" id="62151C92-DB19-591D-62A0-2AEE7A741BBA">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 13:59:24 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<sourcePk>482D574D-D543-8FCD-701F-3701CE45EACB</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>tiene</nameOnSource>
+<nameOnTarget>asociado a</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>43B644E1-B458-4640-D20A-8AB841229093</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>A3D307EF-58FF-F946-463E-861D3CAAE238</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

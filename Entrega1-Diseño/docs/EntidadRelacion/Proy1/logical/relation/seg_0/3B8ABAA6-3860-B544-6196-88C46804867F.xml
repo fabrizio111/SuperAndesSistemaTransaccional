@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="RecepcionProd" directorySegmentName="seg_0" id="3B8ABAA6-3860-B544-6196-88C46804867F">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 15:58:07 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<sourcePk>82CF4B82-184D-FAE7-15C8-9F47B1303434</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>tiene</nameOnSource>
+<nameOnTarget>asociado a</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>A3D307EF-58FF-F946-463E-861D3CAAE238</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>33250A1A-8730-7826-53DE-17531567B861</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

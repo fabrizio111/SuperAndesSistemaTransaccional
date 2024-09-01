@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="33250A1A-8730-7826-53DE-17531567B861" name="RecepcionesProductos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:42:36 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Fecha" id="19B9FA89-7A20-82C2-49B8-8B45B62D3DF8">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:42:48 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="IDBodega" id="063FFCA4-74B1-CA66-839C-461B2676C75E">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 16:01:26 UTC</createdTime>
+<generatorID>3B8ABAA6-3860-B544-6196-88C46804867F</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<referedAttribute>A76F7D4B-3592-75EB-6A1D-A2515D5F1F12</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="IDOrdenCompra" id="58E0BF15-38D9-8CA0-E0ED-33399E9C0BFB">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-31 23:06:40 UTC</createdTime>
+<generatorID>D6FD97C4-F30D-5C1A-7422-49E46736235C</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<referedAttribute>51DE93EF-1F65-AF59-FA0B-37DC969F0DB6</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="BB465413-01A9-C0A8-BEB0-72638267561C" name="RecepcionesProductos PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:43:58 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>063FFCA4-74B1-CA66-839C-461B2676C75E</attributeRef>
+<attributeRef>58E0BF15-38D9-8CA0-E0ED-33399E9C0BFB</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,41 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D6FC281F-1059-6715-5933-DDBF78E63666" name="NoPerecederos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 13:32:41 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<hierarchicalParent>0AAAEE1D-AAC5-2D05-3A70-C61EF7129C76</hierarchicalParent>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Tipo" id="9B779BD4-DCCE-F000-2028-D435CE4A0899">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 13:33:08 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<constraintName>EnumeracionTipos</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>0</use>
+<listOfValues>
+<valueDef value="Aseo" description=""/>
+<valueDef value="Congelados" description=""/>
+<valueDef value="Electrodomesticos" description=""/>
+<valueDef value="Herramientas" description=""/>
+<valueDef value="Muebles" description=""/>
+<valueDef value="Prendas de Vestir" description=""/>
+</listOfValues>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

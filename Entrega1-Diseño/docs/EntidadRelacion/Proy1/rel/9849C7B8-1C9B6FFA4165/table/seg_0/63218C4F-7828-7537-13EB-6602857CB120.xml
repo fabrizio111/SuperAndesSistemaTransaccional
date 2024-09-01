@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="63218C4F-7828-7537-13EB-6602857CB120" name="OrdenesDeCompras">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>457107D9-2134-8CE6-F67A-2B3FC810CD0C</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="IDOrdenCompra" id="09863A3B-F4DE-5C8B-B551-CCA55581E77A">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>51DE93EF-1F65-AF59-FA0B-37DC969F0DB6</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FechaEsperada" id="38088904-4BC2-DD6B-1A3B-49D393ACA700">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>CD7BB494-C3E2-1FA9-0CB3-DBAF35199E65</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Estado" id="D46EFEB7-1996-6698-0AC3-60D18239ED73">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>F1E6CDAF-81AE-5BF9-C885-702187D3F8A3</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<constraintName>EstadosPosibles</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>0</use>
+<dataTypeSize>10 CHAR</dataTypeSize>
+<listOfValues>
+<valueDef value="Anulado" description=""/>
+<valueDef value="Entregado" description=""/>
+<valueDef value="Vigente" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Sucursales_IDSucursal" id="7FEE79D1-A584-3E82-88EB-95BE2E166390">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>0D6A84E8-4B93-406E-78F6-E0903752810E</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="DB5F6419-8F4E-EDE1-7442-408CEE209255" referredColumn="E9D24C9C-2B23-C1A9-38A4-5FA9F31CD7F9"/>
+</associations>
+</Column>
+<Column name="Proveedores_NIT" id="64E3325B-9993-5738-5370-D7DBFBD40D20">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>1F6A254F-2C50-BC61-5DD6-DFA3C38FE5AF</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AC4DE519-87D7-6BC6-2F8D-9B37E58203BB" referredColumn="58AEA1C4-BAF5-DD3C-F9F0-9A587F4FD71F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="789931CF-A998-2C0D-86DB-A5588CE9CBE0" name="OrdenesDeCompras_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>51E7CD5D-7FF2-E97E-8DC6-E49A3B2E25C7</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="09863A3B-F4DE-5C8B-B551-CCA55581E77A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A925301C-EF2E-F141-EEF4-BD357A3AAD50" name="OrdenesDeCompras_Sucursales_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>681E43BC-BF6D-C32B-850F-EFF8B2D5A715</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7FEE79D1-A584-3E82-88EB-95BE2E166390"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F8D03359-0676-B900-2A00-E7F0D2B53831" name="OrdenesDeCompras_Proveedores_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>5D5140B8-CC2A-1092-211E-B6F97D8E0EAB</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="64E3325B-9993-5738-5370-D7DBFBD40D20"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

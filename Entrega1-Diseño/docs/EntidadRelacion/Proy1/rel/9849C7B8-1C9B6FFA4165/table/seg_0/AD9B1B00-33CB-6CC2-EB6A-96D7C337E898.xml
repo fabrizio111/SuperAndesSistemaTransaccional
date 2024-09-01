@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AD9B1B00-33CB-6CC2-EB6A-96D7C337E898" name="Relation_7">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Productos_CodigoBarras" id="94202B85-8DA1-3D21-7902-B705C0FB00BA">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4ECB9D4A-9884-DE24-A534-B078DE0D1EBD" referredColumn="F34DF9E9-195C-103B-8398-CEBC7DFDED68"/>
+</associations>
+</Column>
+<Column name="Proveedores_NIT" id="2743BEC4-554C-02D8-A802-8DFD8E712901">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6FC49DB7-371C-E7F7-DBF5-F3A2D179276C" referredColumn="58AEA1C4-BAF5-DD3C-F9F0-9A587F4FD71F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="E81C7397-D41D-5263-1D90-DE8BB29C33B8" name="Relation_7_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="94202B85-8DA1-3D21-7902-B705C0FB00BA"/>
+<colUsage columnID="2743BEC4-554C-02D8-A802-8DFD8E712901"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="4D3B85DC-5176-C7FB-E778-3B1EDB71C8FF" name="Relation_7_Productos_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>C4A93BEA-16C9-00EC-913B-05D4AD0D6158</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="94202B85-8DA1-3D21-7902-B705C0FB00BA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="92864A66-CEF2-77FD-1E67-D5EF2531F849" name="Relation_7_Proveedores_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>C4A93BEA-16C9-00EC-913B-05D4AD0D6158</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2743BEC4-554C-02D8-A802-8DFD8E712901"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
