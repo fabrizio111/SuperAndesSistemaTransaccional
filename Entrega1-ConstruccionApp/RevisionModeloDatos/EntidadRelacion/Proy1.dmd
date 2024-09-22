@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="Proy1" id="633B6920-8F14-0C5C-38B6-DAAD255BD8AC" version="3.5">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 13:22:48 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>633B6920-8F14-0C5C-38B6-DAAD255BD8AC</designId>
+</OSDM_Design>

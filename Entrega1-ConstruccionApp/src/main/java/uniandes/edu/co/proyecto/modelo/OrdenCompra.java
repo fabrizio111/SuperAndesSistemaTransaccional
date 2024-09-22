@@ -1,0 +1,100 @@
+package uniandes.edu.co.proyecto.modelo;
+
+import java.util.Date;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ordenes_compra")
+public class OrdenCompra {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id_orden_compra;
+    private Date fecha_creacion;
+    private Date fecha_entrega;
+
+    @Enumerated(EnumType.STRING)
+    private Enumeraciones.EstadosOrden estado;
+
+    @ManyToOne
+    @JoinColumn(name = "sucursal_asociada", referencedColumnName = "idSucursal")
+    private Sucursal sucursal_asociada;
+
+    @ManyToOne
+    @JoinColumn(name = "proveedor_asociado", referencedColumnName = "NIT")
+    private Proveedor proveedor_asociado;
+
+    public OrdenCompra() {
+        ;
+    }
+
+    public OrdenCompra(int id_orden_compra, Date fecha_creacion, Date fecha_entrega, Enumeraciones.EstadosOrden estado,
+            Sucursal sucursal_asociada, Proveedor proveedor_asociado) {
+        this.id_orden_compra = id_orden_compra;
+        this.fecha_creacion = fecha_creacion;
+        this.fecha_entrega = fecha_entrega;
+        this.estado = estado;
+        this.sucursal_asociada = sucursal_asociada;
+        this.proveedor_asociado = proveedor_asociado;
+    }
+
+    
+    public void setId_orden_compra(int id_orden_compra) {
+        this.id_orden_compra = id_orden_compra;
+    }
+
+    public Date getFecha_creacion() {
+        return fecha_creacion;
+    }
+
+    public void setFecha_creacion(Date fecha_creacion) {
+        this.fecha_creacion = fecha_creacion;
+    }
+
+    public Date getFecha_entrega() {
+        return fecha_entrega;
+    }
+
+    public void setFecha_entrega(Date fecha_entrega) {
+        this.fecha_entrega = fecha_entrega;
+    }
+
+    public Enumeraciones.EstadosOrden getEstado() {
+        return estado;
+    }
+
+    public void setEstado(Enumeraciones.EstadosOrden estado) {
+        this.estado = estado;
+    }
+
+    public Sucursal getSucursal_asociada() {
+        return sucursal_asociada;
+    }
+
+    public void setSucursal_asociada(Sucursal sucursal_asociada) {
+        this.sucursal_asociada = sucursal_asociada;
+    }
+
+    public Proveedor getProveedor_asociado() {
+        return proveedor_asociado;
+    }
+
+    public void setProveedor_asociado(Proveedor proveedor_asociado) {
+        this.proveedor_asociado = proveedor_asociado;
+    }
+
+    public int getId_orden_compra() {
+        return id_orden_compra;
+    }
+
+}
+
