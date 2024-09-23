@@ -12,14 +12,17 @@ public class Proveedor {
     private int NIT;
     private String nombre;
     private String direccion;
+    private String telefonoContacto;
 
-    public Proveedor(int NIT, String nombre, String direccion) {
+    public Proveedor(int NIT, String nombre, String direccion, String telefonoContacto) {
         this.nombre = nombre;
         this.direccion = direccion;
+        this.telefonoContacto = telefonoContacto;
     }
 
-    public Proveedor()
-    {;}
+    public Proveedor() {
+        ;
+    }
 
     public int getNIT() {
         return NIT;
@@ -43,6 +46,14 @@ public class Proveedor {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public String getTelefonoContacto() {
+        return telefonoContacto;
+    }
+
+    public void setTelefonoContacto(String telefonoContacto) {
+        this.telefonoContacto = telefonoContacto;
     }
 
 }

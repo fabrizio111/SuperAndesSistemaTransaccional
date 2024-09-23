@@ -18,25 +18,33 @@ public class Producto {
     private String nombre;
     private float costoBodega;
     private float precioUnitario;
+    private String presentacion;
+    private String especificacionEmpaque;
     private String espacioOcupado;
     private String pesoOcupado;
     private String fechaExpiracion;
+
     @ManyToOne
     @JoinColumn(name = "codigo_categoria", referencedColumnName = "Codigo")
     private Categoria categoria;
 
-    public Producto(String codigoBarras, String nombre, float costoBodega, float precioUnitario, String espacioOcupado, String pesoOcupado, String fechaExpiracion, Categoria categoria) {
+    public Producto(String codigoBarras, String nombre, float costoBodega, float precioUnitario, String presentacion,
+            String especificacionEmpaque, String espacioOcupado,
+            String pesoOcupado, String fechaExpiracion, Categoria categoria) {
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
+        this.presentacion = presentacion;
+        this.especificacionEmpaque = especificacionEmpaque;
         this.espacioOcupado = espacioOcupado;
         this.pesoOcupado = pesoOcupado;
         this.fechaExpiracion = fechaExpiracion;
         this.categoria = categoria;
     }
 
-    public Producto()
-    {;}
+    public Producto() {
+        ;
+    }
 
     public String getCodigoBarras() {
         return codigoBarras;
@@ -68,6 +76,22 @@ public class Producto {
 
     public void setPrecioUnitario(float precioUnitario) {
         this.precioUnitario = precioUnitario;
+    }
+
+    public String getPresentacion() {
+        return presentacion;
+    }
+
+    public void setPresentacion(String presentacion) {
+        this.presentacion = presentacion;
+    }
+
+    public String getEspecificacionEmpaque() {
+        return especificacionEmpaque;
+    }
+
+    public void setEspecificacionEmpaque(String especificacionEmpaque) {
+        this.especificacionEmpaque = especificacionEmpaque;
     }
 
     public String getEspacioOcupado() {
