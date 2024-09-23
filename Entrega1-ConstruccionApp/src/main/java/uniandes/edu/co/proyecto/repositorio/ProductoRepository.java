@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.modelo.Producto;
 
 public interface ProductoRepository extends JpaRepository<Producto, String> {
@@ -21,22 +22,22 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Modifying
         @Transactional
         @Query(value = "INSERT INTO productos (codigoBarras, nombre, costoBodega, precioUnitario, presentacion, especificacionEmpaque, espacioOcupado, pesoOcupado, fechaExpiracion, categoria) VALUES (:codigoBarras, :nombre, :costoBodega, :precioUnitario, :presentacion, :especificacionEmpaque, :espacioOcupado, :pesoOcupado, :fechaExpiracion, :categoria)", nativeQuery = true)
-        void insertProducto(@Param("codigoBarras") String codigoBarras, @Param("nombre") String nombre,
-                        @Param("costoBodega") float costoBodega, @Param("precioUnitario") float precioUnitario,
+        void insertProducto(@Param("nombre") String nombre,
+                        @Param("costoBodega") double costoBodega, @Param("precioUnitario") double precioUnitario,
                         @Param("presentacion") String presentacion,
                         @Param("especificacionEmpaque") String especificacionEmpaque,
                         @Param("espacioOcupado") String espacioOcupado, @Param("pesoOcupado") String pesoOcupado,
-                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") String categoria);
+                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
 
         @Modifying
         @Transactional
         @Query(value = "UPDATE productos SET nombre = :nombre, costoBodega = :costoBodega, precioUnitario = :precioUnitario, presentacion = :presentacion, especificacionEmpaque = :especificacionEmpaque, espacioOcupado = :espacioOcupado, pesoOcupado = :pesoOcupado, fechaExpiracion = :fechaExpiracion, categoria = :categoria WHERE codigoBarras = :codigoBarras", nativeQuery = true)
         void actualizarProducto(@Param("codigoBarras") String codigoBarras, @Param("nombre") String nombre,
-                        @Param("costoBodega") float costoBodega, @Param("precioUnitario") float precioUnitario,
+                        @Param("costoBodega") double d, @Param("precioUnitario") double e,
                         @Param("presentacion") String presentacion,
                         @Param("especificacionEmpaque") String especificacionEmpaque,
                         @Param("espacioOcupado") String espacioOcupado, @Param("pesoOcupado") String pesoOcupado,
-                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") String categoria);
+                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
 
         @Modifying
         @Transactional

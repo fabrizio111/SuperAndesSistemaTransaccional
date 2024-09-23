@@ -9,14 +9,17 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
+import uniandes.edu.co.proyecto.modelo.Producto;
+import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.CiudadRepository;
+import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 
 @SpringBootApplication
 public class ProyectoApplication implements CommandLineRunner {
 
 	@Autowired
-	private SucursalRepository sucursalRepository;
+	private ProductoRepository productoRepository;
 
 	// @Autowired
 	// private CiudadRepository ciudadRepository;
@@ -41,10 +44,10 @@ public class ProyectoApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... arg) {
-		Collection<Sucursal> sucursales = sucursalRepository.darSucursales();
+		Collection<Producto> productos = productoRepository.darProductos();
 		{
-			for (Sucursal sucursal : sucursales) {
-				System.out.println(sucursal.getNombre());
+			for (Producto producto : productos) {
+				System.out.println(producto.getNombre());
 			}
 		}
 	}
