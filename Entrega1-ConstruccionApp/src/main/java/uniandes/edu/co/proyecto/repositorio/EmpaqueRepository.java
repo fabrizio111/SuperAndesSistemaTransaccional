@@ -9,10 +9,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import uniandes.edu.co.proyecto.modelo.Empaque;
-import uniandes.edu.co.proyecto.modelo.EmpaquePK;
 
 //Revisar si si es con EmpaquePK o con Integer
-public interface EmpaqueRepository extends JpaRepository<EmpaquePK, Integer> {
+public interface EmpaqueRepository extends JpaRepository<Empaque, String> {
     @Query(value = "SELECT * FROM empaques", nativeQuery = true)
     Collection<Empaque> darEmpaques();
 

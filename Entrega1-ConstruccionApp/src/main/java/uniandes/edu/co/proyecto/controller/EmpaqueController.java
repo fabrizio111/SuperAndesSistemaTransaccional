@@ -33,7 +33,6 @@ public class EmpaqueController {
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el empaque", HttpStatus.INTERNAL_SERVER_ERROR);
         }
-
     }
 
     @PostMapping("/empaques/{prod_codigo_barras}/edit/save")

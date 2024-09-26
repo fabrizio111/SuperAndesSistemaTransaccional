@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import uniandes.edu.co.proyecto.modelo.InformacionContacto;
 import uniandes.edu.co.proyecto.modelo.InformacionContactoPK;
 
-public interface InformacionContactoRepository extends JpaRepository<InformacionContactoPK, Integer> {
+public interface InformacionContactoRepository extends JpaRepository<InformacionContacto, Integer> {
 
     @Query(value = "SELECT * FROM contacto_proveedores", nativeQuery = true)
     Collection<InformacionContacto> darInformacionContacto();
