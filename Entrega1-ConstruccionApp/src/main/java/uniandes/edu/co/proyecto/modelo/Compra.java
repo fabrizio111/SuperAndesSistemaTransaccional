@@ -1,4 +1,5 @@
 package uniandes.edu.co.proyecto.modelo;
+
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -19,8 +20,9 @@ public class Compra {
         this.precioProd = precioProd;
     }
 
-    public Compra()
-    {;}
+    public Compra() {
+        ;
+    }
 
     public CompraPK getCompraPK() {
         return compraPK;
@@ -45,7 +47,5 @@ public class Compra {
     public void setPrecioProd(float precioProd) {
         this.precioProd = precioProd;
     }
-
-    
 
 }
