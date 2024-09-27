@@ -21,8 +21,9 @@ public class RecepcionProducto {
         this.fecha = fecha;
     }
 
-    public RecepcionProducto()
-    {;}
+    public RecepcionProducto() {
+        ;
+    }
 
     public RecepcionProductoPK getRecepcionProductoPK() {
         return recepcionProductoPK;
@@ -41,4 +42,3 @@ public class RecepcionProducto {
     }
 
 }
-
