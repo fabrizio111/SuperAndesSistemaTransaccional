@@ -27,8 +27,8 @@ public class InformacionContactoController {
     @PostMapping("/contactos/new/save")
     public ResponseEntity<String> contactoGuardar(@RequestBody InformacionContacto informacionContacto) {
         try {
-            informacionContactoRepository.insertInformacionContacto(informacionContacto.getTelefono_contacto(),
-                    informacionContacto.getNombre_contacto(), informacionContacto.getApellido_contacto());
+            informacionContactoRepository.insertInformacionContacto(informacionContacto.getTelefonoContacto(),
+                    informacionContacto.getNombreContacto(), informacionContacto.getApellidoContacto());
             return new ResponseEntity<>("Contacto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el contacto", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -41,8 +41,8 @@ public class InformacionContactoController {
             @RequestBody InformacionContacto informacionContacto) {
         try {
             informacionContactoRepository.actualizarInformacionContacto(prov_NIT,
-                    informacionContacto.getTelefono_contacto(), informacionContacto.getNombre_contacto(),
-                    informacionContacto.getApellido_contacto());
+                    informacionContacto.getTelefonoContacto(), informacionContacto.getNombreContacto(),
+                    informacionContacto.getApellidoContacto());
             return new ResponseEntity<>("Contacto actualizado existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar el contacto", HttpStatus.INTERNAL_SERVER_ERROR);

@@ -20,12 +20,12 @@ public class OrdenCompraController {
     @Autowired
     private OrdenCompraRepository ordenCompraRepository;
 
-    @GetMapping("/ordenesCompra")
+    @GetMapping("/ordenesCompras")
     public Collection<OrdenCompra> ordenesCompra() {
         return ordenCompraRepository.darOrdenesCompra();
     }
 
-    @PostMapping("/ordenesCompra/new/save")
+    @PostMapping("/ordenesCompras/new/save")
     public ResponseEntity<String> ordenCompraGuardar(@RequestBody OrdenCompra ordenCompra) {
         try {
             ordenCompraRepository.insertOrdenCompra(ordenCompra.getFecha_creacion(), ordenCompra.getFecha_entrega(),
@@ -37,7 +37,7 @@ public class OrdenCompraController {
 
     }
 
-    @PostMapping("/ordenesCompra/{id_orden_compra}/edit/save")
+    @PostMapping("/ordenesCompras/{id_orden_compra}/edit/save")
     public ResponseEntity<String> ordenCompraEditarGuardar(@PathVariable("id_orden_compra") int id_orden_compra,
             @RequestBody OrdenCompra ordenCompra) {
         try {
@@ -51,7 +51,7 @@ public class OrdenCompraController {
 
     }
 
-    @GetMapping("/ordenesCompra/{id_orden_compra}/delete")
+    @GetMapping("/ordenesCompras/{id_orden_compra}/delete")
     public ResponseEntity<String> ordenCompraEliminar(@PathVariable("id_orden_compra") int id_orden_compra) {
         try {
             ordenCompraRepository.eliminarOrdenCompra(id_orden_compra);

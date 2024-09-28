@@ -27,8 +27,7 @@ public class ProveedorController {
     @PostMapping("/proveedores/new/save")
     public ResponseEntity<String> proveedorGuardar(@RequestBody Proveedor proveedor) {
         try {
-            proveedorRepository.insertProveedor(proveedor.getNIT(), proveedor.getNombre(), proveedor.getDireccion(),
-                    proveedor.getTelefonoContacto());
+            proveedorRepository.insertProveedor(proveedor.getNIT(), proveedor.getNombre(), proveedor.getDireccion());
             return new ResponseEntity<>("Proveedor creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el proveedor", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -40,8 +39,7 @@ public class ProveedorController {
     public ResponseEntity<String> proveedorEditarGuardar(@PathVariable("NIT") int NIT,
             @RequestBody Proveedor proveedor) {
         try {
-            proveedorRepository.actualizarProveedor(NIT, proveedor.getNombre(), proveedor.getDireccion(),
-                    proveedor.getTelefonoContacto());
+            proveedorRepository.actualizarProveedor(NIT, proveedor.getNombre(), proveedor.getDireccion());
             return new ResponseEntity<>("Proveedor actualizado existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar el proveedor", HttpStatus.INTERNAL_SERVER_ERROR);

@@ -20,17 +20,17 @@ public class RecepcionProductoController {
     @Autowired
     private RecepcionProductoRepository recepcionProductoRepository;
 
-    @GetMapping("/recepciones_productos")
+    @GetMapping("/recepcionesProductos")
     public Collection<RecepcionProducto> recepcionesProductos() {
         return recepcionProductoRepository.darRecepcionProductos();
     }
 
-    @PostMapping("/recepciones_productos/new/save")
+    @PostMapping("/recepcionesProductos/new/save")
     public ResponseEntity<String> recepcionProductoGuardar(@RequestBody RecepcionProducto recepcionProducto) {
         try {
             recepcionProductoRepository.insertRecepcionProducto(
-                    recepcionProducto.getRecepcionProductoPK().getId_Bodega(),
-                    recepcionProducto.getRecepcionProductoPK().getId_orden_compra(),
+                    recepcionProducto.getRecepcionProductoPK().getBodegaAsociada(),
+                    recepcionProducto.getRecepcionProductoPK().getOrdenCompraAsociada(),
                     recepcionProducto.getFecha().toString());
             return new ResponseEntity<>("Recepcion de producto creada existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
@@ -38,15 +38,15 @@ public class RecepcionProductoController {
         }
     }
 
-    @PostMapping("/recepciones_productos/{idRecepcion}/edit/save")
+    @PostMapping("/recepcionesProductos/{idRecepcion}/edit/save")
     public ResponseEntity<String> recepcionProductoEditarGuardar(@PathVariable("idRecepcion") int idRecepcion,
             @RequestBody RecepcionProducto recepcionProducto) {
         try {
             recepcionProductoRepository.actualizarRecepcionProducto(
                     idRecepcion,
                     recepcionProducto.getFecha().toString(),
-                    recepcionProducto.getRecepcionProductoPK().getId_Bodega(),
-                    recepcionProducto.getRecepcionProductoPK().getId_orden_compra());
+                    recepcionProducto.getRecepcionProductoPK().getBodegaAsociada(),
+                    recepcionProducto.getRecepcionProductoPK().getOrdenCompraAsociada());
             return new ResponseEntity<>("Recepcion de producto actualizada existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar la recepcion de producto",
@@ -54,7 +54,7 @@ public class RecepcionProductoController {
         }
     }
 
-    @GetMapping("/recepciones_productos/{idRecepcion}/delete")
+    @GetMapping("/recepcionesProductos/{idRecepcion}/delete")
     public ResponseEntity<String> recepcionProductoEliminar(@PathVariable("idRecepcion") int idRecepcion) {
         try {
             recepcionProductoRepository.eliminarRecepcionProducto(idRecepcion);

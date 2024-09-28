@@ -14,7 +14,7 @@ public class Perecedero {
     private PerecederoPK codigo_categoria;
     private Date fecha_vencimiento;
 
-    public Perecedero() 
+    public Perecedero()
     {;}
 
     public Perecedero(Categoria categoria, Date fecha_vencimiento) {

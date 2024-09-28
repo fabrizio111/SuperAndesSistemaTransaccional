@@ -13,7 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "ordenes_compra")
+@Table(name = "ordenes_compras")
 public class OrdenCompra {
 
     @Id

@@ -9,33 +9,35 @@ import jakarta.persistence.ManyToOne;
 public class AlmacenamientoProductoPK implements Serializable{
 
     @ManyToOne
-    @JoinColumn(name = "id_Bodega", referencedColumnName = "idBodega")
-    private Bodega id_Bodega;
+    @JoinColumn(name = "bodega_asociada", referencedColumnName = "idBodega")
+    private Bodega bodegaAsociada;
 
     @ManyToOne
-    @JoinColumn(name = "codigo_Barras", referencedColumnName = "codigoBarras")
-    private Producto codigo_Barras;
+    @JoinColumn(name = "producto_asociado", referencedColumnName = "codigoBarras")
+    private Producto productoAsociado;
 
     public AlmacenamientoProductoPK(Bodega id_Bodega, Producto codigo_Barras) {
         super();
-        this.id_Bodega = id_Bodega;
-        this.codigo_Barras = codigo_Barras;
+        this.bodegaAsociada = id_Bodega;
+        this.productoAsociado = codigo_Barras;
     }
 
-    public Bodega getId_Bodega() {
-        return id_Bodega;
+    public Bodega getBodegaAsociada() {
+        return bodegaAsociada;
     }
 
-    public void setId_Bodega(Bodega id_Bodega) {
-        this.id_Bodega = id_Bodega;
+    public void setBodegaAsociada(Bodega bodegaAsociada) {
+        this.bodegaAsociada = bodegaAsociada;
     }
 
-    public Producto getCodigo_Barras() {
-        return codigo_Barras;
+    public Producto getProductoAsociado() {
+        return productoAsociado;
     }
 
-    public void setCodigo_Barras(Producto codigo_Barras) {
-        this.codigo_Barras = codigo_Barras;
+    public void setProductoAsociado(Producto productoAsociado) {
+        this.productoAsociado = productoAsociado;
     }
+
+    
 
 }

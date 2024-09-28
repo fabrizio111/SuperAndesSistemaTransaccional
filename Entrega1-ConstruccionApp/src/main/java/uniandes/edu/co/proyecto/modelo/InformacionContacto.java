@@ -10,15 +10,17 @@ public class InformacionContacto {
 
     @EmbeddedId
     private InformacionContactoPK prov_NIT;
-    private String telefono_contacto;
-    private String nombre_contacto;
-    private String apellido_contacto;
 
-    public InformacionContacto(Proveedor proveedor, String telefono_contacto, String nombre_contacto, String apellido_contacto) {
+    private String telefonoContacto;
+    private String nombreContacto;
+    private String apellidoContacto;
+
+
+    public InformacionContacto(Proveedor proveedor, String telefonoContacto, String nombreContacto, String apellidoContacto) {
         this.prov_NIT = new InformacionContactoPK(proveedor);
-        this.telefono_contacto = telefono_contacto;
-        this.nombre_contacto = nombre_contacto;
-        this.apellido_contacto = apellido_contacto;
+        this.telefonoContacto = telefonoContacto;
+        this.nombreContacto = nombreContacto;
+        this.apellidoContacto = apellidoContacto;
     }
 
     public InformacionContacto()
@@ -32,28 +34,28 @@ public class InformacionContacto {
         this.prov_NIT = prov_NIT;
     }
 
-    public String getTelefono_contacto() {
-        return telefono_contacto;
+    public String getTelefonoContacto() {
+        return telefonoContacto;
     }
 
-    public void setTelefono_contacto(String telefono_contacto) {
-        this.telefono_contacto = telefono_contacto;
+    public void setTelefonoContacto(String telefonoContacto) {
+        this.telefonoContacto = telefonoContacto;
     }
 
-    public String getNombre_contacto() {
-        return nombre_contacto;
+    public String getNombreContacto() {
+        return nombreContacto;
     }
 
-    public void setNombre_contacto(String nombre_contacto) {
-        this.nombre_contacto = nombre_contacto;
+    public void setNombreContacto(String nombreContacto) {
+        this.nombreContacto = nombreContacto;
     }
 
-    public String getApellido_contacto() {
-        return apellido_contacto;
+    public String getApellidoContacto() {
+        return apellidoContacto;
     }
 
-    public void setApellido_contacto(String apellido_contacto) {
-        this.apellido_contacto = apellido_contacto;
+    public void setApellidoContacto(String apellidoContacto) {
+        this.apellidoContacto = apellidoContacto;
     }
 
     

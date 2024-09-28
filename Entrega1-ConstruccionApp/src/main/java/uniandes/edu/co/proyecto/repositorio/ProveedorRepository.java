@@ -19,15 +19,14 @@ public interface ProveedorRepository extends JpaRepository<Proveedor, Integer> {
 
     @Modifying
     @Transactional
-    @Query(value = "INSERT INTO proveedores (NIT, nombre, direccion, telefonoContacto) VALUES (:NIT, :nombre, :direccion, :telefonoContacto)", nativeQuery = true)
-    void insertProveedor(@Param("NIT") int NIT, @Param("nombre") String nombre, @Param("direccion") String direccion,
-            @Param("telefonoContacto") String telefonoContacto);
+    @Query(value = "INSERT INTO proveedores (NIT, nombre, direccion) VALUES (:NIT, :nombre, :direccion,)", nativeQuery = true)
+    void insertProveedor(@Param("NIT") int NIT, @Param("nombre") String nombre, @Param("direccion") String direccion);
 
     @Modifying
     @Transactional
-    @Query(value = "UPDATE proveedores SET nombre = :nombre, direccion = :direccion, telefonoContacto = :telefonoContacto WHERE NIT = :NIT", nativeQuery = true)
+    @Query(value = "UPDATE proveedores SET nombre = :nombre, direccion = :direccion WHERE NIT = :NIT", nativeQuery = true)
     void actualizarProveedor(@Param("NIT") int NIT, @Param("nombre") String nombre,
-            @Param("direccion") String direccion, @Param("telefonoContacto") String telefonoContacto);
+            @Param("direccion") String direccion);
 
     @Modifying
     @Transactional

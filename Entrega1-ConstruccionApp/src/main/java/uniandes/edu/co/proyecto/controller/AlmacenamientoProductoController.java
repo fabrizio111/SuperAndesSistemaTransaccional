@@ -30,7 +30,7 @@ public class AlmacenamientoProductoController {
             @RequestBody AlmacenamientoProducto almacenamientoProducto) {
         try {
             almacenamientoProductoRepository.insertAlmacenamientoProducto(almacenamientoProducto.getBodega(), almacenamientoProducto.getProducto(), almacenamientoProducto.getCostoPromedioProducto(),
-                    almacenamientoProducto.getCapacidadBodegaProducto(),almacenamientoProducto.getPuntoReorden());
+                    almacenamientoProducto.getcapacidadBodProd(),almacenamientoProducto.getPuntoReorden());
             return new ResponseEntity<>("Almacenamiento Producto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el almacenamiento Producto", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -46,7 +46,7 @@ public class AlmacenamientoProductoController {
             almacenamientoProductoRepository.actualizarAlmacenamientoProducto(idAlmacenamientoProducto,
                     almacenamientoProducto.getBodega().getNombre(), almacenamientoProducto.getProducto().getNombre(),
                     almacenamientoProducto.getCostoPromedioProducto(),
-                    almacenamientoProducto.getCapacidadBodegaProducto(), almacenamientoProducto.getPuntoReorden());
+                    almacenamientoProducto.getcapacidadBodProd(), almacenamientoProducto.getPuntoReorden());
             return new ResponseEntity<>("AlmacenamientoProducto actualizado existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar el almacenamientoProducto",

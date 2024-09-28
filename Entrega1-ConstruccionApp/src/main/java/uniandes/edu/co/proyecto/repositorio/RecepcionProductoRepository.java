@@ -15,27 +15,27 @@ import uniandes.edu.co.proyecto.modelo.RecepcionProductoPK;
 
 public interface RecepcionProductoRepository extends JpaRepository<RecepcionProducto, RecepcionProductoPK> {
 
-        @Query(value = "SELECT * FROM recepcion_productos", nativeQuery = true)
+        @Query(value = "SELECT * FROM recepciones_productos", nativeQuery = true)
         Collection<RecepcionProducto> darRecepcionProductos();
 
-        @Query(value = "SELECT * FROM recepcion_productos WHERE id_recepcion = :idRecepcion", nativeQuery = true)
+        @Query(value = "SELECT * FROM recepciones_productos WHERE id_recepcion = :idRecepcion", nativeQuery = true)
         RecepcionProducto darRecepcionProducto(@Param("idRecepcion") int idRecepcion);
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO recepcion_productos (id_bodega, id_orden_compra, fecha) VALUES (:idBodega, :idOrdenCompra, :fecha)", nativeQuery = true)
+        @Query(value = "INSERT INTO recepciones_productos (id_bodega, id_orden_compra, fecha) VALUES (:idBodega, :idOrdenCompra, :fecha)", nativeQuery = true)
         void insertRecepcionProducto(@Param("idBodega") Bodega idBodega,
                         @Param("idOrdenCompra") OrdenCompra idOrdenCompra,
                         @Param("fecha") String fecha);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE recepcion_productos SET fecha = :fecha, id_bodega = :idBodega, id_orden_compra = :idOrdenCompra WHERE id_recepcion = :idRecepcion", nativeQuery = true)
+        @Query(value = "UPDATE recepciones_productos SET fecha = :fecha, id_bodega = :idBodega, id_orden_compra = :idOrdenCompra WHERE id_recepcion = :idRecepcion", nativeQuery = true)
         void actualizarRecepcionProducto(@Param("idRecepcion") int idRecepcion, @Param("fecha") String fecha,
                         @Param("idBodega") Bodega idBodega, @Param("idOrdenCompra") OrdenCompra idOrdenCompra);
 
         @Modifying
         @Transactional
-        @Query(value = "DELETE FROM recepcion_productos WHERE id_recepcion = :idRecepcion", nativeQuery = true)
+        @Query(value = "DELETE FROM recepciones_productos WHERE id_recepcion = :idRecepcion", nativeQuery = true)
         void eliminarRecepcionProducto(@Param("idRecepcion") int idRecepcion);
 }

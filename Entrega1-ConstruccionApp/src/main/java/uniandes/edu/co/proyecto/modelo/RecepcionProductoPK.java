@@ -10,34 +10,34 @@ import jakarta.persistence.OneToOne;
 @Embeddable
 public class RecepcionProductoPK implements Serializable{
     @ManyToOne
-    @JoinColumn(name = "id_Bodega", referencedColumnName = "idBodega")
-    private Bodega id_Bodega;
+    @JoinColumn(name = "bodega_asociada", referencedColumnName = "idBodega")
+    private Bodega bodegaAsociada;
 
     @OneToOne
-    @JoinColumn(name = "id_orden_compra", referencedColumnName = "id_orden_compra")
-    private OrdenCompra id_orden_compra;
+    @JoinColumn(name = "orden_compra_asociada", referencedColumnName = "id_orden_compra")
+    private OrdenCompra ordenCompraAsociada;
 
-    public RecepcionProductoPK(Bodega id_Bodega, OrdenCompra id_orden_compra) {
+    public RecepcionProductoPK(Bodega bodegaAsociada, OrdenCompra ordenCompraAsociada) {
         super();
-        this.id_Bodega = id_Bodega;
-        this.id_orden_compra = id_orden_compra;
+        this.bodegaAsociada = bodegaAsociada;
+        this.ordenCompraAsociada = ordenCompraAsociada;
     }
 
-    public Bodega getId_Bodega() {
-        return id_Bodega;
+    public Bodega getBodegaAsociada() {
+        return bodegaAsociada;
     }
 
-    public void setId_Bodega(Bodega id_Bodega) {
-        this.id_Bodega = id_Bodega;
+    public void setBodegaAsociada(Bodega bodegaAsociada) {
+        this.bodegaAsociada = bodegaAsociada;
     }
 
-    public OrdenCompra getId_orden_compra() {
-        return id_orden_compra;
+    public OrdenCompra getOrdenCompraAsociada() {
+        return ordenCompraAsociada;
     }
 
-    public void setId_orden_compra(OrdenCompra id_orden_compra) {
-        this.id_orden_compra = id_orden_compra;
+    public void setOrdenCompraAsociada(OrdenCompra ordenCompraAsociada) {
+        this.ordenCompraAsociada = ordenCompraAsociada;
     }
 
-    
+
 }
