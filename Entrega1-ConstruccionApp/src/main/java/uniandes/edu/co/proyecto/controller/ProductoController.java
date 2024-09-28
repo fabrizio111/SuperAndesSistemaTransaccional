@@ -29,8 +29,7 @@ public class ProductoController {
     public ResponseEntity<String> productoGuardar(@RequestBody Producto producto) {
         try {
             productoRepository.insertProducto(producto.getNombre(), producto.getCostoBodega(),
-                    producto.getPrecioUnitario(), producto.getPresentacion(), producto.getEspecificacionEmpaque(),
-                    producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                    producto.getPrecioUnitario(), producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
                     producto.getCategoria());
             return new ResponseEntity<>("Producto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
@@ -44,8 +43,7 @@ public class ProductoController {
             @RequestBody Producto producto) {
         try {
             productoRepository.actualizarProducto(codigoBarras, producto.getNombre(), producto.getCostoBodega(),
-                    producto.getPrecioUnitario(), producto.getPresentacion(), producto.getEspecificacionEmpaque(),
-                    producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                    producto.getPrecioUnitario(),producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
                     producto.getCategoria());
             return new ResponseEntity<>("Producto actualizado existosamente", HttpStatus.OK);
         } catch (Exception e) {

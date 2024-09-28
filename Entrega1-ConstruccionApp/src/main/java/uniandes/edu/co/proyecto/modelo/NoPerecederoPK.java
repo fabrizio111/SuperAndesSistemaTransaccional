@@ -30,5 +30,4 @@ public class NoPerecederoPK implements Serializable {
         this.codigo_categoria = codigo_categoria;
     }
 
-    
 }

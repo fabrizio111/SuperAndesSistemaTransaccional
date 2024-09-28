@@ -29,12 +29,11 @@ public class AlmacenamientoProductoController {
     public ResponseEntity<String> almacenamientoProductoGuardar(
             @RequestBody AlmacenamientoProducto almacenamientoProducto) {
         try {
-            almacenamientoProductoRepository.insertAlmacenamientoProducto(almacenamientoProducto.getPuntoReorden(),
-                    almacenamientoProducto.getBodega(), almacenamientoProducto.getCostoPromedioProducto(),
-                    almacenamientoProducto.getCapacidadBodegaProducto(), almacenamientoProducto.getProducto());
-            return new ResponseEntity<>("AlmacenamientoProducto creado existosamente", HttpStatus.CREATED);
+            almacenamientoProductoRepository.insertAlmacenamientoProducto(almacenamientoProducto.getBodega(), almacenamientoProducto.getProducto(), almacenamientoProducto.getCostoPromedioProducto(),
+                    almacenamientoProducto.getCapacidadBodegaProducto(),almacenamientoProducto.getPuntoReorden());
+            return new ResponseEntity<>("Almacenamiento Producto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear el almacenamientoProducto", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>("Error al crear el almacenamiento Producto", HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
     }
