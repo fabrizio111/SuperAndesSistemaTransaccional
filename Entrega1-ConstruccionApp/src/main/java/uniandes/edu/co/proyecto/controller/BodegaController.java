@@ -71,10 +71,10 @@ public class BodegaController {
     }
 
     @PostMapping("/bodegas/{idBodega}/edit/save")
-    public ResponseEntity<String> ciudadEditarGuardar(@PathVariable("idBodega") int idBodega,
-            @RequestBody Bodega ciudad) {
+    public ResponseEntity<String> bodegaEditarGuardar(@PathVariable("idBodega") int idBodega,
+            @RequestBody Bodega bodega) {
         try {
-            bodegaRepository.actualizarBodega(idBodega, ciudad.getNombre(), 0, null);
+            bodegaRepository.actualizarBodega(idBodega, bodega.getNombre(), bodega.getTamano(), bodega.getSucursalAtendida());
             return new ResponseEntity<>("Bodega actualizada existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar la ciudad", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -82,8 +82,8 @@ public class BodegaController {
 
     }
 
-    @GetMapping("/ciudades/{idBodega}/delete")
-    public ResponseEntity<String> ciudadEliminar(@PathVariable("idBodega") int idBodega) {
+    @GetMapping("/bodegas/{idBodega}/delete")
+    public ResponseEntity<String> bodegaEliminar(@PathVariable("idBodega") int idBodega) {
         try {
             bodegaRepository.eliminarBodega(idBodega);
             return new ResponseEntity<>("Bodega eliminada existosamente", HttpStatus.OK);

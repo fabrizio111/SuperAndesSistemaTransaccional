@@ -21,7 +21,7 @@ public class Bodega {
     @JoinColumn(name = "sucursalAtendida", referencedColumnName = "idSucursal")
     private Sucursal sucursalAtendida;
 
-    public Bodega(int idBodega, String nombre, int tamano, Sucursal sucursalAtendida) {
+    public Bodega(String nombre, int tamano, Sucursal sucursalAtendida) {
         this.nombre = nombre;
         this.tamano = tamano;
         this.sucursalAtendida = sucursalAtendida;

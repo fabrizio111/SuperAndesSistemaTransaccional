@@ -13,7 +13,7 @@ import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 
-public interface BodegaRepository extends JpaRepository<Ciudad, Integer> {
+public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
         @Query(value = "SELECT * FROM bodegas", nativeQuery = true)
         Collection<Bodega> darBodegas();
 
@@ -31,7 +31,7 @@ public interface BodegaRepository extends JpaRepository<Ciudad, Integer> {
         @Query(value = "UPDATE bodegas SET nombre = :nombre, tamano = :tamano, sucursalAtendida = :sucursalAtendida WHERE idBodega = :idBodega", nativeQuery = true)
         void actualizarBodega(@Param("idBodega") int idBodega, @Param("nombre") String nombre,
                         @Param("tamano") int tamano,
-                        @Param("sucursalAtendida") Ciudad sucursalAtendida);
+                        @Param("sucursalAtendida") Sucursal sucursalAtendida);
 
         @Modifying
         @Transactional
