@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
 import uniandes.edu.co.proyecto.modelo.Ciudad;
+import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 
 public interface BodegaRepository extends JpaRepository<Ciudad, Integer> {
@@ -36,5 +37,19 @@ public interface BodegaRepository extends JpaRepository<Ciudad, Integer> {
         @Transactional
         @Query(value = "DELETE FROM bodegas WHERE idBodega = :idBodega", nativeQuery = true)
         void eliminarBodega(@Param("idBodega") int idBodega);
+
+        @Query(value = "SELECT B.nombre AS Nombre_Bodega,\r\n " + //
+                "(SUM(P.espacio_ocupado) / B.tamano) * 100 AS Porcentaje_Ocupacion\r\n" + //
+                "FROM Bodegas B\r\n" + //
+                "INNER JOIN\r\n" + //
+                "Sucursales S ON B.sucursal_Atendida = S.Id_Sucursal\r\n" + //
+                "INNER JOIN Almacenamiento_Productos AP ON AP.id_Bodega = B.id_Bodega\r\n" + //
+                "INNER JOIN Productos P ON AP.producto_asociado = P.codigo_barras\r\n"+ //
+                "WHERE S.nombre = :nombreSucursal\r\n" + //
+                "AND P.codigo_barras IN (:listaProductos)\r\n"+ //
+                "GROUP BY B.nombre, B.tamano", nativeQuery = true)
+        int mostrarPorcentajeOcupacionBodega(@Param("listaProductos") Collection<Producto> listaProductos,@Param("nombreSucursal") String nombreSucursal);
+
+        
 
 }

@@ -38,4 +38,19 @@ public interface SucursalRepository extends JpaRepository<Ciudad, Integer> {
         @Transactional
         @Query(value = "DELETE FROM sucursales WHERE idSucursal = :idSucursal", nativeQuery = true)
         void eliminarSucursal(@Param("idSucursal") int idSucursal);
+
+        /*
+        @Query(value = "S.id_Sucursal,\r\n" + //
+                        "S.Nombre AS NombreSucursal\r\n" + //
+                        "FROM Sucursales S\r\n" + //
+                        "INNER JOIN \r\n" + //
+                        "Bodegas B ON S.ID_Sucursal = B.Sucursal_atendida\r\n" + //
+                        "INNER JOIN Almacenamiento_Productos AP ON B.id_Bodega = AP.Bodega_asociada\r\n" + //
+                        "INNER JOIN Productos P ON AP.Producto_asociado = P.Codigo_barras\r\n" + //
+                        "WHERE (:codigoProducto IS NULL OR P.Codigo_Barras = :codigoProducto)\r\n" + //
+                                "AND (:nombreProducto IS NULL OR P.Nombre LIKE %:nombreProducto%)")
+        Collection<Sucursal> mostrarSucursalesDisponibilidadProducto(@Param("codigoProducto") String codigoProducto,
+                                                                        @Param("nombreProducto") String nombreProducto);
+
+        */
 }

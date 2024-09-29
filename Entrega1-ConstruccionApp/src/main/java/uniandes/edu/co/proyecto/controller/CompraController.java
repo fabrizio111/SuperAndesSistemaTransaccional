@@ -20,8 +20,13 @@ public class CompraController {
     private CompraRepository compraRepository;
 
     @GetMapping("/compras")
-    public Collection<Compra> compras() {
-        return compraRepository.darCompras();
+    public ResponseEntity<Collection<Compra>> compras() {
+        try {
+            Collection<Compra> compras = compraRepository.darCompras();
+            return ResponseEntity.ok(compras);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/compras/new/save")

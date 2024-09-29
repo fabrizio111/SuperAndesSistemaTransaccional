@@ -20,8 +20,13 @@ public class EmpaqueController {
     private EmpaqueRepository empaqueRepository;
 
     @GetMapping("/empaques")
-    public Collection<Empaque> empaques() {
-        return empaqueRepository.darEmpaques();
+    public ResponseEntity<Collection<Empaque>> empaques() {
+        try {
+            Collection<Empaque> empaques = empaqueRepository.darEmpaques();
+            return ResponseEntity.ok(empaques);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/empaques/new/save")

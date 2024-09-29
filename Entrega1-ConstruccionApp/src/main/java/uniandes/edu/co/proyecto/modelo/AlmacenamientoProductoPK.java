@@ -22,6 +22,10 @@ public class AlmacenamientoProductoPK implements Serializable{
         this.productoAsociado = codigo_Barras;
     }
 
+    public AlmacenamientoProductoPK(){
+        super();
+    }
+
     public Bodega getBodegaAsociada() {
         return bodegaAsociada;
     }

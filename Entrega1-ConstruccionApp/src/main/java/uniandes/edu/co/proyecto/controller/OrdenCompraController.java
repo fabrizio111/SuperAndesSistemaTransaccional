@@ -21,8 +21,13 @@ public class OrdenCompraController {
     private OrdenCompraRepository ordenCompraRepository;
 
     @GetMapping("/ordenesCompras")
-    public Collection<OrdenCompra> ordenesCompra() {
-        return ordenCompraRepository.darOrdenesCompra();
+    public ResponseEntity<Collection<OrdenCompra>> ordenesCompra() {
+        try {
+            Collection<OrdenCompra> ordenescompra = ordenCompraRepository.darOrdenesCompra();
+            return ResponseEntity.ok(ordenescompra);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/ordenesCompras/new/save")

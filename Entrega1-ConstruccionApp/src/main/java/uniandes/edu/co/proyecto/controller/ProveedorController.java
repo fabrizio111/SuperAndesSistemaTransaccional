@@ -20,8 +20,13 @@ public class ProveedorController {
     private ProveedorRepository proveedorRepository;
 
     @GetMapping("/proveedores")
-    public Collection<Proveedor> proveedores() {
-        return proveedorRepository.darProveedores();
+    public ResponseEntity<Collection<Proveedor>> proveedores() {
+        try {
+            Collection<Proveedor> proveedores = proveedorRepository.darProveedores();
+            return ResponseEntity.ok(proveedores);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/proveedores/new/save")

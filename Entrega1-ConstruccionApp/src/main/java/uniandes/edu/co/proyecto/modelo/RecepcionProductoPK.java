@@ -23,6 +23,10 @@ public class RecepcionProductoPK implements Serializable{
         this.ordenCompraAsociada = ordenCompraAsociada;
     }
 
+    public RecepcionProductoPK(){
+        super();
+    }
+
     public Bodega getBodegaAsociada() {
         return bodegaAsociada;
     }

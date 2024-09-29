@@ -1,6 +1,9 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -8,12 +11,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
+import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class BodegaController {
@@ -21,9 +26,38 @@ public class BodegaController {
     private BodegaRepository bodegaRepository;
 
     @GetMapping("/bodegas")
-    public Collection<Bodega> bodegas() {
-        return bodegaRepository.darBodegas();
+    public ResponseEntity<Collection<Bodega>> bodegas() {
+        try{
+            Collection<Bodega> bodegas = bodegaRepository.darBodegas();
+            return ResponseEntity.ok(bodegas);
+        } catch (Exception E){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
+
+    @GetMapping("/bodegas/consulta")
+    public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false) Collection<Producto> listaProductos,
+                                            @RequestParam(required=false) String nombreSucursal){
+        try{
+            Map<String, Object> response = new HashMap<>();
+            Collection<Bodega> bodegas = new ArrayList<>();
+            int porcentaje=0;
+            if((listaProductos == null || listaProductos.isEmpty()) || (nombreSucursal == null || nombreSucursal.isEmpty())){
+                bodegas = bodegaRepository.darBodegas();
+            } else{
+                porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, nombreSucursal);
+                
+            }
+            response.put("porcentaje", porcentaje);
+            response.put("bodegas", bodegas);
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+
+        }
+    }
+
 
     @PostMapping("/bodegas/new/save")
     public ResponseEntity<String> bodegaGuardar(@RequestBody Bodega bodega) {

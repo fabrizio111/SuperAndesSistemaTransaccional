@@ -1,18 +1,23 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import uniandes.edu.co.proyecto.modelo.Bodega;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class ProductoController {
@@ -21,8 +26,38 @@ public class ProductoController {
     private ProductoRepository productoRepository;
 
     @GetMapping("/productos")
-    public Collection<Producto> productos() {
-        return productoRepository.darProductos();
+    public ResponseEntity<Collection<Producto>> productos() {
+        try {
+            Collection<Producto> productos = productoRepository.darProductos();
+            return ResponseEntity.ok(productos);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/productos/consulta")
+    public ResponseEntity<?> productosConsulta(@RequestParam(required=false) Float precio_min,
+                                            @RequestParam(required=false) Float precio_max,
+                                            @RequestParam(required=false) String fecha_expiracion_min,
+                                            @RequestParam(required=false) String nombreSucursal){
+        try{
+            Map<String, Object> response = new HashMap<>();
+            Collection<Producto> productos = new ArrayList<>();
+            Collection<Producto> productosOrdenCompra = new ArrayList<>();
+            if((Float.valueOf(precio_min) == null) || (nombreSucursal == null || nombreSucursal.isEmpty()) || (Float.valueOf(precio_max) == null) || (fecha_expiracion_min == null || fecha_expiracion_min.isEmpty())) {
+                productos = productoRepository.darProductos();
+            } else {
+                productos = productoRepository.mostrarProductosCaracteristicas(precio_min, precio_max,fecha_expiracion_min,nombreSucursal);
+                productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
+            }
+            response.put("productosCaracteristicas", productos);
+            response.put("productosOrdenCompra", productosOrdenCompra);
+            return ResponseEntity.ok(response);
+
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+
+        }
     }
 
     @PostMapping("/productos/new/save")

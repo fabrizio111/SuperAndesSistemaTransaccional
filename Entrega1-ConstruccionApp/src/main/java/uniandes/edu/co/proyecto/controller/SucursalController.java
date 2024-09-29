@@ -1,6 +1,8 @@
 package uniandes.edu.co.proyecto.controller;
 
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class SucursalController {
@@ -20,8 +23,31 @@ public class SucursalController {
     private SucursalRepository sucursalRepository;
 
     @GetMapping("/sucursales")
-    public Collection<Sucursal> sucursales() {
-        return sucursalRepository.darSucursales();
+    public ResponseEntity<Collection<Sucursal>> sucursales() {
+        try {
+            Collection<Sucursal> sucursales = sucursalRepository.darSucursales();
+            return ResponseEntity.ok(sucursales);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/sucursales/consulta")
+    public ResponseEntity<?> sucursalesconsulta(@RequestParam(required=false) String codigoProducto,
+                                                @RequestParam(required=false) String nombreProducto){
+        try{
+            Map<String, Object> response = new HashMap<>();
+            Collection<Sucursal> sucursales;
+            if((codigoProducto == null || codigoProducto.isEmpty()) || (nombreProducto == null || nombreProducto.isEmpty())){
+                sucursales = sucursalRepository.darSucursales();
+            } else {
+                //sucursales = sucursalRepository.mostrarSucursalesDisponibilidadProducto(codigoProducto, nombreProducto);
+            }
+            //response.put("sucursales", sucursales);
+            return ResponseEntity.ok(response);
+        } catch (Exception E){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/sucursales/new/save")

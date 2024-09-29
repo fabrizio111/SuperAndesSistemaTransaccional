@@ -20,8 +20,13 @@ public class InformacionContactoController {
     private InformacionContactoRepository informacionContactoRepository;
 
     @GetMapping("/contactos")
-    public Collection<InformacionContacto> contactos() {
-        return informacionContactoRepository.darInformacionContacto();
+    public ResponseEntity<Collection<InformacionContacto>> contactos() {
+        try {
+            Collection<InformacionContacto> contactos = informacionContactoRepository.darInformacionContacto();
+            return ResponseEntity.ok(contactos);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/contactos/new/save")

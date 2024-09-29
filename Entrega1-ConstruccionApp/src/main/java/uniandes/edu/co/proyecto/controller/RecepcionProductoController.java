@@ -21,8 +21,13 @@ public class RecepcionProductoController {
     private RecepcionProductoRepository recepcionProductoRepository;
 
     @GetMapping("/recepcionesProductos")
-    public Collection<RecepcionProducto> recepcionesProductos() {
-        return recepcionProductoRepository.darRecepcionProductos();
+    public ResponseEntity<Collection<RecepcionProducto>> recepcionesProductos() {
+        try {
+            Collection<RecepcionProducto> recepcionProductos = recepcionProductoRepository.darRecepcionProductos();
+            return ResponseEntity.ok(recepcionProductos);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/recepcionesProductos/new/save")

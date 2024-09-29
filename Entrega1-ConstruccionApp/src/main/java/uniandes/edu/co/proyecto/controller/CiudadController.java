@@ -21,8 +21,13 @@ public class CiudadController {
     private CiudadRepository ciudadRepository;
 
     @GetMapping("/ciudades")
-    public Collection<Ciudad> ciudades(){
-        return ciudadRepository.darCiudades();
+    public ResponseEntity<Collection<Ciudad>> ciudades(){
+        try {
+            Collection<Ciudad> ciudades = ciudadRepository.darCiudades();
+            return ResponseEntity.ok(ciudades);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping ("/ciudades/new/save")

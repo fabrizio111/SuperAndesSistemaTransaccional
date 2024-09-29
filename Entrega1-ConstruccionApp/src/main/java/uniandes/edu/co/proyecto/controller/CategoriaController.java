@@ -21,8 +21,13 @@ public class CategoriaController {
     private CategoriaRepository categoriaRepository;
 
     @GetMapping("/categorias")
-    public Collection<Categoria> categorias() {
-        return categoriaRepository.darCategorias();
+    public ResponseEntity<Collection<Categoria>>categorias() {
+        try {
+            Collection<Categoria> categorias = categoriaRepository.darCategorias();
+            return ResponseEntity.ok(categorias);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/categorias/new/save")
