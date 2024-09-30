@@ -18,15 +18,15 @@ public class Producto {
     private String nombre;
     private Integer costoBodega;
     private float precioUnitario;
-    private String espacioOcupado;
-    private String pesoOcupado;
+    private float espacioOcupado;
+    private float pesoOcupado;
     private String fechaExpiracion;
 
     @ManyToOne
     @JoinColumn(name = "categoria", referencedColumnName = "Codigo")
     private Categoria categoria;
 
-    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, String espacioOcupado, String pesoOcupado, String fechaExpiracion, Categoria categoria) {
+    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, float espacioOcupado, float pesoOcupado, String fechaExpiracion, Categoria categoria) {
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
@@ -72,19 +72,19 @@ public class Producto {
         this.precioUnitario = precioUnitario;
     }
 
-    public String getEspacioOcupado() {
+    public float getEspacioOcupado() {
         return espacioOcupado;
     }
 
-    public void setEspacioOcupado(String espacioOcupado) {
+    public void setEspacioOcupado(float espacioOcupado) {
         this.espacioOcupado = espacioOcupado;
     }
 
-    public String getPesoOcupado() {
+    public float getPesoOcupado() {
         return pesoOcupado;
     }
 
-    public void setPesoOcupado(String pesoOcupado) {
+    public void setPesoOcupado(float pesoOcupado) {
         this.pesoOcupado = pesoOcupado;
     }
 

@@ -25,7 +25,7 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "INSERT INTO productos (codigoBarras, nombre, costoBodega, precioUnitario, presentacion, especificacionEmpaque, espacioOcupado, pesoOcupado, fechaExpiracion, categoria) VALUES (:codigoBarras, :nombre, :costoBodega, :precioUnitario, :presentacion, :especificacionEmpaque, :espacioOcupado, :pesoOcupado, :fechaExpiracion, :categoria)", nativeQuery = true)
         void insertProducto(@Param("nombre") String nombre,
                         @Param("costoBodega") double costoBodega, @Param("precioUnitario") double precioUnitario,
-                        @Param("espacioOcupado") String espacioOcupado, @Param("pesoOcupado") String pesoOcupado,
+                        @Param("espacioOcupado") double espacioOcupado, @Param("pesoOcupado") double pesoOcupado,
                         @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
 
         @Modifying
@@ -33,7 +33,7 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "UPDATE productos SET nombre = :nombre, costoBodega = :costoBodega, precioUnitario = :precioUnitario, presentacion = :presentacion, especificacionEmpaque = :especificacionEmpaque, espacioOcupado = :espacioOcupado, pesoOcupado = :pesoOcupado, fechaExpiracion = :fechaExpiracion, categoria = :categoria WHERE codigoBarras = :codigoBarras", nativeQuery = true)
         void actualizarProducto(@Param("codigoBarras") String codigoBarras, @Param("nombre") String nombre,
                         @Param("costoBodega") double d, @Param("precioUnitario") double e,
-                        @Param("espacioOcupado") String espacioOcupado, @Param("pesoOcupado") String pesoOcupado,
+                        @Param("espacioOcupado") double espacioOcupado, @Param("pesoOcupado") double pesoOcupado,
                         @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
 
         @Modifying
@@ -60,7 +60,7 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
                                                                 @Param("nombreSucursal") String nombreSucursal,
                                                                 @Param("nombreCategoria") String nombreCategoria);
 
-        @Query(value = "SELECT \r\n" + 
+        @Query(value = "SELECT \r\n" +
                         "p.*,\r\n" +
                         //"p.NOMBRE AS NOMBRE_PRODUCTO,\r\n" +
                         "ap.* \r\n" +
@@ -69,8 +69,8 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
                         "FROM PRODUCTOS p\r\n" +
                         "INNER JOIN ALMACENAMIENTO_PRODUCTOS ap ON P.CODIGO_BARRAS = AP.PRODUCTO_ASOCIADO\r\n"+
                         "INNER JOIN BODEGAS b ON AP.BODEGA_ASOCIADA = B.ID_BODEGA\r\n"+
-                        "INNER JOIN SUCURSALES s ON B.SUCURSAL_ATENDIDA = S.ID_SUCURSAL\r\n" + 
-                        "WHERE S.NOMBRE = :nombreSucursal\r\n" + 
+                        "INNER JOIN SUCURSALES s ON B.SUCURSAL_ATENDIDA = S.ID_SUCURSAL\r\n" +
+                        "WHERE S.NOMBRE = :nombreSucursal\r\n" +
                         "AND B.NOMBRE = :nombreBodega", nativeQuery = true)
         Collection<Producto> mostrarInventarioBodega(@Param("nombreSucursal") String nombreSucursal, @Param("nombreBodega") String nombreBodega);                                                                
 

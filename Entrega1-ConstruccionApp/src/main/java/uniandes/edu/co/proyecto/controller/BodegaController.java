@@ -12,7 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
-import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,7 +42,6 @@ public class BodegaController {
 
             //int porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
             Map<String, Object> response = new HashMap<>();
-            
             Collection<Bodega> bodegas = new ArrayList<>();
             int porcentaje = 0;
             System.out.println("Lista de productos: " + listaProductos);
@@ -53,9 +51,7 @@ public class BodegaController {
                 bodegas = bodegaRepository.darBodegas();
             } else{
                 porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
-                
             }
-            
             response.put("bodegas", bodegas);
             response.put("porcentaje", porcentaje);
             return ResponseEntity.ok(response);
@@ -70,7 +66,7 @@ public class BodegaController {
     @PostMapping("/bodegas/new/save")
     public ResponseEntity<String> bodegaGuardar(@RequestBody Bodega bodega) {
         try {
-            bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getSucursalAtendida());
+            bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida());
             return new ResponseEntity<>("Bodega creada existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear la bodega", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -82,7 +78,7 @@ public class BodegaController {
     public ResponseEntity<String> bodegaEditarGuardar(@PathVariable("idBodega") int idBodega,
             @RequestBody Bodega bodega) {
         try {
-            bodegaRepository.actualizarBodega(idBodega, bodega.getNombre(), bodega.getTamano(), bodega.getSucursalAtendida());
+            bodegaRepository.actualizarBodega(idBodega, bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida());
             return new ResponseEntity<>("Bodega actualizada existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar la ciudad", HttpStatus.INTERNAL_SERVER_ERROR);

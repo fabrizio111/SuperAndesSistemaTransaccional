@@ -11,8 +11,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
-import uniandes.edu.co.proyecto.modelo.Ciudad;
-import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 
 public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
@@ -24,15 +22,15 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO bodegas (idBodega, nombre, tamano, sucursalAtendida) VALUES (secuencia_bodegas.NEXTVAL, :nombre, :tamano, :sucursalAtendida)", nativeQuery = true)
-        void insertBodega(@Param("nombre") String nombre, @Param("tamano") int tamano,
+        @Query(value = "INSERT INTO bodegas (idBodega, nombre, tamano, capacidadTotal, sucursalAtendida) VALUES (secuencia_bodegas.NEXTVAL, :nombre, :tamano, :capacidadTotal :sucursalAtendida)", nativeQuery = true)
+        void insertBodega(@Param("nombre") String nombre, @Param("tamano") int tamano, @Param("capacidadTotal") int capacidadTotal,
                         @Param("sucursalAtendida") Sucursal sucursal);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE bodegas SET nombre = :nombre, tamano = :tamano, sucursalAtendida = :sucursalAtendida WHERE idBodega = :idBodega", nativeQuery = true)
+        @Query(value = "UPDATE bodegas SET nombre = :nombre, tamano = :tamano, capacidadTotal= :capacidadTotal, sucursalAtendida = :sucursalAtendida WHERE idBodega = :idBodega", nativeQuery = true)
         void actualizarBodega(@Param("idBodega") int idBodega, @Param("nombre") String nombre,
-                        @Param("tamano") int tamano,
+                        @Param("tamano") int tamano, @Param("capacidadTotal") int capacidadTotal,
                         @Param("sucursalAtendida") Sucursal sucursalAtendida);
 
         @Modifying
@@ -55,7 +53,5 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                         "ORDER BY\r\n" + //
                         "b.ID_BODEGA", nativeQuery = true)
         int mostrarPorcentajeOcupacionBodega(@Param("lista_Productos") Collection<String> listaProductos,@Param("id_Sucursal") String idSucursal);
-
-        
 
 }

@@ -16,14 +16,16 @@ public class Bodega {
     private int idBodega;
     private String nombre;
     private int tamano;
+    private int capacidadTotal;
 
     @ManyToOne
     @JoinColumn(name = "sucursalAtendida", referencedColumnName = "idSucursal")
     private Sucursal sucursalAtendida;
 
-    public Bodega(String nombre, int tamano, Sucursal sucursalAtendida) {
+    public Bodega(String nombre, int tamano, int capacidadTotal, Sucursal sucursalAtendida) {
         this.nombre = nombre;
         this.tamano = tamano;
+        this.capacidadTotal = capacidadTotal;
         this.sucursalAtendida = sucursalAtendida;
     }
 
@@ -60,6 +62,14 @@ public class Bodega {
 
     public void setSucursalAtendida(Sucursal sucursalAtendida) {
         this.sucursalAtendida = sucursalAtendida;
+    }
+
+    public int getCapacidadTotal() {
+        return capacidadTotal;
+    }
+
+    public void setCapacidadTotal(int capacidadTotal) {
+        this.capacidadTotal = capacidadTotal;
     }
 
 }
