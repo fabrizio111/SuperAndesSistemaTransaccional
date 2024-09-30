@@ -16,15 +16,15 @@ public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
         @Query(value = "SELECT * FROM sucursales", nativeQuery = true)
         Collection<Sucursal> darSucursales();
 
-        @Query(value = "SELECT * FROM sucursales WHERE idSucursal= :idSucursal", nativeQuery = true)
-        Sucursal darSucursal(@Param("idSucursal") int idSucursal);
+        @Query(value = "SELECT * FROM sucursales WHERE id_Sucursal= :id_Sucursal", nativeQuery = true)
+        Sucursal darSucursal(@Param("id_Sucursal") int id_Sucursal);
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO sucursales (idSucursal, nombre, tamano, direccion, telefono, ciudad_codigo_ciudad) VALUES (secuencia_sucursales.NEXTVAL, :nombre, :tamano, :direccion, :telefono, :ciudad_codigo_ciudad)", nativeQuery = true)
-        void insertSucursal(@Param("nombre") String nombre, @Param("tamano") Integer integer,
+        @Query(value = "INSERT INTO sucursales (id_Sucursal, nombre, tamano, direccion, telefono, ciudad_ubicada) VALUES (secuencia_sucursales.NEXTVAL, :nombre, :tamano, :direccion, :telefono, :ciudad_ubicada)", nativeQuery = true)
+        void insertSucursal(@Param("nombre") String nombre, @Param("tamano") Integer tamano,
                         @Param("direccion") String direccion, @Param("telefono") String telefono,
-                        @Param("ciudad_codigo_ciudad") Ciudad ciudad);
+                        @Param("ciudad_ubicada") Ciudad ciudadUbicada);
 
         @Modifying
         @Transactional
@@ -32,7 +32,7 @@ public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
         void actualizarSucursal(@Param("idSucursal") int idSucursal, @Param("nombre") String nombre,
                         @Param("direccion") String direccion, @Param("tamano") Integer integer,
                         @Param("telefono") String telefono,
-                        @Param("ciudad_codigo_ciudad") Ciudad ciudad);
+                        @Param("ciudad_codigo_ciudad") Ciudad ciudadUbicada);
 
         @Modifying
         @Transactional

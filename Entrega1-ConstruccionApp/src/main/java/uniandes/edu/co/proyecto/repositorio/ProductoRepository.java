@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.modelo.Producto;
 
-public interface ProductoRepository extends JpaRepository<Producto, Integer> {
+public interface ProductoRepository extends JpaRepository<Producto, String> {
 
         @Query(value = "SELECT * FROM productos", nativeQuery = true)
         Collection<Producto> darProductos();
