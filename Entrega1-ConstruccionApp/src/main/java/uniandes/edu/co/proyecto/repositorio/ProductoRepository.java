@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.modelo.Producto;
 
-public interface ProductoRepository extends JpaRepository<Producto, String> {
+public interface ProductoRepository extends JpaRepository<Producto, Integer> {
 
         @Query(value = "SELECT * FROM productos", nativeQuery = true)
         Collection<Producto> darProductos();
@@ -41,38 +41,53 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "DELETE FROM productos WHERE codigoBarras = :codigoBarras", nativeQuery = true)
         void eliminarProducto(@Param("codigoBarras") String codigoBarras);
 
-        @Query(value = "SELECT P.*" +
-                        "C.Nombre AS Categoria \r\n" +
-                        "FROM Productos P \r\n" +
-                        "INNER JOIN Categorias C ON P.categoria = C.codigo_categorias\r\n" +
-                        "WHERE P.precio_unitario BETWEEN :precio_min AND :precio_max\r\n" +
-                        "AND P.fecha_expiracion >= :fecha_expiracion_min\r\n" + 
-                        "AND EXISTS (\r\n" +
-                        "SELECT 1\r\n" +
-                        "FROM Almacenamiento_Productos AP\r\n" +
-                        "INNER JOIN Bodegas B ON BP.Bodega_asociada = B.id_Bodega\r\n" +
-                        "INNER JOIN Sucursales S ON B.Sucursal_atendida = S.id_Sucursal\r\n" +
-                        "WHERE AP.producto_asociado = P.codigo_barras\r\n"+
-                        "AND S.nombre = :nombreSucursal", nativeQuery = true)
-        Collection<Producto> mostrarProductosCaracteristicas(@Param("precio_min") float precio_min,
-                                                             @Param("precio_max") float precio_max,
-                                                             @Param("fecha_expiracion_min") String fecha_expiracion_min,
-                                                             @Param("nombreSucursal") String nombreSucursal);
+        @Query(value = "SELECT p.*\r\n" +  //
+                        "FROM PRODUCTOS p\r\n" + //
+                        "INNER JOIN\r\n" + //
+                        "ALMACENAMIENTO_PRODUCTOS ap ON p.CODIGO_BARRAS = ap.PRODUCTO_ASOCIADO\r\n" + //
+                        "INNER JOIN\r\n" + //
+                        "BODEGAS b ON ap.BODEGA_ASOCIADA = b.ID_BODEGA\r\n" +
+                        "INNER JOIN SUCURSALES s ON b.SUCURSAL_ATENDIDA = s.ID_SUCURSAL\r\n" + //
+                        "INNER JOIN CATEGORIAS c ON p.CATEGORIA = c.CODIGO\r\n" + //
+                        "WHERE\r\n" + //
+                        "p.PRECIO_UNITARIO BETWEEN :precioMinimo AND :precioMaximo\r\n" + //
+                        "AND p.FECHA_EXPIRACION >= TO_DATE(:fechaVencimiento, 'YYYY-MM-DD')\r\n" + //
+                        "AND (:nombreSucursal IS NULL OR b.SUCURSAL_ATENDIDA = :nombreSucursal)\r\n" + //
+                        "AND (:nombreCategoria IS NULL OR p.CATEGORIA = :nombreCategoria)", nativeQuery = true)
+        Collection<Producto> mostrarProductosCaracteristicas(@Param("precioMinimo") Float precioMinimo,
+                                                                @Param("precioMaximo") Float precioMaximo,
+                                                                @Param("fechaVencimiento") String fechaVencimiento,
+                                                                @Param("nombreSucursal") String nombreSucursal,
+                                                                @Param("nombreCategoria") String nombreCategoria);
 
-        @Query(value = "SELECT P.Nombre AS Producto,"+
-                        "P.Codigo_Barras AS IDProducto,"+
-                        "B.Nombre AS NombreBodega, " +
-                        "S.Nombre AS NombreSucursal," +
-                        "PR.Nombre AS Proveedor," +
-                        "AP.capacidad_bodega_prod AS CantidadActual,"+
-                        "AP.punto_Re_Orden AS CantidadMinima" +
-                        "FROM Productos P" +
-                        "INNER JOIN Almacenamiento_Productos AP ON P.CodigoBarras = AP.producto_asociado"+
-                        "INNER JOIN Bodegas B ON AP.Bodega_asociada = B.id_Bodega" +
-                        "INNER JOIN Sucursales S ON B.sucursal_atendida = S.id_Sucursal" +
-                        "INNER JOIN Productos_Suministrados PS ON P.CodigoBarras = PS.producto_asociado"+
-                        "INNER JOIN Proveedores PR ON PS.Proveedor_asociado = PR.NIT"+
-                        "WHERE AP.capacidad_bodega_prod < AP.punto_Re_Orden", nativeQuery=true)
+        @Query(value = "SELECT \r\n" + 
+                        "p.*,\r\n" +
+                        //"p.NOMBRE AS NOMBRE_PRODUCTO,\r\n" +
+                        "ap.* \r\n" +
+                        //"ap.PUNTO_RE_ORDEN AS cantidad_minima, \r\n"+
+                        //"ap.COSTO_PROM_PROD \r\n" +
+                        "FROM PRODUCTOS p\r\n" +
+                        "INNER JOIN ALMACENAMIENTO_PRODUCTOS ap ON P.CODIGO_BARRAS = AP.PRODUCTO_ASOCIADO\r\n"+
+                        "INNER JOIN BODEGAS b ON AP.BODEGA_ASOCIADA = B.ID_BODEGA\r\n"+
+                        "INNER JOIN SUCURSALES s ON B.SUCURSAL_ATENDIDA = S.ID_SUCURSAL\r\n" + 
+                        "WHERE S.NOMBRE = :nombreSucursal\r\n" + 
+                        "AND B.NOMBRE = :nombreBodega", nativeQuery = true)
+        Collection<Producto> mostrarInventarioBodega(@Param("nombreSucursal") String nombreSucursal, @Param("nombreBodega") String nombreBodega);                                                                
+
+        @Query(value = "SELECT p.*\r\n"+
+                        //"P.NOMBRE AS nombre_producto,\r\n"+
+                        //"b.ID_BODEGA, \r\n" +
+                        //"s.ID_SUCURSAL,\r\n" +
+                        //"S.NOMBRE AS nombre_sucursal,\r\n" +
+                        //"ap.CAPACIDAD_BOD_PROD,\r\n"+
+                        //"ap.PUNTO_RE_ORDEN,\r\n" +
+                        //"su.PROVEEDOR_ASOCIADO \r\n" +
+                        "FROM Productos p\r\n" +
+                        "INNER JOIN Almacenamiento_Productos ap ON p.CODIGO_BARRAS = ap.PRODUCTO_ASOCIADO\r\n"+
+                        "INNER JOIN Bodegas b ON ap.BODEGA_ASOCIADA = b.ID_BODEGA\r\n" +
+                        "INNER JOIN Sucursales s ON b.SUCURSAL_ATENDIDA = s.ID_SUCURSAL\r\n" +
+                        "INNER JOIN Suministros su ON p.CODIGO_BARRAS = su.PRODUCTO_ASOCIADO\r\n"+
+                        "WHERE ap.CAPACIDAD_BOD_PROD < ap.PUNTO_RE_ORDEN", nativeQuery=true)
         Collection<Producto> mostrarProductosOrdenCompra();
         
 

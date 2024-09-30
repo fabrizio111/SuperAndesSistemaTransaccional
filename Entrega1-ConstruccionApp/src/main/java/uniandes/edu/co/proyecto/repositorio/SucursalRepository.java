@@ -40,16 +40,14 @@ public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
         void eliminarSucursal(@Param("idSucursal") int idSucursal);
 
 
-        @Query(value = "S.id_Sucursal,\r\n" + //
-                        "S.Nombre AS NombreSucursal\r\n" + //
+        @Query(value = "SELECT S.*\r\n" + //
                         "FROM Sucursales S\r\n" + //
-                        "INNER JOIN \r\n" + //
-                        "Bodegas B ON S.ID_Sucursal = B.Sucursal_atendida\r\n" + //
+                        "INNER JOIN Bodegas B ON S.ID_Sucursal = B.Sucursal_atendida\r\n" + //
                         "INNER JOIN Almacenamiento_Productos AP ON B.id_Bodega = AP.Bodega_asociada\r\n" + //
                         "INNER JOIN Productos P ON AP.Producto_asociado = P.Codigo_barras\r\n" + //
-                        "WHERE (:codigoProducto IS NULL OR P.Codigo_Barras = :codigoProducto)\r\n" + //
-                                "AND (:nombreProducto IS NULL OR P.Nombre LIKE CONCAT('%',:nombreProducto, '%')", nativeQuery = true)
-        Collection<Sucursal> mostrarSucursalesDisponibilidadProducto(@Param("codigoProducto") String codigoProducto,
+                        "WHERE (:codigoBarras IS NULL OR p.CODIGO_BARRAS = :codigoBarras) " + //
+                        "AND (:nombreProducto IS NULL OR p.NOMBRE = :nombreProducto)", nativeQuery = true)
+        Collection<Sucursal> mostrarSucursalesDisponibilidadProducto(@Param("codigoBarras") String codigoBarras,
                                                                         @Param("nombreProducto") String nombreProducto);
 
 

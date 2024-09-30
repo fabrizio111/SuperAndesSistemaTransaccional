@@ -3,6 +3,7 @@ package uniandes.edu.co.proyecto.controller;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,20 +37,27 @@ public class BodegaController {
     }
 
     @GetMapping("/bodegas/consulta")
-    public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false) Collection<Producto> listaProductos,
-                                            @RequestParam(required=false) String nombreSucursal){
+    public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false) Collection<String> listaProductos,
+                                            @RequestParam(required=false) String idSucursal){
         try{
+
+            //int porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
             Map<String, Object> response = new HashMap<>();
+            
             Collection<Bodega> bodegas = new ArrayList<>();
-            int porcentaje=0;
-            if((listaProductos == null || listaProductos.isEmpty()) || (nombreSucursal == null || nombreSucursal.isEmpty())){
+            int porcentaje = 0;
+            System.out.println("Lista de productos: " + listaProductos);
+            System.out.println("ID Sucursal: " + idSucursal);
+
+            if((listaProductos == null || listaProductos.isEmpty()) || (idSucursal == null || idSucursal.isEmpty())){
                 bodegas = bodegaRepository.darBodegas();
             } else{
-                porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, nombreSucursal);
+                porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
                 
             }
-            response.put("porcentaje", porcentaje);
+            
             response.put("bodegas", bodegas);
+            response.put("porcentaje", porcentaje);
             return ResponseEntity.ok(response);
 
         } catch (Exception e){

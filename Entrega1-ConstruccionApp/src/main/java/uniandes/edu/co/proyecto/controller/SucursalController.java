@@ -1,5 +1,6 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,19 +34,23 @@ public class SucursalController {
     }
 
     @GetMapping("/sucursales/consulta")
-    public ResponseEntity<?> sucursalesconsulta(@RequestParam(required=false) String codigoProducto,
+    public ResponseEntity<?> sucursalesconsulta(@RequestParam(required=false) String codigoBarras,
                                                 @RequestParam(required=false) String nombreProducto){
         try{
             Map<String, Object> response = new HashMap<>();
-            Collection<Sucursal> sucursales;
-            if((codigoProducto == null || codigoProducto.isEmpty()) || (nombreProducto == null || nombreProducto.isEmpty())){
+            Collection<Sucursal> sucursales= new ArrayList<>();
+            Collection<Sucursal> sucursalesDisponibilidad = new ArrayList<>();
+            System.out.println("codigoBarras" + codigoBarras);
+            System.out.println("nombreProducto" + nombreProducto);
+            if((codigoBarras == null || codigoBarras.isEmpty()) && (nombreProducto == null || nombreProducto.isEmpty())){
                 sucursales = sucursalRepository.darSucursales();
             } else {
-                //sucursales = sucursalRepository.mostrarSucursalesDisponibilidadProducto(codigoProducto, nombreProducto);
+                sucursalesDisponibilidad = sucursalRepository.mostrarSucursalesDisponibilidadProducto(codigoBarras, nombreProducto);
             }
-            //response.put("sucursales", sucursales);
+            response.put("sucursales", sucursales);
+            response.put("mostrarSucursalesDisponibilidadProducto", sucursalesDisponibilidad);
             return ResponseEntity.ok(response);
-        } catch (Exception E){
+        } catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }

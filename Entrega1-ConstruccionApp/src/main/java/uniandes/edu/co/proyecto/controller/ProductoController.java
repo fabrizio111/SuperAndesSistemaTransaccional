@@ -39,19 +39,34 @@ public class ProductoController {
     public ResponseEntity<?> productosConsulta(@RequestParam(required=false) Float precio_min,
                                             @RequestParam(required=false) Float precio_max,
                                             @RequestParam(required=false) String fecha_expiracion_min,
-                                            @RequestParam(required=false) String nombreSucursal){
+                                            @RequestParam(required=false) String nombreCategoria,
+                                            @RequestParam(required=false) String nombreSucursal,
+                                            @RequestParam(required=false) String nombreBodega){
         try{
             Map<String, Object> response = new HashMap<>();
             Collection<Producto> productos = new ArrayList<>();
+            Collection<Producto> productosCaracteristicas = new ArrayList<>();
             Collection<Producto> productosOrdenCompra = new ArrayList<>();
-            if((precio_min == null) || (nombreSucursal == null || nombreSucursal.isEmpty()) || (precio_max == null) || (fecha_expiracion_min == null || fecha_expiracion_min.isEmpty())) {
-                productos = productoRepository.darProductos();
+            Collection<Producto> productosInventarioBodega = new ArrayList<>();
+            System.out.println("precio_min" + precio_min);
+            System.out.println("precio_max" + precio_max);
+            System.out.println("fecha_expiracion" + fecha_expiracion_min);
+            System.out.println("categoria" + nombreCategoria);
+            System.out.println("nombresucursal" + nombreSucursal);
+            System.out.println("nombrebodega" + nombreBodega);
+            productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
+            if(precio_min != null || precio_max != null || fecha_expiracion_min != null ) {
+                productosCaracteristicas = productoRepository.mostrarProductosCaracteristicas(precio_min, precio_max,fecha_expiracion_min,nombreSucursal, nombreCategoria);
+            } else if (nombreBodega != null || nombreSucursal != null){
+                productosInventarioBodega = productoRepository.mostrarInventarioBodega(nombreSucursal, nombreBodega);
             } else {
-                productos = productoRepository.mostrarProductosCaracteristicas(precio_min, precio_max,fecha_expiracion_min,nombreSucursal);
                 productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
+                productos = productoRepository.darProductos();
             }
-            response.put("productosCaracteristicas", productos);
+            response.put("productos", productos);
+            response.put("productosCaracteristicas", productosCaracteristicas);
             response.put("productosOrdenCompra", productosOrdenCompra);
+            response.put("inventarioBodega", productosInventarioBodega);
             return ResponseEntity.ok(response);
 
         }catch (Exception e){
