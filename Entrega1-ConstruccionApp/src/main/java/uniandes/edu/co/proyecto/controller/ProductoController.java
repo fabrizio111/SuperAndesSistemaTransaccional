@@ -44,7 +44,7 @@ public class ProductoController {
             Map<String, Object> response = new HashMap<>();
             Collection<Producto> productos = new ArrayList<>();
             Collection<Producto> productosOrdenCompra = new ArrayList<>();
-            if((Float.valueOf(precio_min) == null) || (nombreSucursal == null || nombreSucursal.isEmpty()) || (Float.valueOf(precio_max) == null) || (fecha_expiracion_min == null || fecha_expiracion_min.isEmpty())) {
+            if((precio_min == null) || (nombreSucursal == null || nombreSucursal.isEmpty()) || (precio_max == null) || (fecha_expiracion_min == null || fecha_expiracion_min.isEmpty())) {
                 productos = productoRepository.darProductos();
             } else {
                 productos = productoRepository.mostrarProductosCaracteristicas(precio_min, precio_max,fecha_expiracion_min,nombreSucursal);

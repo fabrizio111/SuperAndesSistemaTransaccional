@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 
-public interface SucursalRepository extends JpaRepository<Ciudad, Integer> {
+public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
 
         @Query(value = "SELECT * FROM sucursales", nativeQuery = true)
         Collection<Sucursal> darSucursales();
@@ -39,7 +39,7 @@ public interface SucursalRepository extends JpaRepository<Ciudad, Integer> {
         @Query(value = "DELETE FROM sucursales WHERE idSucursal = :idSucursal", nativeQuery = true)
         void eliminarSucursal(@Param("idSucursal") int idSucursal);
 
-        /*
+
         @Query(value = "S.id_Sucursal,\r\n" + //
                         "S.Nombre AS NombreSucursal\r\n" + //
                         "FROM Sucursales S\r\n" + //
@@ -48,9 +48,9 @@ public interface SucursalRepository extends JpaRepository<Ciudad, Integer> {
                         "INNER JOIN Almacenamiento_Productos AP ON B.id_Bodega = AP.Bodega_asociada\r\n" + //
                         "INNER JOIN Productos P ON AP.Producto_asociado = P.Codigo_barras\r\n" + //
                         "WHERE (:codigoProducto IS NULL OR P.Codigo_Barras = :codigoProducto)\r\n" + //
-                                "AND (:nombreProducto IS NULL OR P.Nombre LIKE %:nombreProducto%)")
+                                "AND (:nombreProducto IS NULL OR P.Nombre LIKE CONCAT('%',:nombreProducto, '%')", nativeQuery = true)
         Collection<Sucursal> mostrarSucursalesDisponibilidadProducto(@Param("codigoProducto") String codigoProducto,
                                                                         @Param("nombreProducto") String nombreProducto);
 
-        */
+
 }
