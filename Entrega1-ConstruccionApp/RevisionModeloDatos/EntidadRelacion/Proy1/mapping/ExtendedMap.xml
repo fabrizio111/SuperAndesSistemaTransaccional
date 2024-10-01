@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ExtendedMap class="oracle.dbtools.crest.model.xtdmapping.ExtendedMap">
+<mappings itemClass="oracle.dbtools.crest.model.xtdmapping.XtdMapping">
+<Mapping id="637EDB81-93AB93097029B3FC9E8A-03F6CA6D7F41" delID="637EDB81-A7EC-792A-9B5E-93AB93097029" oCont="33250A1A-8730-7826-53DE-17531567B861" oDP="583A4415-E4B1-3164-297F-C51966CE44D7" oID="637EDB81-A7EC-792A-9B5E-93AB93097029" tCont="79A64F7C-20DC-B98F-97A2-02014BE3DD9F" tDP="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" tID="B3FC9E8A-C602-1EA7-6652-03F6CA6D7F41">
+</Mapping>
+</mappings>
+</ExtendedMap>

@@ -1,0 +1,114 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="22872183-641F-97AD-D0CB-5CE0AA50D3B3" name="Empaques">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>E7FF4E5D-FAEB-12E7-3C09-912C15EF1C86</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Presentacion" id="B42E5DB4-0FDC-2A8A-3455-3C5FA0DA8F77">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>B5FBE95F-1E76-7783-283B-D8D3B5856A2F</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>200 CHAR</dataTypeSize>
+<ownDataTypeParameters>200 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CantidadPesentacion" id="662135D8-411F-CB60-41AC-69CBABF364E8">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>EAD36B1B-A9DF-049B-8003-A6C3F6C339FE</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="UnidadMedida" id="5063FD0F-0CAA-6F83-881F-45F46C6D0F63">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>00E04990-4B8E-502F-BC06-81D2985AFBCF</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>2 CHAR</dataTypeSize>
+<ownDataTypeParameters>2 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Productos_CodigoBarras" id="694BAF42-5906-8DCA-6494-437C97DFB0BF">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>8641B4B9-E6DD-1279-59BE-CCCF2B16DF0D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4D0501AF-9D02-E51E-BFEA-CD7477D61D35" referredColumn="F34DF9E9-195C-103B-8398-CEBC7DFDED68"/>
+</associations>
+</Column>
+<Column name="Empaques_ID" id="892FB8A9-4B1D-62B0-427F-95AE2EF650DE">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<isSurrogateColumn>true</isSurrogateColumn>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="0DC5D0ED-D397-F222-F947-1B8F915FC7D6" name="Empaques_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<indexColumnUsage>
+<colUsage columnID="892FB8A9-4B1D-62B0-427F-95AE2EF650DE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B2A5DB9D-4BD2-0937-ABEA-ABE0C406DB1D" name="Empaques__IDX">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<relationGeneratorID>39A820ED-ACF5-EDE7-893A-7B9BBB384581</relationGeneratorID>
+<indexColumnUsage>
+<colUsage columnID="694BAF42-5906-8DCA-6494-437C97DFB0BF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AE72ABB8-185F-1255-337E-D6AFCFD45640" name="Empaques_Productos_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>39A820ED-ACF5-EDE7-893A-7B9BBB384581</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="694BAF42-5906-8DCA-6494-437C97DFB0BF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

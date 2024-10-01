@@ -1,0 +1,91 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D9F8464E-ECFC-22A8-46B3-A740D2BDF91E" name="InformacionContactos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>3EE5C97B-AE93-6C3C-5DC0-87A9D2C90F2D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="NombreContacto" id="8A10AE63-F194-5FBC-F0E3-EC131963A971">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>22BCC535-56F6-302B-DFCE-04FB279E6B63</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ApellidoContacto" id="4E595FB6-A62F-EEB4-9D06-F90555474D4C">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>A7AD1E76-F922-7E8F-3320-E93CCE596865</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefonoProv" id="77D8CBC3-9371-E805-08CA-80A1510C2315">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>8C0212E2-5783-0FC3-BD90-0E92F2F323C9</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 CHAR</dataTypeSize>
+<ownDataTypeParameters>15 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Proveedores_NIT" id="98B708F0-12D8-4D8D-52D7-7B791A47FEEE">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>13F6AC64-1539-50C6-C804-540F13134341</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E2046B43-8677-EFA3-2027-57B27D8AEB36" referredColumn="58AEA1C4-BAF5-DD3C-F9F0-9A587F4FD71F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="0EED16AC-4EE8-41B5-49BC-FB45461311A8" name="InformacionContactos_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>46D402F7-A28A-3842-32DB-97F93597955A</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="98B708F0-12D8-4D8D-52D7-7B791A47FEEE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FE09045F-A4C2-28A1-A75C-B54979E83FF4" name="InformacionContactos_Proveedores_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-22 07:02:01 UTC</createdTime>
+<generatorID>D95B3632-6350-5257-34DE-A1088E590D84</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="98B708F0-12D8-4D8D-52D7-7B791A47FEEE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

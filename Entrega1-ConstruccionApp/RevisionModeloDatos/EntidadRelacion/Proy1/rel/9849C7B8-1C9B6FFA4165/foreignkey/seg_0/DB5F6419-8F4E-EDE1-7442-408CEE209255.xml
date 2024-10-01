@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DB5F6419-8F4E-EDE1-7442-408CEE209255" containerWithKeyObject="63218C4F-7828-7537-13EB-6602857CB120" localFKIndex="A925301C-EF2E-F141-EEF4-BD357A3AAD50" name="OrdenesDeCompras_Sucursales_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>681E43BC-BF6D-C32B-850F-EFF8B2D5A715</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<referredTableLongName>Sucursales</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>D3026B86-F0DF-3D19-9E62-9AE5792C46EE</referredTableID>
+<keyObject>D6A253D5-46C7-2C6D-AC2D-9C6128E6ADC4</keyObject>
+<referredKeyID>D6A253D5-46C7-2C6D-AC2D-9C6128E6ADC4</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>IDSucursal</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

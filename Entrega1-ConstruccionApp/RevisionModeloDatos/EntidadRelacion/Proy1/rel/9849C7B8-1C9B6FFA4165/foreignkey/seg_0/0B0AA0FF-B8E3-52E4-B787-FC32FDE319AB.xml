@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="0B0AA0FF-B8E3-52E4-B787-FC32FDE319AB" containerWithKeyObject="C7AE9ECD-C54A-AAEF-23EA-6C16EDB4ADA5" localFKIndex="E79434B0-FC58-CA40-C12F-E381524EB9F7" name="Guardado_Productos_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>0BFECD25-BA27-9539-B527-E55659325F8F</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<referredTableLongName>Productos</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>93B17E74-6D33-1E95-2F18-CD3F889B95B1</referredTableID>
+<keyObject>A553B790-55F1-3DEF-73FD-B5A3025D2828</keyObject>
+<referredKeyID>A553B790-55F1-3DEF-73FD-B5A3025D2828</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>CodigoBarras</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

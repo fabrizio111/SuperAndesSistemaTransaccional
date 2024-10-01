@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="OrdenesCompra" directorySegmentName="seg_0" id="681E43BC-BF6D-C32B-850F-EFF8B2D5A715">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:41:14 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<sourcePk>482D574D-D543-8FCD-701F-3701CE45EACB</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>realiza</nameOnSource>
+<nameOnTarget>asociado a</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>43B644E1-B458-4640-D20A-8AB841229093</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>457107D9-2134-8CE6-F67A-2B3FC810CD0C</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
