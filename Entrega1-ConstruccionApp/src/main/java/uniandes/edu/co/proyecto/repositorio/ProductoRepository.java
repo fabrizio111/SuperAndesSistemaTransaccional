@@ -7,9 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestParam;
 
-import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.modelo.Producto;
 
 public interface ProductoRepository extends JpaRepository<Producto, String> {
@@ -17,28 +15,39 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "SELECT * FROM productos", nativeQuery = true)
         Collection<Producto> darProductos();
 
-        @Query(value = "SELECT * FROM productos WHERE codigoBarras= :codigoBarras", nativeQuery = true)
+        @Query(value = "SELECT * FROM productos WHERE codigo_Barras= :codigoBarras", nativeQuery = true)
         Producto darProducto(@Param("codigoBarras") String codigoBarras);
 
-        @Modifying
-        @Transactional
-        @Query(value = "INSERT INTO productos (codigoBarras, nombre, costoBodega, precioUnitario, presentacion, especificacionEmpaque, espacioOcupado, pesoOcupado, fechaExpiracion, categoria) VALUES (:codigoBarras, :nombre, :costoBodega, :precioUnitario, :presentacion, :especificacionEmpaque, :espacioOcupado, :pesoOcupado, :fechaExpiracion, :categoria)", nativeQuery = true)
-        void insertProducto(@Param("nombre") String nombre,
-                        @Param("costoBodega") double costoBodega, @Param("precioUnitario") double precioUnitario,
-                        @Param("espacioOcupado") double espacioOcupado, @Param("pesoOcupado") double pesoOcupado,
-                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
+        @Query(value = "SELECT * FROM productos WHERE nombre= :nombre", nativeQuery = true)
+        Producto darProductoNombre(@Param("nombre") String nombre);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE productos SET nombre = :nombre, costoBodega = :costoBodega, precioUnitario = :precioUnitario, presentacion = :presentacion, especificacionEmpaque = :especificacionEmpaque, espacioOcupado = :espacioOcupado, pesoOcupado = :pesoOcupado, fechaExpiracion = :fechaExpiracion, categoria = :categoria WHERE codigoBarras = :codigoBarras", nativeQuery = true)
-        void actualizarProducto(@Param("codigoBarras") String codigoBarras, @Param("nombre") String nombre,
-                        @Param("costoBodega") double d, @Param("precioUnitario") double e,
-                        @Param("espacioOcupado") double espacioOcupado, @Param("pesoOcupado") double pesoOcupado,
-                        @Param("fechaExpiracion") String fechaExpiracion, @Param("categoria") Categoria categoria);
+        @Query(value = "INSERT INTO productos (codigo_Barras, nombre, costo_bodega, precio_unitario, espacio_ocupado, peso_ocupado, fecha_expiracion, categoria) VALUES (:codigoBarras, :nombre, :costoBodega, :precioUnitario, :espacioOcupado, :pesoOcupado, TO_DATE(:fechaExpiracion, 'YYYY-MM-DD'), :categoria)", nativeQuery = true)
+        void insertProducto(@Param("codigoBarras") String codigoBarras,
+                            @Param("nombre") String nombre,
+                            @Param("costoBodega") double costoBodega,
+                            @Param("precioUnitario") double precioUnitario,
+                            @Param("espacioOcupado") double espacioOcupado,
+                            @Param("pesoOcupado") double pesoOcupado,
+                            @Param("fechaExpiracion") String fechaExpiracion,
+                            @Param("categoria") Integer categoria);
 
         @Modifying
         @Transactional
-        @Query(value = "DELETE FROM productos WHERE codigoBarras = :codigoBarras", nativeQuery = true)
+        @Query(value = "UPDATE productos SET nombre = :nombre, costo_bodega = :costoBodega, precio_unitario = :precioUnitario, espacio_ocupado = :espacioOcupado, peso_ocupado = :pesoOcupado, fecha_expiracion = TO_DATE(:fechaExpiracion, 'YYYY-MM-DD'), categoria = :categoria WHERE codigo_Barras = :codigoBarras", nativeQuery = true)
+        void actualizarProducto(@Param("codigoBarras") String codigoBarras,
+                                @Param("nombre") String nombre,
+                                @Param("costoBodega") double costoBodega,
+                                @Param("precioUnitario") double precioUnitario,
+                                @Param("espacioOcupado") double espacioOcupado,
+                                @Param("pesoOcupado") double pesoOcupado,
+                                @Param("fechaExpiracion") String fechaExpiracion,
+                                @Param("categoria") Integer categoria);
+
+        @Modifying
+        @Transactional
+        @Query(value = "DELETE FROM productos WHERE codigo_Barras = :codigoBarras", nativeQuery = true)
         void eliminarProducto(@Param("codigoBarras") String codigoBarras);
 
         @Query(value = "SELECT p.*\r\n" +  //

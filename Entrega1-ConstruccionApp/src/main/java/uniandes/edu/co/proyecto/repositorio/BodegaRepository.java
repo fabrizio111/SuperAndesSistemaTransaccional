@@ -17,25 +17,26 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
         @Query(value = "SELECT * FROM bodegas", nativeQuery = true)
         Collection<Bodega> darBodegas();
 
-        @Query(value = "SELECT * FROM bodegas WHERE idBodega= :idBodega", nativeQuery = true)
+        @Query(value = "SELECT * FROM bodegas WHERE id_Bodega= :idBodega", nativeQuery = true)
         Bodega darBodega(@Param("idBodega") int idBodega);
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO bodegas (idBodega, nombre, tamano, capacidadTotal, sucursalAtendida) VALUES (secuencia_bodegas.NEXTVAL, :nombre, :tamano, :capacidadTotal :sucursalAtendida)", nativeQuery = true)
-        void insertBodega(@Param("nombre") String nombre, @Param("tamano") int tamano, @Param("capacidadTotal") int capacidadTotal,
-                        @Param("sucursalAtendida") Sucursal sucursal);
+        @Query(value = "INSERT INTO bodegas (id_Bodega, nombre, tamano, capacidad_Total, sucursal_Atendida) VALUES (secuencia_bodegas.NEXTVAL, :nombre, :tamano, :capacidadTotal, :sucursalAtendida)", nativeQuery = true)
+        void insertBodega(@Param("nombre") String nombre, @Param("tamano") int tamano,
+                        @Param("capacidadTotal") int capacidadTotal,
+                        @Param("sucursalAtendida") int sucursalAtendida);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE bodegas SET nombre = :nombre, tamano = :tamano, capacidadTotal= :capacidadTotal, sucursalAtendida = :sucursalAtendida WHERE idBodega = :idBodega", nativeQuery = true)
+        @Query(value = "UPDATE bodegas SET nombre = :nombre, tamano = :tamano, capacidad_Total= :capacidadTotal, sucursal_Atendida = :sucursalAtendida WHERE id_Bodega = :idBodega", nativeQuery = true)
         void actualizarBodega(@Param("idBodega") int idBodega, @Param("nombre") String nombre,
                         @Param("tamano") int tamano, @Param("capacidadTotal") int capacidadTotal,
-                        @Param("sucursalAtendida") Sucursal sucursalAtendida);
+                        @Param("sucursalAtendida") int sucursalAtendida);
 
         @Modifying
         @Transactional
-        @Query(value = "DELETE FROM bodegas WHERE idBodega = :idBodega", nativeQuery = true)
+        @Query(value = "DELETE FROM bodegas WHERE id_Bodega = :idBodega", nativeQuery = true)
         void eliminarBodega(@Param("idBodega") int idBodega);
 
         @Query(value = "SELECT\r\n" + //

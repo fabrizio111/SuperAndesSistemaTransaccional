@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+import oracle.sql.DATE;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones.EstadosOrden;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.modelo.Proveedor;
@@ -25,18 +26,18 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_ordenes_compra.NEXTVAL, :fecha_creacion, :fecha_entrega, :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)
-        void insertOrdenCompra(@Param("fecha_creacion") Date fecha_creacion, @Param("fecha_entrega") Date fecha_entrega,
-                        @Param("estado") EstadosOrden estadosOrden, @Param("sucursal_asociada") Sucursal sucursal,
-                        @Param("proveedor_asociado") Proveedor proveedor);
+        @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_orden_compra.NEXTVAL, TO_DATE(:fecha_creacion, 'YYYY-MM-DD'), TO_DATE(:fecha_entrega, 'YYYY-MM-DD'), :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)
+        void insertOrdenCompra(@Param("fecha_creacion") String fecha_creacion, @Param("fecha_entrega") String fecha_entrega,
+                        @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal,
+                        @Param("proveedor_asociado") Integer proveedor);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE ordenes_compras SET fecha_creacion = :fecha_creacion, fecha_entrega = :fecha_entrega, estado = :estado, sucursal_asociada = :sucursal_asociada, proveedor_asociado = :proveedor_asociado WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
+        @Query(value = "UPDATE ordenes_compras SET fecha_creacion = TO_DATE(:fecha_creacion, 'YYYY-MM-DD'), fecha_entrega = TO_DATE(:fecha_entrega, 'YYYY-MM-DD'), estado = :estado, sucursal_asociada = :sucursal_asociada, proveedor_asociado = :proveedor_asociado WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
         void actualizarOrdenCompra(@Param("id_orden_compra") int id_orden_compra,
-                        @Param("fecha_creacion") Date fecha_creacion, @Param("fecha_entrega") Date fecha_entrega,
-                        @Param("estado") String estado, @Param("sucursal_asociada") String sucursal_asociada,
-                        @Param("proveedor_asociado") String proveedor_asociado);
+                        @Param("fecha_creacion") String fecha_creacion, @Param("fecha_entrega") String fecha_entrega,
+                        @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal_asociada,
+                        @Param("proveedor_asociado") Integer proveedor_asociado);
 
         @Modifying
         @Transactional

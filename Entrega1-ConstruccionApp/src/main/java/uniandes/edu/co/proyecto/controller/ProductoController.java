@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,6 +30,26 @@ public class ProductoController {
         try {
             Collection<Producto> productos = productoRepository.darProductos();
             return ResponseEntity.ok(productos);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/productos/{codigoBarras}")
+    public ResponseEntity<Producto> producto(@PathVariable("codigoBarras") String codigoBarras) {
+        try {
+            Producto producto = productoRepository.darProducto(codigoBarras);
+            return ResponseEntity.ok(producto);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/productos/consulta/{nombre}")
+    public ResponseEntity<Producto> productoNombre(@PathVariable("nombre") String nombre) {
+        try {
+            Producto producto = productoRepository.darProductoNombre(nombre);
+            return ResponseEntity.ok(producto);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
@@ -77,9 +98,11 @@ public class ProductoController {
     @PostMapping("/productos/new/save")
     public ResponseEntity<String> productoGuardar(@RequestBody Producto producto) {
         try {
-            productoRepository.insertProducto(producto.getNombre(), producto.getCostoBodega(),
-                    producto.getPrecioUnitario(), producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
-                    producto.getCategoria());
+            productoRepository.insertProducto(producto.getCodigoBarras(),
+                    producto.getNombre(), producto.getCostoBodega(),
+                    producto.getPrecioUnitario(), producto.getEspacioOcupado(),
+                    producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                    producto.getCategoria().getCodigo());
             return new ResponseEntity<>("Producto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el producto", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -93,7 +116,7 @@ public class ProductoController {
         try {
             productoRepository.actualizarProducto(codigoBarras, producto.getNombre(), producto.getCostoBodega(),
                     producto.getPrecioUnitario(),producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
-                    producto.getCategoria());
+                    producto.getCategoria().getCodigo());
             return new ResponseEntity<>("Producto actualizado existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar el producto", HttpStatus.INTERNAL_SERVER_ERROR);

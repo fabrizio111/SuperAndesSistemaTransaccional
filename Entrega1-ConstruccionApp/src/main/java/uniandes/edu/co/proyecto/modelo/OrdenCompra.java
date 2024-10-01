@@ -19,8 +19,8 @@ public class OrdenCompra {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id_orden_compra;
-    private Date fecha_creacion;
-    private Date fecha_entrega;
+    private String fecha_creacion;
+    private String fecha_entrega;
 
     @Enumerated(EnumType.STRING)
     private Enumeraciones.EstadosOrden estado;
@@ -37,7 +37,7 @@ public class OrdenCompra {
         ;
     }
 
-    public OrdenCompra(int id_orden_compra, Date fecha_creacion, Date fecha_entrega, Enumeraciones.EstadosOrden estado,
+    public OrdenCompra(int id_orden_compra, String fecha_creacion, String fecha_entrega, Enumeraciones.EstadosOrden estado,
             Sucursal sucursal_asociada, Proveedor proveedor_asociado) {
         this.id_orden_compra = id_orden_compra;
         this.fecha_creacion = fecha_creacion;
@@ -47,24 +47,23 @@ public class OrdenCompra {
         this.proveedor_asociado = proveedor_asociado;
     }
 
-    
     public void setId_orden_compra(int id_orden_compra) {
         this.id_orden_compra = id_orden_compra;
     }
 
-    public Date getFecha_creacion() {
+    public String getFecha_creacion() {
         return fecha_creacion;
     }
 
-    public void setFecha_creacion(Date fecha_creacion) {
+    public void setFecha_creacion(String fecha_creacion) {
         this.fecha_creacion = fecha_creacion;
     }
 
-    public Date getFecha_entrega() {
+    public String getFecha_entrega() {
         return fecha_entrega;
     }
 
-    public void setFecha_entrega(Date fecha_entrega) {
+    public void setFecha_entrega(String fecha_entrega) {
         this.fecha_entrega = fecha_entrega;
     }
 

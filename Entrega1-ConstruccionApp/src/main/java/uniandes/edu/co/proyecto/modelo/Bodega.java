@@ -19,7 +19,7 @@ public class Bodega {
     private int capacidadTotal;
 
     @ManyToOne
-    @JoinColumn(name = "sucursalAtendida", referencedColumnName = "idSucursal")
+    @JoinColumn(name = "sucursal_atendida", referencedColumnName = "idSucursal")
     private Sucursal sucursalAtendida;
 
     public Bodega(String nombre, int tamano, int capacidadTotal, Sucursal sucursalAtendida) {

@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class BodegaController {
+
     @Autowired
     private BodegaRepository bodegaRepository;
 
@@ -66,7 +67,7 @@ public class BodegaController {
     @PostMapping("/bodegas/new/save")
     public ResponseEntity<String> bodegaGuardar(@RequestBody Bodega bodega) {
         try {
-            bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida());
+            bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida().getIdSucursal());
             return new ResponseEntity<>("Bodega creada existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear la bodega", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -78,7 +79,7 @@ public class BodegaController {
     public ResponseEntity<String> bodegaEditarGuardar(@PathVariable("idBodega") int idBodega,
             @RequestBody Bodega bodega) {
         try {
-            bodegaRepository.actualizarBodega(idBodega, bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida());
+            bodegaRepository.actualizarBodega(idBodega, bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(), bodega.getSucursalAtendida().getIdSucursal());
             return new ResponseEntity<>("Bodega actualizada existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar la ciudad", HttpStatus.INTERNAL_SERVER_ERROR);
