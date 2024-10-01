@@ -34,25 +34,26 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                         @Param("tamano") int tamano, @Param("capacidadTotal") int capacidadTotal,
                         @Param("sucursalAtendida") int sucursalAtendida);
 
+
         @Modifying
         @Transactional
         @Query(value = "DELETE FROM bodegas WHERE id_Bodega = :idBodega", nativeQuery = true)
         void eliminarBodega(@Param("idBodega") int idBodega);
 
-        @Query(value = "SELECT\r\n" + //
-                        "(SUM(e.CANTIDAD_PRESENTACION * ap.CAPACIDAD_BOD_PROD) / b.TAMANO) * 100 AS PORCENTAJE_OCUPACION\r\n" + //
+        @Query(value = "SELECT\r\n" +
+                        "b.ID_BODEGA AS FF, b.CAPACIDAD_TOTAL AS AA,\r\n" +  //
+                        "((SUM(ap.CAPACIDAD_BOD_PROD * p.PESO_OCUPADO) / b.CAPACIDAD_TOTAL)/1000000) * 100 AS PORCENTAJE_OCUPACION\r\n" + //
                         "FROM BODEGAS b\r\n" + //
                         "INNER JOIN ALMACENAMIENTO_PRODUCTOS ap ON b.ID_BODEGA = ap.BODEGA_ASOCIADA\r\n" + //
                         "INNER JOIN PRODUCTOS p ON ap.PRODUCTO_ASOCIADO = p.CODIGO_BARRAS\r\n" + //
-                        "INNER JOIN EMPAQUES e ON p.CODIGO_BARRAS = e.PROD_CODIGO_BARRAS\r\n" + //
+                        //"INNER JOIN EMPAQUES e ON p.CODIGO_BARRAS = e.PROD_CODIGO_BARRAS\r\n" + //
                         "WHERE\r\n" + //
-                        "b.SUCURSAL_ATENDIDA = :id_Sucursal\r\n" + //
-                        "AND p.CODIGO_BARRAS IN (:lista_Productos)\r\n" + //
-                        "GROUP BY\r\n" + //
-                        "b.ID_BODEGA,\r\n" + //
-                        "b.TAMANO\r\n" + //
-                        "ORDER BY\r\n" + //
-                        "b.ID_BODEGA", nativeQuery = true)
-        int mostrarPorcentajeOcupacionBodega(@Param("lista_Productos") Collection<String> listaProductos,@Param("id_Sucursal") String idSucursal);
+                        "b.SUCURSAL_ATENDIDA = ?\r\n" + //
+                        "AND p.CODIGO_BARRAS IN (?)\r\n" + //
+                        "GROUP BY b.ID_BODEGA, b.CAPACIDAD_TOTAL\r\n" + //
+                        "ORDER BY b.ID_BODEGA", nativeQuery = true)
+        Collection<Bodega> mostrarPorcentajeOcupacionBodega(@Param("listaProductos") String listaProductos,
+                                                                @Param("idSucursal") Integer idSucursal);
+
 
 }

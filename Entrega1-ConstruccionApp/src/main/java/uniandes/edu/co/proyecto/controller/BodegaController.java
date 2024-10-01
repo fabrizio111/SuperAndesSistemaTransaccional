@@ -1,6 +1,7 @@
 package uniandes.edu.co.proyecto.controller;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -37,18 +38,20 @@ public class BodegaController {
     }
 
     @GetMapping("/bodegas/consulta")
-    public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false) Collection<String> listaProductos,
-                                            @RequestParam(required=false) String idSucursal){
+    public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false) String listaProductos,
+                                            @RequestParam(required=false) Integer idSucursal){
         try{
-
             //int porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
             Map<String, Object> response = new HashMap<>();
             Collection<Bodega> bodegas = new ArrayList<>();
-            int porcentaje = 0;
+            Collection<Bodega> porcentaje = new ArrayList<>();
             System.out.println("Lista de productos: " + listaProductos);
             System.out.println("ID Sucursal: " + idSucursal);
-
-            if((listaProductos == null || listaProductos.isEmpty()) || (idSucursal == null || idSucursal.isEmpty())){
+            // Convertir listaProductos a una colección si no es null
+            //Collection<String> listaProductosCollection = (lista_Productos != null && !lista_Productos.isEmpty()) 
+            //? Arrays.asList(lista_Productos.split(","))
+            //: new ArrayList<>();
+            if((listaProductos.isEmpty()) || (idSucursal == null )){
                 bodegas = bodegaRepository.darBodegas();
             } else{
                 porcentaje = bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos, idSucursal);
