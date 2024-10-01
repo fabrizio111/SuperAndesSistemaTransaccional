@@ -1,7 +1,6 @@
 package uniandes.edu.co.proyecto.repositorio;
 
 import java.util.Collection;
-import java.util.Date;
 // import java.util.Enum;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,11 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
-import oracle.sql.DATE;
-import uniandes.edu.co.proyecto.modelo.Enumeraciones.EstadosOrden;
+
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
-import uniandes.edu.co.proyecto.modelo.Proveedor;
-import uniandes.edu.co.proyecto.modelo.Sucursal;
+
 
 public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Integer> {
 
