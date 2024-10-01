@@ -1,0 +1,112 @@
+{
+	"info": {
+		"_postman_id": "c2312a9a-55d1-48e0-bed0-33f92845fab6",
+		"name": "4. Proveedores",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-c2312a9a-55d1-48e0-bed0-33f92845fab6?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nit\": 909090900,\n  \"nombre\": \"Proveedor ABC\",\n  \"direccion\": \"Calle 123, Bogotá, Colombia\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/proveedores/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"proveedores",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar Proveedores",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nit\": 909090900,\n  \"nombre\": \"Proveedor Natalia VC\",\n  \"direccion\": \"Calle 123, Bogotá, Colombia\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/proveedores/909090900/edit/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"proveedores",
+						"909090900",
+						"edit",
+						"save"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

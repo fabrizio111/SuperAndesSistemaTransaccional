@@ -1,0 +1,124 @@
+{
+	"info": {
+		"_postman_id": "90da4639-c3df-4376-9bd6-ff8b613d5620",
+		"name": "5. Categorias",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-90da4639-c3df-4376-9bd6-ff8b613d5620?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear una categoria",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Alcoholes\",\n    \"descripcion\": \"Categoría que incluye diversos alcoholes.\",\n    \"almacenamiento\": \"Guardar en un lugar seco y a temperatura ambiente\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/categorias/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"categorias",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar cierta categoria",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							" ",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Codigo</th>",
+							"        <th>Descripcion</th>",
+							"        <th>Almacenamiento</th>",
+							"        <th>Nombre</th>",
+							"    </tr>",
+							"    <tr>",
+							"        <td>{{codigo}}</td>",
+							"        <td>{{descripcion}}</td>",
+							"        <td>{{almacenamiento}}</td>",
+							"        <td>{{nombre}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return pm.response.json(); // Returns the single object directly",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/categorias/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"categorias",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,174 @@
+{
+	"info": {
+		"_postman_id": "35367e6d-05b1-41d6-8c97-7f1f66e9a4a4",
+		"name": "7. Orden de Compra",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-35367e6d-05b1-41d6-8c97-7f1f66e9a4a4?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear Orden Compra",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fecha_creacion\": \"2023-11-27\",\n    \"fecha_entrega\": \"2024-01-15\",\n    \"estado\": \"VIGENTE\",\n    \"sucursal_asociada\": {\n        \"idSucursal\": 1\n       }\n    ,\n    \"proveedor_asociado\": {\n        \"nit\": 123456789\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/ordenesCompras/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"ordenesCompras",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar Ordenes de Compra",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							"",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>ID Orden Compra</th>",
+							"        <th>Fecha Creación</th>",
+							"        <th>Fecha Entrega</th>",
+							"        <th>Estado</th>",
+							"        <th>Sucursal Asociada</th>",
+							"        <th>Proveedor Asociado</th>",
+							"    </tr>",
+							"    ",
+							"    {{#each response}}",
+							"        <tr>",
+							"            <td>{{id_orden_compra}}</td>",
+							"            <td>{{fecha_creacion}}</td>",
+							"            <td>{{fecha_entrega}}</td>",
+							"            <td>{{estado}}</td>",
+							"            <td>{{sucursal_asociada.nombre}}</td>",
+							"            <td>{{proveedor_asociado.nombre}}</td>",
+							"        </tr>",
+							"    {{/each}}",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.json()}",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/ordenesCompras",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"ordenesCompras"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Anular Orden Compra",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fecha_creacion\": \"2023-11-27\",\n    \"fecha_entrega\": \"2024-01-15\",\n    \"estado\": \"VIGENTE\",\n    \"sucursal_asociada\": {\n        \"idSucursal\": 1\n    },\n    \"proveedor_asociado\": {\n        \"nit\": 123456789\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/ordenesCompras/3/cambioEstado",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"ordenesCompras",
+						"3",
+						"cambioEstado"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

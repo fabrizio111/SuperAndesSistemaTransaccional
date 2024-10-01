@@ -1,0 +1,129 @@
+{
+	"info": {
+		"_postman_id": "dd77da69-8c6f-47d9-8ec0-530fab131b33",
+		"name": "3.Bodegas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-dd77da69-8c6f-47d9-8ec0-530fab131b33?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear una bodega",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Bodega Central\",\n  \"tamano\": 5000,\n  \"capacidadTotal\": 800,\n  \"sucursalAtendida\":{\n    \"idSucursal\": 1\n  } \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/bodegas/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"bodegas",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar bodegas",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/bodegas",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"bodegas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar bodega",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/bodegas/5/delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"bodegas",
+						"5",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

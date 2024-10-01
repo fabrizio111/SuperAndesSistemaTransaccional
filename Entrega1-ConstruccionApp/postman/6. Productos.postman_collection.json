@@ -1,0 +1,279 @@
+{
+	"info": {
+		"_postman_id": "f4f66684-7aee-4593-bb68-417a04099f6e",
+		"name": "6. Productos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-f4f66684-7aee-4593-bb68-417a04099f6e?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"codigoBarras\": \"ee3e3e3e3e\",\n    \"nombre\": \"Vino tinto\",\n    \"costoBodega\": 240000,\n    \"precioUnitario\": 60000,\n    \"espacioOcupado\": 15,\n    \"pesoOcupado\": 800,\n    \"fechaExpiracion\": \"2024-12-31\",\n    \"categoria\": {\n      \"codigo\": 8  \n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/productos/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar cierto producto (id)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							" ",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Codigo Barras</th>",
+							"        <th>Nombre</th>",
+							"        <th>Costo Bodega</th>",
+							"        <th>Precio Unitario</th>",
+							"        <th>Espacio Ocupado</th>",
+							"        <th>Peso Ocupado</th>",
+							"        <th>Fecha Expiracion</th>",
+							"        <th>Categoria</th>",
+							"    </tr>",
+							"",
+							"    <tr>",
+							"        <td>{{response.codigoBarras}}</td>",
+							"        <td>{{response.nombre}}</td>",
+							"        <td>{{response.costoBodega}}</td>",
+							"        <td>{{response.precioUnitario}}</td>",
+							"        <td>{{response.espacioOcupado}}</td>",
+							"        <td>{{response.pesoOcupado}}</td>",
+							"        <td>{{response.fechaExpiracion}}</td>",
+							"        <td>{{response.categoria.nombre}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.json()};",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/productos/123456789001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"123456789001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar cierto producto (nombre)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							" ",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Codigo Barras</th>",
+							"        <th>Nombre</th>",
+							"        <th>Costo Bodega</th>",
+							"        <th>Precio Unitario</th>",
+							"        <th>Espacio Ocupado</th>",
+							"        <th>Peso Ocupado</th>",
+							"        <th>Fecha Expiracion</th>",
+							"        <th>Categoria</th>",
+							"    </tr>",
+							"",
+							"    <tr>",
+							"        <td>{{response.codigoBarras}}</td>",
+							"        <td>{{response.nombre}}</td>",
+							"        <td>{{response.costoBodega}}</td>",
+							"        <td>{{response.precioUnitario}}</td>",
+							"        <td>{{response.espacioOcupado}}</td>",
+							"        <td>{{response.pesoOcupado}}</td>",
+							"        <td>{{response.fechaExpiracion}}</td>",
+							"        <td>{{response.categoria.nombre}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.json()};",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/superandes/productos/consulta/Manzana Roja",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"consulta",
+						"Manzana Roja"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var template = `",
+							"<style type=\"text/css\">",
+							"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"    .tftable tr {background-color:#ffffff;}",
+							"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"    .tftable tr:hover {background-color:#e0ffff;}",
+							"</style>",
+							"",
+							"<table class=\"tftable\" border=\"1\">",
+							"    <tr>",
+							"        <th>Message</th>",
+							"    </tr>",
+							"    <tr>",
+							"        <td>{{response}}</td>",
+							"    </tr>",
+							"</table>",
+							"`;",
+							"",
+							"function constructVisualizerPayload() {",
+							"    return {response: pm.response.text()}",
+							"}",
+							"",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"codigoBarras\": \"123456789001\",\n    \"nombre\": \"Manzana Azul\",\n    \"costoBodega\": 1000,\n    \"precioUnitario\": 1500.0,\n    \"espacioOcupado\": 10.0,\n    \"pesoOcupado\": 1500.0,\n    \"fechaExpiracion\": \"2024-10-10\",\n    \"categoria\": {\n        \"codigo\": 1\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/productos/123456789001/edit/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"123456789001",
+						"edit",
+						"save"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

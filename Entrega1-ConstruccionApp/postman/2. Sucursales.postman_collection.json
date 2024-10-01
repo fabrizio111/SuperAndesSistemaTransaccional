@@ -1,0 +1,57 @@
+{
+	"info": {
+		"_postman_id": "173cd072-3d5e-4963-96ba-e4e463183ac5",
+		"name": "2. Sucursales",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/38679987-173cd072-3d5e-4963-96ba-e4e463183ac5?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "Crear una sucursal",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Sucursal Centro\",\n  \"tamano\": 15000,\n  \"direccion\": \"Calle 123 #45-67\",\n  \"telefono\": \"3123456789\",\n  \"ciudadUbicada\": {\n    \"codigo_Ciudad\": 1\n  }\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/superandes/sucursales/new/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"sucursales",
+						"new",
+						"save"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

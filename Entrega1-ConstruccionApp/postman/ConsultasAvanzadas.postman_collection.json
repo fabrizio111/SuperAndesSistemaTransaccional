@@ -1,0 +1,188 @@
+{
+	"info": {
+		"_postman_id": "62e5a13b-6002-4d3c-879c-9bcdacfc0e05",
+		"name": "ConsultasAvanzadas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38679987",
+		"_collection_link": "https://gold-station-338295.postman.co/workspace/Superandes~17a84e4e-9665-48ee-88e6-bcbe08d90274/collection/32617449-62e5a13b-6002-4d3c-879c-9bcdacfc0e05?action=share&source=collection_link&creator=38679987"
+	},
+	"item": [
+		{
+			"name": "ConsultaAvanzada1",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/superandes/bodegas/consulta?listaProductos=123456789001&idSucursal=1",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"bodegas",
+						"consulta"
+					],
+					"query": [
+						{
+							"key": "listaProductos",
+							"value": "123456789001"
+						},
+						{
+							"key": "idSucursal",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ConsultaAvanzada2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/superandes/productos/consulta?precio_min=1000&precio_max=3000&fecha_expiracion_min=2023-10-10&idSucursal=Sucursal Occidente&categoria=Frutas Frescas",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"consulta"
+					],
+					"query": [
+						{
+							"key": "precio_min",
+							"value": "1000"
+						},
+						{
+							"key": "precio_max",
+							"value": "3000"
+						},
+						{
+							"key": "fecha_expiracion_min",
+							"value": "2023-10-10"
+						},
+						{
+							"key": "idSucursal",
+							"value": "Sucursal Occidente"
+						},
+						{
+							"key": "categoria",
+							"value": "Frutas Frescas"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ConsultaAvanzada3",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/superandes/productos/consulta?nombreSucursal=Sucursal Oriente&nombreBodega=Bodega Oriente",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"consulta"
+					],
+					"query": [
+						{
+							"key": "nombreSucursal",
+							"value": "Sucursal Oriente"
+						},
+						{
+							"key": "nombreBodega",
+							"value": "Bodega Oriente"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ConsultaAvanzada4",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/superandes/sucursales/consulta?codigoBarras=123456789001",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"sucursales",
+						"consulta"
+					],
+					"query": [
+						{
+							"key": "codigoBarras",
+							"value": "123456789001"
+						},
+						{
+							"key": "nombreProducto",
+							"value": "Manzana Roja",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ConsultaAvanzada5",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/superandes/productos/consulta",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"superandes",
+						"productos",
+						"consulta"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
