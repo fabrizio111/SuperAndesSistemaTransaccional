@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
+import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -50,12 +51,9 @@ public class OrdenCompraController {
     }
 
     @PostMapping("/ordenesCompras/{id_orden_compra}/cambioEstado")
-    public ResponseEntity<String> anularOrdenCompra(@PathVariable("id_orden_compra") int id_orden_compra) {
+    public ResponseEntity<String> anularOrdenCompra(@PathVariable("id_orden_compra") int id_orden_compra, 
+        @RequestBody OrdenCompra ordenCompra) {
         try {
-            // Obtener la orden de compra existente
-            OrdenCompra ordenCompra = ordenCompraRepository.findById(id_orden_compra)
-                    .orElseThrow(() -> new Exception("Orden de compra no encontrada"));
-
             // Verificar si la orden de compra está en estado "entregada"
             if (ordenCompra.getEstado() == Enumeraciones.EstadosOrden.ENTREGADA) {
                 return new ResponseEntity<>("No se puede anular una orden de compra en estado 'entregada'", HttpStatus.BAD_REQUEST);
