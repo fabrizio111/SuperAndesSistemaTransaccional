@@ -1,0 +1,48 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Compras" directorySegmentName="seg_0" id="C54AB2BE-47AC-453E-95FD-8904DBAE4826">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:39:15 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<nameOnSource>comprados</nameOnSource>
+<nameOnTarget>tiene</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>396571C2-0353-2A3F-2981-EE49C42C8A26</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>457107D9-2134-8CE6-F67A-2B3FC810CD0C</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<attribute name="cantidadProd" id="4E3A46EB-05B9-70F6-D32D-BE680D6E36F3">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:39:32 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</attribute>
+<attribute name="precioProd" id="AECDD198-2DCE-40BC-A3EF-352F8EA1B220">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:39:45 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</attribute>
+</attributes>
+</Relation>

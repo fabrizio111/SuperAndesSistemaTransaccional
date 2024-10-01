@@ -1,0 +1,114 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D3026B86-F0DF-3D19-9E62-9AE5792C46EE" name="Sucursales">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>43B644E1-B458-4640-D20A-8AB841229093</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="IDSucursal" id="E9D24C9C-2B23-C1A9-38A4-5FA9F31CD7F9">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>56ACFA20-4F5A-B5C2-E99E-B52629175CA4</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Nombre" id="E1BD8BB5-FEE9-F928-710C-7CA4058B19A2">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>52E25E02-73ED-F2A2-0631-C91056B68A18</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Tamano" id="3405CA4A-11DD-409A-C29E-F322B6CFC586">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>7982D914-445A-E392-85C0-DCC24E0BBA46</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Direccion" id="75A8DC8F-3055-21B9-1DCE-6BF8B6A21744">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>82C3DED9-8FDB-2132-7270-A3969798994D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40 CHAR</dataTypeSize>
+<ownDataTypeParameters>40 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Telefono" id="F34AE45C-529E-09F5-D0C4-2411DEF1E675">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>F540F592-BAF1-B927-DEAA-3F5233D30A4D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 CHAR</dataTypeSize>
+<ownDataTypeParameters>15 CHAR,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Ciudad_CodigoCiudad" id="B1E8743C-9A09-6EDF-3F05-F9EFE2835F36">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>7BED06D3-932A-52AD-CEDF-B6DB99AA802D</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9F47B372-DFB2-5C30-4739-D37163854A99" referredColumn="19D53DD6-26E7-A876-77C7-E8B345D92AF4"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D6A253D5-46C7-2C6D-AC2D-9C6128E6ADC4" name="Sucursales_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>482D574D-D543-8FCD-701F-3701CE45EACB</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E9D24C9C-2B23-C1A9-38A4-5FA9F31CD7F9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F4D9D78E-70F0-9444-6EF5-DE35DB42D238" name="Sucursales_Ciudad_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>AAC85AB3-D663-FA8D-37D1-1F1916125F4F</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B1E8743C-9A09-6EDF-3F05-F9EFE2835F36"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

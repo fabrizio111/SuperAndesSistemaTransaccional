@@ -1,0 +1,63 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="24CE5E3E-8C3F-84D6-1BC0-17BECC4E8BB1" name="Perecederos">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>D90B880A-F1DF-013B-64AE-27A80372F621</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CodigoCategorias" id="8EE9F25F-7615-2A99-E8F9-D7278D8D14DD">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>E3CCF3F4-7CF6-5914-F3A0-6344AB9401E7</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="5F470B14-C59B-1F4E-201D-F9A8679F1E74" referredColumn="30CAA3B8-71F2-3CCE-779C-CA3B4E7D8C28"/>
+</associations>
+</Column>
+<Column name="FechaVencimiento" id="EF9B2361-D7A1-724B-ED81-F71CE15E0FEA">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>597E4929-BC03-9268-1EAC-AFA0622B3411</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="FDEBAA7B-6860-039E-D3F6-F9221E5E00FC" name="Perecederos_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>E5251BF6-46BE-0E3D-182C-353818E63BDB</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8EE9F25F-7615-2A99-E8F9-D7278D8D14DD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="51890BEE-F446-D990-B384-C07A75108D47" name="Perecederos_Categorias_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>4ED6E5D7-E2F2-0CA7-5EDF-8F2E431A8780</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8EE9F25F-7615-2A99-E8F9-D7278D8D14DD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

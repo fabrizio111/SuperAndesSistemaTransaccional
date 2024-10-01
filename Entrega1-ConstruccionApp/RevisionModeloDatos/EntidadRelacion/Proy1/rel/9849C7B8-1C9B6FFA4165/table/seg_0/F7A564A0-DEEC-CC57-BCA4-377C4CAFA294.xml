@@ -1,0 +1,102 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="F7A564A0-DEEC-CC57-BCA4-377C4CAFA294" name="Compras">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Productos_CodigoBarras" id="CDA2BA00-1081-8FD7-4D47-E843589075E9">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 CHAR</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="1164E400-F537-7D63-CD09-A4470CA6DB4E" referredColumn="F34DF9E9-195C-103B-8398-CEBC7DFDED68"/>
+</associations>
+</Column>
+<Column name="OrdenesDeCompras_IDOrdenCompra" id="FF0E624B-69B0-CEA8-B0C8-8EA76C402B81">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="1B432934-45EB-40D6-0402-8E76283E5ABD" referredColumn="09863A3B-F4DE-5C8B-B551-CCA55581E77A"/>
+</associations>
+</Column>
+<Column name="cantidadProd" id="53EB6E9B-44E8-7E32-43FA-70CD61DF963F">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>4E3A46EB-05B9-70F6-D32D-BE680D6E36F3</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<isRelationshipColumn>true</isRelationshipColumn>
+</Column>
+<Column name="precioProd" id="0069301B-CF16-17C2-8C47-3B3879CB6C4D">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>AECDD198-2DCE-40BC-A3EF-352F8EA1B220</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<isRelationshipColumn>true</isRelationshipColumn>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="467E7C54-C5A0-050F-9AA5-FD91B73F3227" name="Compras_PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CDA2BA00-1081-8FD7-4D47-E843589075E9"/>
+<colUsage columnID="FF0E624B-69B0-CEA8-B0C8-8EA76C402B81"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F7E1D784-2798-91F6-1095-38B3E1D49F05" name="Compras_Productos_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>C54AB2BE-47AC-453E-95FD-8904DBAE4826</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CDA2BA00-1081-8FD7-4D47-E843589075E9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0449E0F2-0500-B114-FF54-901E33E59C85" name="Compras_OrdenesDeCompras_FK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 00:15:09 UTC</createdTime>
+<generatorID>C54AB2BE-47AC-453E-95FD-8904DBAE4826</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FF0E624B-69B0-CEA8-B0C8-8EA76C402B81"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

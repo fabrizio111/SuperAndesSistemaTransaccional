@@ -1,0 +1,118 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="457107D9-2134-8CE6-F67A-2B3FC810CD0C" name="OrdenesDeCompras">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:37:03 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="IDOrdenCompra" id="51DE93EF-1F65-AF59-FA0B-37DC969F0DB6">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:38:03 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="FechaCreacion" id="87F2CF0C-7466-5E91-1576-EB00D23A8C87">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-09-01 05:17:53 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="FechaEsperada" id="CD7BB494-C3E2-1FA9-0CB3-DBAF35199E65">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:38:14 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Estado" id="F1E6CDAF-81AE-5BF9-C885-702187D3F8A3">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-23 14:38:46 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<constraintName>EstadosPosibles</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>0</use>
+<dataTypeSize>10 CHAR</dataTypeSize>
+<listOfValues>
+<valueDef value="Anulado" description=""/>
+<valueDef value="Entregado" description=""/>
+<valueDef value="Vigente" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="IDSucursal" id="0D6A84E8-4B93-406E-78F6-E0903752810E">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-27 01:10:54 UTC</createdTime>
+<generatorID>681E43BC-BF6D-C32B-850F-EFF8B2D5A715</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<referedAttribute>56ACFA20-4F5A-B5C2-E99E-B52629175CA4</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="NIT" id="1F6A254F-2C50-BC61-5DD6-DFA3C38FE5AF">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-27 01:20:54 UTC</createdTime>
+<generatorID>5D5140B8-CC2A-1092-211E-B6F97D8E0EAB</generatorID>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<referedAttribute>261C19FC-2D44-FCBC-1660-57A57B5EF391</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="51E7CD5D-7FF2-E97E-8DC6-E49A3B2E25C7" name="OrdenesDeCompras PK">
+<createdBy>nataliavillegas</createdBy>
+<createdTime>2024-08-27 01:21:56 UTC</createdTime>
+<ownerDesignName>Proy1</ownerDesignName>
+<engineerTo>
+<item key="9849C7B8-77C4-7D8B-6946-1C9B6FFA4165" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>51DE93EF-1F65-AF59-FA0B-37DC969F0DB6</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

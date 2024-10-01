@@ -24,15 +24,15 @@ public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
         @Query(value = "INSERT INTO sucursales (id_Sucursal, nombre, tamano, direccion, telefono, ciudad_ubicada) VALUES (secuencia_sucursales.NEXTVAL, :nombre, :tamano, :direccion, :telefono, :ciudad_ubicada)", nativeQuery = true)
         void insertSucursal(@Param("nombre") String nombre, @Param("tamano") Integer tamano,
                         @Param("direccion") String direccion, @Param("telefono") String telefono,
-                        @Param("ciudad_ubicada") Ciudad ciudadUbicada);
+                        @Param("ciudad_ubicada") Integer ciudadUbicada);
 
         @Modifying
         @Transactional
         @Query(value = "UPDATE sucursales SET nombre = :nombre, direccion = :direccion, tamano = :tamano, telefono = :telefono, ciudad_codigo_ciudad = :ciudad_codigo_ciudad WHERE idSucursal = :idSucursal", nativeQuery = true)
-        void actualizarSucursal(@Param("idSucursal") int idSucursal, @Param("nombre") String nombre,
+        void actualizarSucursal(@Param("idSucursal") Integer idSucursal, @Param("nombre") String nombre,
                         @Param("direccion") String direccion, @Param("tamano") Integer integer,
                         @Param("telefono") String telefono,
-                        @Param("ciudad_codigo_ciudad") Ciudad ciudadUbicada);
+                        @Param("ciudad_codigo_ciudad") Integer ciudadUbicada);
 
         @Modifying
         @Transactional

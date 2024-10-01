@@ -56,10 +56,10 @@ public class SucursalController {
     }
 
     @PostMapping("/sucursales/new/save")
-    public ResponseEntity<String> sucursalGuardar(@RequestBody Sucursal sucursal) {
+    public ResponseEntity<?> sucursalGuardar(@RequestBody Sucursal sucursal) {
         try {
             sucursalRepository.insertSucursal(sucursal.getNombre(), sucursal.getTamano(), sucursal.getDireccion(),
-                    sucursal.getTelefono(), sucursal.getCiudadUbicada());
+                    sucursal.getTelefono(), sucursal.getCiudadUbicada().getCodigo_Ciudad());
             return new ResponseEntity<>("Sucursal creada existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear la sucursal", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -72,7 +72,7 @@ public class SucursalController {
             @RequestBody Sucursal sucursal) {
         try {
             sucursalRepository.actualizarSucursal(idSucursal, sucursal.getNombre(), sucursal.getDireccion(),
-                    sucursal.getTamano(), sucursal.getTelefono(), sucursal.getCiudadUbicada());
+                    sucursal.getTamano(), sucursal.getTelefono(), sucursal.getCiudadUbicada().getCodigo_Ciudad());
             return new ResponseEntity<>("Sucursal actualizada existosamente", HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al actualizar la sucursal", HttpStatus.INTERNAL_SERVER_ERROR);
