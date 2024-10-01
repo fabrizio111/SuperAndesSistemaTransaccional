@@ -31,9 +31,9 @@
     Entrega1-ConstruccionApp > src > main > java > uniandes > edu > co > proyecto > ProyectoApplication.java
     ```
 
-7. Ejecuta la clase `ProyectoApplication.java` seleccionando la opción "Run Java" en Visual Studio Code.
+7. Ejecute la clase `ProyectoApplication.java` seleccionando la opción "Run Java" en Visual Studio Code.
 
-8. Espera a que la terminal de Visual Studio Code muestre un mensaje similar al siguiente:
+8. Espere a que la terminal de Visual Studio Code muestre un mensaje similar al siguiente:
 
         ```plaintext
         2024-09-30T23:14:33.831-05:00  INFO 55209 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
