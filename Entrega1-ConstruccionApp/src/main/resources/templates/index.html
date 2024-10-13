@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAndes</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+    <style>
+        body, html {
+            height: 100%;
+        }
+        .center-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        .content {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container center-container">
+        <div class="content">
+            <h1>Bienvenido al administrador de SuperAndes</h1>
+            <img th:src="@{/images/logo.png}" alt="Logo" class="img-fluid mb-4" width="250"/>
+            <div>
+                <a th:href="@{/ciudades}" class="btn btn-primary mb-2">Ciudades</a>
+                <a th:href="@{/sucursales}" class="btn btn-primary mb-2">Sucursales</a>
+                <a th:href="@{/bodegas}" class="btn btn-primary mb-2">Bodegas</a>
+                <a th:href="@{/proveedores}" class="btn btn-primary mb-2">Proveedores</a>
+                <a th:href="@{/categorias}" class="btn btn-primary mb-2">Categorias</a>
+
+            </div>
+            <div>
+                <a th:href="@{/productos}" class="btn btn-primary mb-2">Productos</a>
+                <a th:href="@{/ordenesCompras}" class="btn btn-primary mb-2">Ordenes de Compras</a>
+                <a th:href="@{/recepcionesProductos}" class="btn btn-primary mb-2">Recepciones de Productos</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

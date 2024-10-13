@@ -10,7 +10,8 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ui.Model;
+import org.springframework.stereotype.Controller;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
@@ -21,21 +22,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@RestController
+@Controller
 public class BodegaController {
 
     @Autowired
     private BodegaRepository bodegaRepository;
 
     @GetMapping("/bodegas")
-    public ResponseEntity<Collection<Bodega>> bodegas() {
+    public String bodegas(Model model) {
         try {
             Collection<Bodega> bodegas = bodegaRepository.darBodegas();
-            return ResponseEntity.ok(bodegas);
-        } catch (Exception E) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("bodegas", bodegas);
+            return "bodegas";
+        } catch (Exception e) {
+            model.addAttribute("error", "Error al obtener las bodegas");
+            return "errorListado";
         }
     }
+
 
     // @GetMapping("/bodegas/consulta")
     // public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false)
@@ -86,8 +90,7 @@ public class BodegaController {
             Map<String, Object> bodegaInfo = new HashMap<>();
             bodegaInfo.put("idBodega", ((BigDecimal) fila[0]).longValue()); // ID de la bodega
             bodegaInfo.put("capacidadTotal", ((BigDecimal) fila[1]).longValue()); // Capacidad total de la bodega
-            bodegaInfo.put("porcentajeOcupacion", (Double) fila[2]); // Porcentaje de ocupación calculado
-
+            bodegaInfo.put("porcentajeOcupacion", (Double) fila[2]); // Porcentaje de ocupación calculado 
             response.add(bodegaInfo);
         }
 

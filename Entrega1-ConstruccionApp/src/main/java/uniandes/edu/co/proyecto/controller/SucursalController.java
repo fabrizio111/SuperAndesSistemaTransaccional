@@ -8,7 +8,9 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+
 
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
@@ -18,18 +20,20 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@RestController
+@Controller
 public class SucursalController {
     @Autowired
     private SucursalRepository sucursalRepository;
 
     @GetMapping("/sucursales")
-    public ResponseEntity<Collection<Sucursal>> sucursales() {
+    public String sucursales(Model model) {
         try {
             Collection<Sucursal> sucursales = sucursalRepository.darSucursales();
-            return ResponseEntity.ok(sucursales);
+            model.addAttribute("sucursales", sucursales);
+            return "sucursales";
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("error", "Error al obtener las sucursales");
+            return "errorListado";
         }
     }
 

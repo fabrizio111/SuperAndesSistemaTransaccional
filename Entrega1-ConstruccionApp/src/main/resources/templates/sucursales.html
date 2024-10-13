@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucursales</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="text-center">
+        <h1>Lista de Sucursales</h1>
+        <table class="table table-hover table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Tamaño</th>
+                    <th scope="col">Direccion</th>
+                    <th scope="col">Telefono</th>
+                    <th scope="col">Ciudad</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:each="sucursal : ${sucursales}">
+                    <tr>
+                        <td th:text="${sucursal.idSucursal}"></td>
+                        <td th:text="${sucursal.nombre}"></td>
+                        <td th:text="${sucursal.tamano}"></td>
+                        <td th:text="${sucursal.direccion}"></td>
+                        <td th:text="${sucursal.telefono}"></td>
+                        <td th:text="${sucursal.ciudadUbicada.getNombre()}"></td>
+                        <td>
+                            <a th:href="@{/sucursales/{id}/editar(id=${sucursal.idSucursal})}" class="btn btn-primary">
+                                Editar
+                            </a>
+
+                            <a th:href="@{/sucursales/{id}/eliminar(id=${sucursal.idSucursal})}" class="btn btn-danger"
+                               onclick="return confirm('¿Estas seguro que desea eliminar esta sucursal?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                </th:block>
+            </tbody>
+        </table>
+        <div>
+            <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </div>
+    </div>
+</body>
+</html>

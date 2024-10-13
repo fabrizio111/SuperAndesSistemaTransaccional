@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "ProyectoApplication",
+            "request": "launch",
+            "mainClass": "uniandes.edu.co.proyecto.ProyectoApplication",
+            "projectName": ""
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-ProyectoApplication<proyecto>",
             "request": "launch",
             "cwd": "${workspaceFolder}",

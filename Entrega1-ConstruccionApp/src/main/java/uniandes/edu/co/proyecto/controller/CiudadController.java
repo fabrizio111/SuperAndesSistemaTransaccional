@@ -5,7 +5,8 @@ import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.repositorio.CiudadRepository;
@@ -15,20 +16,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
-@RestController
+@Controller
 public class CiudadController {
     @Autowired
     private CiudadRepository ciudadRepository;
 
     @GetMapping("/ciudades")
-    public ResponseEntity<Collection<Ciudad>> ciudades(){
-        try {
+    public String ciudades(Model model){
+        try{
             Collection<Ciudad> ciudades = ciudadRepository.darCiudades();
-            return ResponseEntity.ok(ciudades);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("ciudades", ciudades);
+            return "ciudades";
+        }
+        catch (Exception e){
+            model.addAttribute("error", "Error al obtener las ciudades");
+            return "errorListado";
         }
     }
+
 
     @PostMapping ("/ciudades/new/save")
     public ResponseEntity<String> ciudadGuardar(@RequestBody Ciudad ciudad){
