@@ -5,7 +5,8 @@ import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ui.Model;
+import org.springframework.stereotype.Controller;
 
 import uniandes.edu.co.proyecto.modelo.Categoria;
 import uniandes.edu.co.proyecto.repositorio.CategoriaRepository;
@@ -14,13 +15,24 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@RestController
+@Controller
 public class CategoriaController {
 
     @Autowired
     private CategoriaRepository categoriaRepository;
 
     @GetMapping("/categorias")
+    public String categorias(Model model) {
+        try {
+            Collection<Categoria> categorias = categoriaRepository.darCategorias();
+            model.addAttribute("categorias", categorias);
+            return "categorias";
+        } catch (Exception e) {
+            model.addAttribute("error", "Error al obtener las categorias");
+            return "errorListado";
+        }
+    }
+
     public ResponseEntity<Collection<Categoria>>categorias() {
         try {
             Collection<Categoria> categorias = categoriaRepository.darCategorias();

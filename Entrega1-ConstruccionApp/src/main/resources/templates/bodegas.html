@@ -29,10 +29,10 @@
                         <td th:text="${bodega.capacidadTotal}"></td>
                         <td th:text="${bodega.sucursalAtendida.getNombre()}"></td>
                         <td>
-                            <a th:href="@{/bodegas/{id}/editar(id=${bodega.idBodega})}" class="btn btn-primary">
+                            <a th:href="@{/bodegas/{id}/edit/save(id=${bodega.idBodega})}" class="btn btn-primary">
                                 Editar
                             </a>
-                            <a th:href="@{/bodegas/{id}/eliminar(id=${bodega.idBodega})}" class="btn btn-danger"
+                            <a th:href="@{/bodegas/{id}/delete(id=${bodega.idBodega})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta bodega?')">
                                 Eliminar
                             </a>

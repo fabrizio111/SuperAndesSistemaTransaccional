@@ -5,7 +5,8 @@ import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.RecepcionProducto;
 import uniandes.edu.co.proyecto.repositorio.RecepcionProductoRepository;
@@ -14,19 +15,21 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@RestController
+@Controller
 public class RecepcionProductoController {
 
     @Autowired
     private RecepcionProductoRepository recepcionProductoRepository;
 
     @GetMapping("/recepcionesProductos")
-    public ResponseEntity<Collection<RecepcionProducto>> recepcionesProductos() {
+    public String recepcionesProductos(Model model) {
         try {
-            Collection<RecepcionProducto> recepcionProductos = recepcionProductoRepository.darRecepcionProductos();
-            return ResponseEntity.ok(recepcionProductos);
+            Collection<RecepcionProducto> recepcionesProductos = recepcionProductoRepository.darRecepcionProductos();
+            model.addAttribute("recepcionesProductos", recepcionesProductos);
+            return "recepcionesProductos";
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("error", "Error al obtener las recepciones de producto");
+            return "errorListado";
         }
     }
 

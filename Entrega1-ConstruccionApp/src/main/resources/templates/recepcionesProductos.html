@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecepcionProducto</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="text-center">
+        <h1>Lista de Recepciones de Productos</h1>
+        <table class="table table-hover table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Bodega Asociada</th>
+                    <th scope="col">Orden de Comrpa Asociada</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:each="recepciones : ${recepcionesProductos}">
+                    <tr>
+                        <td th:text="${recepciones.recepcionProductoPK.getBodegaAsociada().getNombre()}"></td>
+                        <td th:text="${recepciones.recepcionProductoPK.getOrdenCompraAsociada().getId_orden_compra()}"></td>
+                        <td th:text="${recepciones.fecha}"></td>
+                        <td>
+                            <a th:href="@{/recepcionesProductos/{id}/edit/save(id=${recepciones.recepcionProductoPK})}" class="btn btn-primary">
+                                Editar
+                            </a>
+                            <a th:href="@{/recepcionesProductos/{id}/delete(id=${recepciones.recepcionProductoPK})}" class="btn btn-danger"
+                               onclick="return confirm('¿Estas seguro que desea eliminar esta recepcion de producto?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                </th:block>
+            </tbody>
+        </table>
+        <div>
+            <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </div>
+    </div>
+</body>
+</html>

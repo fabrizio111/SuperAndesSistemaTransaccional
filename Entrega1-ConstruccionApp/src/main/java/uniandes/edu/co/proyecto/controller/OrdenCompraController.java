@@ -5,7 +5,8 @@ import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
@@ -15,19 +16,21 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@RestController
+@Controller
 public class OrdenCompraController {
 
     @Autowired
     private OrdenCompraRepository ordenCompraRepository;
 
     @GetMapping("/ordenesCompras")
-    public ResponseEntity<Collection<OrdenCompra>> ordenesCompra() {
+    public String ordenesCompras(Model model) {
         try {
-            Collection<OrdenCompra> ordenescompra = ordenCompraRepository.darOrdenesCompra();
-            return ResponseEntity.ok(ordenescompra);
+            Collection<OrdenCompra> ordenesCompras = ordenCompraRepository.darOrdenesCompra();
+            model.addAttribute("ordenesCompras", ordenesCompras);
+            return "ordenesCompras";
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("error", "Error al obtener las ordenes de compra");
+            return "errorListado";
         }
     }
 

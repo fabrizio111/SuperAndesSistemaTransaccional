@@ -8,7 +8,8 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
@@ -18,13 +19,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@RestController
+@Controller
 public class ProductoController {
 
     @Autowired
     private ProductoRepository productoRepository;
 
     @GetMapping("/productos")
+    public String productos(Model model) {
+        try {
+            Collection<Producto> productos = productoRepository.darProductos();
+            model.addAttribute("productos", productos);
+            return "productos";
+        } catch (Exception e) {
+            model.addAttribute("error", "Error al obtener los productos");
+            return "errorListado";
+        }
+    }
+
     public ResponseEntity<Collection<Producto>> productos() {
         try {
             Collection<Producto> productos = productoRepository.darProductos();

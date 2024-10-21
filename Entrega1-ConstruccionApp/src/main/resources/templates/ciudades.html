@@ -23,10 +23,10 @@
                         <td th:text="${ciudad.codigo_Ciudad}"></td>
                         <td th:text="${ciudad.nombre}"></td>
                         <td>
-                            <a th:href="@{/ciudades/{id}/editar(id=${ciudad.codigo_Ciudad})}" class="btn btn-primary">
+                            <a th:href="@{/ciudades/{id}/edit/save(id=${ciudad.codigo_Ciudad})}" class="btn btn-primary">
                                 Editar
                             </a>
-                            <a th:href="@{/ciudades/{id}/eliminar(id=${ciudad.codigo_Ciudad})}" class="btn btn-danger"
+                            <a th:href="@{/ciudades/{id}/delete(id=${ciudad.codigo_Ciudad})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta ciudad?')">
                                 Eliminar
                             </a>

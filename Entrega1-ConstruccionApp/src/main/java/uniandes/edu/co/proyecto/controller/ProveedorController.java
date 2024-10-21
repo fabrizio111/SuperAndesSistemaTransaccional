@@ -1,11 +1,11 @@
 package uniandes.edu.co.proyecto.controller;
 
 import java.util.Collection;
-
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
 
 import uniandes.edu.co.proyecto.modelo.Proveedor;
 import uniandes.edu.co.proyecto.repositorio.ProveedorRepository;
@@ -14,18 +14,20 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@RestController
+@Controller
 public class ProveedorController {
     @Autowired
     private ProveedorRepository proveedorRepository;
 
     @GetMapping("/proveedores")
-    public ResponseEntity<Collection<Proveedor>> proveedores() {
+    public String proveedores(Model model) {
         try {
             Collection<Proveedor> proveedores = proveedorRepository.darProveedores();
-            return ResponseEntity.ok(proveedores);
+            model.addAttribute("proveedores", proveedores);
+            return "proveedores";
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            model.addAttribute("error", "Error al obtener los proveedores");
+            return "errorListado";
         }
     }
 

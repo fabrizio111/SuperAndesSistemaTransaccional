@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="text-center">
+        <h1>Lista de Productos</h1>
+        <table class="table table-hover table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Codigo de Barras</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Costo Bodega</th>
+                    <th scope="col">Precio Unitario</th>
+                    <th scope="col">Espacio Ocupado</th>
+                    <th scope="col">Peso Ocupado</th>
+                    <th scope="col">Fecha de Expiración</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:each="producto : ${productos}">
+                    <tr>
+                        <td th:text="${producto.codigoBarras}"></td>
+                        <td th:text="${producto.nombre}"></td>
+                        <td th:text="${producto.costoBodega}"></td>
+                        <td th:text="${producto.precioUnitario}"></td>
+                        <td th:text="${producto.espacioOcupado}"></td>
+                        <td th:text="${producto.pesoOcupado}"></td>
+                        <td th:text="${producto.fechaExpiracion}"></td>
+                        <td th:text="${producto.categoria.getNombre()}"></td>
+
+                        <td>
+                            <a th:href="@{/productos/{id}/edit/save(id=${producto.codigoBarras})}" class="btn btn-primary">
+                                Editar
+                            </a>
+                            <a th:href="@{/productos/{id}/delete(id=${producto.codigoBarras})}" class="btn btn-danger"
+                               onclick="return confirm('¿Estas seguro que desea eliminar este producto?')">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                </th:block>
+            </tbody>
+        </table>
+        <div>
+            <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -31,11 +31,11 @@
                         <td th:text="${sucursal.telefono}"></td>
                         <td th:text="${sucursal.ciudadUbicada.getNombre()}"></td>
                         <td>
-                            <a th:href="@{/sucursales/{id}/editar(id=${sucursal.idSucursal})}" class="btn btn-primary">
+                            <a th:href="@{/sucursales/{id}/edit/save(id=${sucursal.idSucursal})}" class="btn btn-primary">
                                 Editar
                             </a>
 
-                            <a th:href="@{/sucursales/{id}/eliminar(id=${sucursal.idSucursal})}" class="btn btn-danger"
+                            <a th:href="@{/sucursales/{id}/delete(id=${sucursal.idSucursal})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta sucursal?')">
                                 Eliminar
                             </a>
