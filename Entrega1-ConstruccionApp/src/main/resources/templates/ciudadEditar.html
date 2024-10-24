@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar ciudad</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <form th:action = "@{'/ciudades/'+${codigo_Ciudad}+'/edit/save'}" th:object = "${ciudad}" method = "post">
+        <div th:replace = "~{fragments/ciudadForm :: ciudadForm(titulo='Editar Ciudad', ciudad=${ciudad})}">
+        </div>
+        </form>
+</body>
+</html>
+

@@ -23,7 +23,7 @@
                         <td th:text="${ciudad.codigo_Ciudad}"></td>
                         <td th:text="${ciudad.nombre}"></td>
                         <td>
-                            <a th:href="@{/ciudades/{id}/edit/save(id=${ciudad.codigo_Ciudad})}" class="btn btn-primary">
+                            <a th:href="@{/ciudades/{id}/edit(id=${ciudad.codigo_Ciudad})}" class="btn btn-primary">
                                 Editar
                             </a>
                             <a th:href="@{/ciudades/{id}/delete(id=${ciudad.codigo_Ciudad})}" class="btn btn-danger"
@@ -37,6 +37,7 @@
         </table>
         <div>
             <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+            <a th:href="@{ciudades/new}" class="btn btn-primary">Crear Ciudad</a>
         </div>
     </div>
 </body>

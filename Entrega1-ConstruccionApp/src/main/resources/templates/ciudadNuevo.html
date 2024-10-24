@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Ciudad</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <form action = "#" th:action = "@{/ciudades/new/save}" method = "post">
+        <div th:replace = "~{fragments/ciudadForm :: ciudadForm(titulo = 'Crear Ciudad')}"></div>
+        </form>
+</body>
+</html>

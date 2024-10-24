@@ -68,5 +68,5 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                         "ORDER BY b.ID_BODEGA", nativeQuery = true)
         Collection<Object[]> mostrarPorcentajeOcupacionBodega(@Param("listaProductos") List<String> listaProductos,
                         @Param("idSucursal") Integer idSucursal);
-
+        // Clase propia que determine el tipo de retorno esperada. Clase de respuesta, para que pueda guardar lo que esta devolviendo, los atributos mapeados.
 }
