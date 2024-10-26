@@ -9,6 +9,11 @@
 <body>
     <div class="text-center">
         <h1>Lista de Productos</h1>
+        <form th:action="@{/productos/buscar}" method="get" class="form-inline justify-content-center mb-3">
+            <input type="text" name="codigo" class="form-control mr-2" placeholder="Buscar por código barras">
+            <input type="text" name="nombre" class="form-control mr-2" placeholder="Buscar por nombre">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
         <table class="table table-hover table-bordered">
             <thead class="thead-dark">
                 <tr>
@@ -33,8 +38,7 @@
                         <td th:text="${producto.espacioOcupado}"></td>
                         <td th:text="${producto.pesoOcupado}"></td>
                         <td th:text="${producto.fechaExpiracion}"></td>
-                        <td th:text="${producto.categoria.getNombre()}"></td>
-
+                        <td th:text="${producto.categoria.nombre}"></td>
                         <td>
                             <a th:href="@{/productos/{id}/edit(id=${producto.codigoBarras})}" class="btn btn-primary">
                                 Editar

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class CategoriaController {
@@ -46,15 +47,20 @@ public class CategoriaController {
         return "redirect:/categorias";
     }
 
-    @GetMapping("/categorias/{codigo_Categoria}")
-    public ResponseEntity<Categoria> categoria(@PathVariable("codigo_Categoria") int codigo) {
-        try {
-            Categoria categoria = categoriaRepository.darCategoria(codigo);
-            return ResponseEntity.ok(categoria);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    @GetMapping("/categorias/buscar")
+    public String buscarCategoria(@RequestParam(value = "codigo", required = false) Integer codigo,
+                                  @RequestParam(value = "nombre", required = false) String nombre,
+                                  Model model) {
+        Collection<Categoria> categorias = null;
+        if (codigo != null) {
+            categorias = categoriaRepository.buscarPorCodigo(codigo);
+        } else if (nombre != null && !nombre.isEmpty()) {
+            categorias = categoriaRepository.buscarPorNombre(nombre);
         }
+        model.addAttribute("categorias", categorias);
+        return "categoriaDetalle";
     }
+
 
     @GetMapping("/categorias/{Codigo}/delete")
     public String categoriaEliminar(@PathVariable("Codigo") int Codigo) {

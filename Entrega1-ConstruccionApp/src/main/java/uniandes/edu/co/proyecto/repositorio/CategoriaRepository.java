@@ -15,8 +15,12 @@ public interface CategoriaRepository extends JpaRepository<Categoria, Integer> {
     @Query(value = "SELECT * FROM categorias", nativeQuery = true)
     Collection<Categoria> darCategorias();
 
-    @Query(value = "SELECT * FROM categorias WHERE Codigo= :Codigo", nativeQuery = true)
-    Categoria darCategoria(@Param("Codigo") int Codigo);
+    @Query(value = "SELECT * FROM categorias WHERE Nombre LIKE '%' || :Nombre || '%'", nativeQuery = true)
+    Collection<Categoria> buscarPorNombre(@Param("Nombre") String Nombre);
+
+    @Query(value = "SELECT * FROM categorias WHERE Codigo = :Codigo", nativeQuery = true)
+    Collection<Categoria> buscarPorCodigo(@Param("Codigo") int Codigo);
+
 
     @Modifying
     @Transactional

@@ -18,8 +18,11 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "SELECT * FROM productos WHERE codigo_Barras= :codigoBarras", nativeQuery = true)
         Producto darProducto(@Param("codigoBarras") String codigoBarras);
 
-        @Query(value = "SELECT * FROM productos WHERE nombre= :nombre", nativeQuery = true)
-        Producto darProductoNombre(@Param("nombre") String nombre);
+        @Query(value = "SELECT * FROM productos WHERE codigo_Barras = :codigoBarras", nativeQuery = true)
+        Collection<Producto> buscarPorCodigoBarras(@Param("codigoBarras") String codigoBarras);
+
+        @Query(value = "SELECT * FROM productos WHERE nombre LIKE '%' || :nombre || '%'", nativeQuery = true)
+        Collection<Producto> buscarPorNombre(@Param("nombre") String nombre);
 
         @Modifying
         @Transactional
