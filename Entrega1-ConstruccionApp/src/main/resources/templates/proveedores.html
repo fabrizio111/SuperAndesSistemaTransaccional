@@ -25,9 +25,11 @@
                         <td th:text="${proveedor.nombre}"></td>
                         <td th:text="${proveedor.direccion}"></td>
                         <td>
+                            <!--
                             <a th:href="@{/proveedores/{id}/edit/save(id=${proveedor.NIT})}" class="btn btn-primary">
                                 Editar
                             </a>
+                            -->
                             <a th:href="@{/proveedores/{id}/delete(id=${proveedor.NIT})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta ciudad?')">
                                 Eliminar
@@ -37,8 +39,11 @@
                 </th:block>
             </tbody>
         </table>
-        <div>
+        <div class = "text-center">
+            <a th:href='@{proveedores/new}' class="btn btn-primary">Añadir Proveedor</a>
+            <a th:href="@{suministros/new}" class="btn btn-primary">Añadir Suministros</a>
             <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </br>
         </div>
     </div>
 </body>

@@ -35,7 +35,7 @@ public interface SucursalRepository extends JpaRepository<Sucursal, Integer> {
 
         @Modifying
         @Transactional
-        @Query(value = "DELETE FROM sucursales WHERE idSucursal = :idSucursal", nativeQuery = true)
+        @Query(value = "DELETE FROM sucursales WHERE id_Sucursal = :idSucursal", nativeQuery = true)
         void eliminarSucursal(@Param("idSucursal") int idSucursal);
 
 

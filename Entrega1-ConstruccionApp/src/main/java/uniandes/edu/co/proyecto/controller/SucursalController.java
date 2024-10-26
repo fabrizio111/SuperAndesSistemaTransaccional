@@ -13,8 +13,10 @@ import org.springframework.ui.Model;
 
 
 import uniandes.edu.co.proyecto.modelo.Sucursal;
+import uniandes.edu.co.proyecto.repositorio.CiudadRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +26,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class SucursalController {
     @Autowired
     private SucursalRepository sucursalRepository;
+
+    @Autowired
+    private CiudadRepository ciudadRepository;
 
     @GetMapping("/sucursales")
     public String sucursales(Model model) {
@@ -59,16 +64,19 @@ public class SucursalController {
         }
     }
 
-    @PostMapping("/sucursales/new/save")
-    public ResponseEntity<?> sucursalGuardar(@RequestBody Sucursal sucursal) {
-        try {
-            sucursalRepository.insertSucursal(sucursal.getNombre(), sucursal.getTamano(), sucursal.getDireccion(),
-                    sucursal.getTelefono(), sucursal.getCiudadUbicada().getCodigo_Ciudad());
-            return new ResponseEntity<>("Sucursal creada existosamente", HttpStatus.CREATED);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear la sucursal", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    @GetMapping("/sucursales/new")
+    public String sucursalForm(Model model) {
+        model.addAttribute("sucursal", new Sucursal());
+        model.addAttribute("ciudades", ciudadRepository.darCiudades());
+        return "sucursalNuevo";
+    }
 
+
+    @PostMapping("/sucursales/new/save")
+    public String sucursalGuardar(@ModelAttribute Sucursal sucursal) {
+        sucursalRepository.insertSucursal(sucursal.getNombre(), sucursal.getTamano(), sucursal.getDireccion(),
+                sucursal.getTelefono(), sucursal.getCiudadUbicada().getCodigo_Ciudad());
+        return "redirect:/sucursales";
     }
 
     @PostMapping("/sucursales/{idSucursal}/edit/save")
@@ -85,13 +93,8 @@ public class SucursalController {
     }
 
     @GetMapping("/sucursales/{idSucursal}/delete")
-    public ResponseEntity<String> sucursalEliminar(@PathVariable("idSucursal") int idSucursal) {
-        try {
-            sucursalRepository.eliminarSucursal(idSucursal);
-            return new ResponseEntity<>("Sucursal eliminada existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al eliminar la sucursal", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    public String sucursalBorrar(@PathVariable("idSucursal") int idSucursal) {
+        sucursalRepository.eliminarSucursal(idSucursal);
+        return "redirect:/sucursales";
     }
-
 }

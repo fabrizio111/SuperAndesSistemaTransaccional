@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Sucursal</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+
+</head>
+<body>
+    <br>
+    <form action="#" th:action="@{/sucursales/new/save}" method="post">
+        <div th:replace="~{fragments/sucursalForm :: sucursalForm(titulo='Crear Sucursal', ciudades=${ciudades})}">
+        </form>
+        </div>
+</body>
+</html>
