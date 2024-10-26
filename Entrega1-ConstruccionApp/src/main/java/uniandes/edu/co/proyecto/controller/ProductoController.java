@@ -12,8 +12,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.Producto;
+import uniandes.edu.co.proyecto.repositorio.CategoriaRepository;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +26,9 @@ public class ProductoController {
 
     @Autowired
     private ProductoRepository productoRepository;
+
+    @Autowired
+    private CategoriaRepository categoriaRepository;
 
     @GetMapping("/productos")
     public String productos(Model model) {
@@ -37,13 +42,46 @@ public class ProductoController {
         }
     }
 
-    public ResponseEntity<Collection<Producto>> productos() {
-        try {
-            Collection<Producto> productos = productoRepository.darProductos();
-            return ResponseEntity.ok(productos);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    @GetMapping("/productos/new")
+    public String productoForm(Model model) {
+        model.addAttribute("producto", new Producto());
+        model.addAttribute("categorias", categoriaRepository.darCategorias());
+        return "productoNuevo";
+    }
+
+
+    @PostMapping("/productos/new/save")
+    public String productoGuardar(@ModelAttribute Producto producto) {
+        productoRepository.insertProducto(producto.getCodigoBarras(), producto.getNombre(), producto.getCostoBodega(), producto.getPrecioUnitario(),
+                producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                producto.getCategoria().getCodigo());
+        return "redirect:/productos";
+    }
+
+    @GetMapping("/productos/{codigoBarras}/edit")
+    public String productoEditarForm(@PathVariable("codigoBarras") String codigoBarras, Model model) {
+        Producto producto = productoRepository.darProducto(codigoBarras);
+        if (producto != null) {
+            model.addAttribute("producto", producto);
+            model.addAttribute("categorias", categoriaRepository.darCategorias());
+            return "productoEditar";
+        } else {
+            return "redirect:/productos";
         }
+    }
+
+    @PostMapping("/productos/{codigoBarras}/edit/save")
+    public String productoEditarGuardar(@PathVariable("codigoBarras") String codigoBarras,
+            @ModelAttribute Producto producto) {
+        productoRepository.actualizarProducto(codigoBarras, producto.getNombre(), producto.getCostoBodega(),
+                producto.getPrecioUnitario(),producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                producto.getCategoria().getCodigo());
+        return "redirect:/productos";
+    }
+    @GetMapping("/productos/{codigoBarras}/delete")
+    public String productoEliminar(@PathVariable("codigoBarras") String codigoBarras) {
+        productoRepository.eliminarProducto(codigoBarras);
+        return "redirect:/productos";
     }
 
     @GetMapping("/productos/{codigoBarras}")
@@ -103,45 +141,6 @@ public class ProductoController {
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 
-        }
-    }
-
-    @PostMapping("/productos/new/save")
-    public ResponseEntity<String> productoGuardar(@RequestBody Producto producto) {
-        try {
-            productoRepository.insertProducto(producto.getCodigoBarras(),
-                    producto.getNombre(), producto.getCostoBodega(),
-                    producto.getPrecioUnitario(), producto.getEspacioOcupado(),
-                    producto.getPesoOcupado(), producto.getFechaExpiracion(),
-                    producto.getCategoria().getCodigo());
-            return new ResponseEntity<>("Producto creado existosamente", HttpStatus.CREATED);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear el producto", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
-    }
-
-    @PostMapping("/productos/{codigoBarras}/edit/save")
-    public ResponseEntity<String> productoEditarGuardar(@PathVariable("codigoBarras") String codigoBarras,
-            @RequestBody Producto producto) {
-        try {
-            productoRepository.actualizarProducto(codigoBarras, producto.getNombre(), producto.getCostoBodega(),
-                    producto.getPrecioUnitario(),producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
-                    producto.getCategoria().getCodigo());
-            return new ResponseEntity<>("Producto actualizado existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al actualizar el producto", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
-    }
-
-    @GetMapping("/productos/{codigoBarras}/delete")
-    public ResponseEntity<String> productoEliminar(@PathVariable("codigoBarras") String codigoBarras) {
-        try {
-            productoRepository.eliminarProducto(codigoBarras);
-            return new ResponseEntity<>("Producto eliminado existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al eliminar el producto", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 

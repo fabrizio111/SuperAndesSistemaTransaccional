@@ -36,7 +36,7 @@
                         <td th:text="${producto.categoria.getNombre()}"></td>
 
                         <td>
-                            <a th:href="@{/productos/{id}/edit/save(id=${producto.codigoBarras})}" class="btn btn-primary">
+                            <a th:href="@{/productos/{id}/edit(id=${producto.codigoBarras})}" class="btn btn-primary">
                                 Editar
                             </a>
                             <a th:href="@{/productos/{id}/delete(id=${producto.codigoBarras})}" class="btn btn-danger"
@@ -49,6 +49,8 @@
             </tbody>
         </table>
         <div>
+            <a th:href="@{/productos/new}" class="btn btn-primary">Nuevo Producto</a>
+            <a th:href="@{compras/new}" class="btn btn-primary">Añadir Compra</a>
             <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
         </div>
     </div>

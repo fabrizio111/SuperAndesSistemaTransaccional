@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Producto</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <form th:action = "@{'/productos/'+${codigoBarras}+'/edit/save'}" th:object = "${producto}" method = "post">
+        <div th:replace = "~{fragments/productoForm :: productoForm(titulo='Editar Producto', producto=${producto})}">
+        </div>
+        </form>
+</body>
+</html>
+

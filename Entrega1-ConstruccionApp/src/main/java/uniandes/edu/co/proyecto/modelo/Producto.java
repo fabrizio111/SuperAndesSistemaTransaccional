@@ -13,7 +13,6 @@ import jakarta.persistence.Table;
 public class Producto {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private String codigoBarras;
     private String nombre;
     private Integer costoBodega;
