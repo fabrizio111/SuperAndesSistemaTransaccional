@@ -27,10 +27,10 @@
                         <td th:text="${categoria.descripcion}"></td>
                         <td th:text="${categoria.almacenamiento}"></td>
                         <td>
-                            <a th:href="@{/categoria/{id}/edit/save(id=${categoria.codigo})}" class="btn btn-primary">
+                            <a th:href="@{/categorias/{id}/edit/save(id=${categoria.codigo})}" class="btn btn-primary">
                                 Editar
                             </a>
-                            <a th:href="@{/categoria/{id}/delete(id=${categoria.codigo})}" class="btn btn-danger"
+                            <a th:href="@{/categorias/{id}/delete(id=${categoria.codigo})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta categoria?')">
                                 Eliminar
                             </a>
@@ -40,6 +40,7 @@
             </tbody>
         </table>
         <div>
+            <a th:href="@{categorias/new}" class="btn btn-primary">Crear Categoria</a>
             <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
         </div>
     </div>
