@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Controller
 public class CategoriaController {
@@ -55,20 +54,6 @@ public class CategoriaController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
-    }
-
-
-    @PostMapping("/categorias/{codigo_Categoria}/edit/save")
-    public ResponseEntity<String> categoriaEditarGuardar(@PathVariable("codigo_Categoria") int codigo_Categoria,
-            @RequestBody Categoria categoria) {
-        try {
-            categoriaRepository.actualizarCategoria(codigo_Categoria, categoria.getNombre(), categoria.getDescripcion(),
-                    categoria.getAlmacenamiento());
-            return new ResponseEntity<>("Categoria actualizada existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al actualizar la categoria", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
     }
 
     @GetMapping("/categorias/{Codigo}/delete")

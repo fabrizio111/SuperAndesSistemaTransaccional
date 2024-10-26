@@ -25,11 +25,9 @@
                         <td th:text="${proveedor.nombre}"></td>
                         <td th:text="${proveedor.direccion}"></td>
                         <td>
-                            <!--
-                            <a th:href="@{/proveedores/{id}/edit/save(id=${proveedor.NIT})}" class="btn btn-primary">
+                            <a th:href="@{/proveedores/{id}/edit(id=${proveedor.NIT})}" class="btn btn-primary">
                                 Editar
                             </a>
-                            -->
                             <a th:href="@{/proveedores/{id}/delete(id=${proveedor.NIT})}" class="btn btn-danger"
                                onclick="return confirm('¿Estas seguro que desea eliminar esta ciudad?')">
                                 Eliminar

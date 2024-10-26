@@ -15,8 +15,10 @@ import org.springframework.stereotype.Controller;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
+import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,6 +29,9 @@ public class BodegaController {
 
     @Autowired
     private BodegaRepository bodegaRepository;
+
+    @Autowired
+    private SucursalRepository sucursalRepository;
 
     @GetMapping("/bodegas")
     public String bodegas(Model model) {
@@ -97,16 +102,18 @@ public class BodegaController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/bodegas/new/save")
-    public ResponseEntity<String> bodegaGuardar(@RequestBody Bodega bodega) {
-        try {
-            bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(),
-                    bodega.getSucursalAtendida().getIdSucursal());
-            return new ResponseEntity<>("Bodega creada existosamente", HttpStatus.CREATED);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear la bodega", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    @GetMapping("/bodegas/new")
+    public String bodegaForm(Model model) {
+        model.addAttribute("bodega", new Bodega());
+        model.addAttribute("sucursales", sucursalRepository.darSucursales());
+        return "bodegaNuevo";
+    }
 
+    @PostMapping("/bodegas/new/save")
+    public String bodegaGuardar(@ModelAttribute Bodega bodega) {
+        bodegaRepository.insertBodega(bodega.getNombre(), bodega.getTamano(), bodega.getCapacidadTotal(),
+                bodega.getSucursalAtendida().getIdSucursal());
+        return "redirect:/bodegas";
     }
 
     @PostMapping("/bodegas/{idBodega}/edit/save")
@@ -123,13 +130,8 @@ public class BodegaController {
     }
 
     @GetMapping("/bodegas/{idBodega}/delete")
-    public ResponseEntity<String> bodegaEliminar(@PathVariable("idBodega") int idBodega) {
-        try {
-            bodegaRepository.eliminarBodega(idBodega);
-            return new ResponseEntity<>("Bodega eliminada existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al eliminar la bodega", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
+    public String bodegaEliminar(@PathVariable("idBodega") int idBodega) {
+        bodegaRepository.eliminarBodega(idBodega);
+        return "redirect:/bodegas";
     }
 }

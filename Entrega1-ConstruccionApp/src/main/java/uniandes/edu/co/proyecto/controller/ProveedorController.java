@@ -4,8 +4,7 @@ import java.util.Collection;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+
 
 import uniandes.edu.co.proyecto.modelo.Proveedor;
 import uniandes.edu.co.proyecto.repositorio.ProveedorRepository;
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Controller
 public class ProveedorController {
@@ -44,15 +42,22 @@ public class ProveedorController {
         return "redirect:/proveedores";
     }
 
-    @PostMapping("/proveedores/{NIT}/edit/save")
-    public ResponseEntity<String> proveedorEditarGuardar(@PathVariable("NIT") int NIT,
-            @RequestBody Proveedor proveedor) {
-        try {
-            proveedorRepository.actualizarProveedor(NIT, proveedor.getNombre(), proveedor.getDireccion());
-            return new ResponseEntity<>("Proveedor actualizado existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al actualizar el proveedor", HttpStatus.INTERNAL_SERVER_ERROR);
+
+    @GetMapping("/proveedores/{NIT}/edit")
+    public String proveedorEditar(@PathVariable("NIT") int NIT, Model model) {
+        Proveedor proveedor = proveedorRepository.darProveedor(NIT);
+        if (proveedor != null) {
+            model.addAttribute("proveedor", proveedor);
+            return "proveedorEditar";
+        } else {
+            return "redirect:/proveedores";
         }
+    }
+
+    @PostMapping("/proveedores/{NIT}/edit/save")
+    public String proveedorEditarGuardar(@PathVariable("NIT") int NIT, @ModelAttribute Proveedor proveedor) {
+        proveedorRepository.actualizarProveedor(NIT, proveedor.getNombre(), proveedor.getDireccion());
+        return "redirect:/proveedores";
 
     }
 
