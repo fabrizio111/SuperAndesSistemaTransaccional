@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
+import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
@@ -58,8 +59,10 @@ public class OrdenCompraController {
 
     @PostMapping("/ordenesCompras/new/save")
     public String guardarNuevaOrdenCompra(@ModelAttribute OrdenCompra ordenCompra) {
-        ordenCompraRepository.save(ordenCompra);
-        return "redirect:/ordenesCompra";
+        ordenCompraRepository.insertOrdenCompra(ordenCompra.getFecha_creacion(), ordenCompra.getFecha_entrega(),
+                ordenCompra.getEstado().toString(), ordenCompra.getSucursal_asociada().getIdSucursal(),
+                ordenCompra.getProveedor_asociado().getNIT());
+        return "redirect:/ordenesCompras";
     }
 
     @GetMapping("/ordenesCompras/{id}/edit")
@@ -75,7 +78,7 @@ public class OrdenCompraController {
     @PostMapping("/ordenesCompras/{id}/edit/save")
     public String guardarOrdenCompraEditada(@PathVariable("id") int id, @ModelAttribute OrdenCompra ordenCompra) {
         ordenCompraRepository.save(ordenCompra);
-        return "redirect:/ordenesCompra";
+        return "redirect:/ordenesCompras";
     }
 
     @PostMapping("/ordenesCompras/{id_orden_compra}/cambioEstado")
