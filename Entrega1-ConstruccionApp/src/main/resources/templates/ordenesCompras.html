@@ -34,7 +34,7 @@
                             <a th:href="@{/ordenesCompras/{id}/edit(id=${orden.id_orden_compra})}" class="btn btn-primary">
                                 Editar
                             </a>
-                            <a th:if="${orden.estado == T(uniandes.edu.co.proyecto.modelo.Enumeraciones.EstadosOrden).VIGENTE}"
+                            <a th:if="${orden.estado == T(uniandes.edu.co.proyecto.modelo.Enumeraciones.EstadosOrden).VIGENTE || orden.estado == 'VIGENTE'}"
                                th:href="@{/ordenesCompras/{id}/cambioEstado(id=${orden.id_orden_compra})}"
                                class="btn btn-danger"
                                onclick="return confirm('¿Estás seguro que deseas anular esta orden de compra?')">
