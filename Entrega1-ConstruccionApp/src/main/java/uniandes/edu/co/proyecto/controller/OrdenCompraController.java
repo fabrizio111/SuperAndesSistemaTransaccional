@@ -91,26 +91,10 @@ public class OrdenCompraController {
         return "redirect:/ordenesCompras";
     }
 
-    @PostMapping("/ordenesCompras/{id_orden_compra}/cambioEstado")
-    public ResponseEntity<String> anularOrdenCompra(@PathVariable("id_orden_compra") int id_orden_compra, 
-        @RequestBody OrdenCompra ordenCompra) {
-        try {
-            // Verificar si la orden de compra está en estado "entregada"
-            if (ordenCompra.getEstado() == Enumeraciones.EstadosOrden.ENTREGADA) {
-                return new ResponseEntity<>("No se puede anular una orden de compra en estado 'entregada'", HttpStatus.BAD_REQUEST);
-            }
-
-            // Establecer el estado de la orden de compra a "Anulada"
-            ordenCompra.setEstado(Enumeraciones.EstadosOrden.ANULADA);
-
-            // Actualizar la orden de compra en la base de datos
-            ordenCompraRepository.actualizarOrdenCompra(id_orden_compra, ordenCompra.getFecha_creacion(),
-                    ordenCompra.getFecha_entrega(), ordenCompra.getEstado().toString(),
-                    ordenCompra.getSucursal_asociada().getIdSucursal(), ordenCompra.getProveedor_asociado().getNIT());
-            return new ResponseEntity<>("Orden de compra anulada existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al anular la orden de compra", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    @GetMapping("/ordenesCompras/{id_orden_compra}/cambioEstado")
+    public String anularOrdenCompra(@PathVariable("id_orden_compra") int id_orden_compra) {
+        ordenCompraRepository.anularOrdenCompra(id_orden_compra);
+        return "redirect:/ordenesCompras";
     }
 
     @GetMapping("/ordenesCompras/{id_orden_compra}/delete")
