@@ -24,14 +24,14 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_orden_compra.NEXTVAL, TO_DATE(:fecha_creacion, 'YYYY-MM-DD'), TO_DATE(:fecha_entrega, 'YYYY-MM-DD'), :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)
+        @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_orden_compra.NEXTVAL, TO_DATE(:fecha_creacion, 'dd-MM-yyyy'), TO_DATE(:fecha_entrega, 'dd-MM-yyyy'), :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)
         void insertOrdenCompra(@Param("fecha_creacion") LocalDate fecha_creacion, @Param("fecha_entrega") LocalDate fecha_entrega,
                         @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal,
                         @Param("proveedor_asociado") Integer proveedor);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE ordenes_compras SET fecha_creacion = TO_DATE(:fecha_creacion, 'YYYY-MM-DD'), fecha_entrega = TO_DATE(:fecha_entrega, 'YYYY-MM-DD'), estado = :estado, sucursal_asociada = :sucursal_asociada, proveedor_asociado = :proveedor_asociado WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
+        @Query(value = "UPDATE ordenes_compras SET fecha_creacion = TO_DATE(:fecha_creacion, 'dd-MM-yyyy'), fecha_entrega = TO_DATE(:fecha_entrega, 'dd-MM-yyyy'), estado = :estado, sucursal_asociada = :sucursal_asociada, proveedor_asociado = :proveedor_asociado WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
         void actualizarOrdenCompra(@Param("id_orden_compra") int id_orden_compra,
                         @Param("fecha_creacion") LocalDate fecha_creacion, @Param("fecha_entrega") LocalDate fecha_entrega,
                         @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal_asociada,
