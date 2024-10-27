@@ -31,7 +31,7 @@
                         <td th:text="${orden.sucursal_asociada.getNombre()}"></td>
                         <td th:text="${orden.proveedor_asociado.getNombre()}"></td>
                         <td>
-                            <a th:href="@{/ordenesCompras/{id}/edit/save(id=${orden.id_orden_compra})}" class="btn btn-primary">
+                            <a th:href="@{/ordenesCompras/{id}/edit(id=${orden.id_orden_compra})}" class="btn btn-primary">
                                 Editar
                             </a>
                             <a th:href="@{/ordenesCompras/{id}/delete(id=${orden.id_orden_compra})}" class="btn btn-danger"
@@ -44,6 +44,7 @@
             </tbody>
         </table>
         <div>
+            <a th:href="@{/ordenesCompras/new}" class="btn btn-primary">Nueva Orden de Compra</a>
             <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
         </div>
     </div>

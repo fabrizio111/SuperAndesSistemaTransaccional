@@ -1,5 +1,6 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.time.LocalDate;
 import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +12,11 @@ import org.springframework.ui.Model;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
+import uniandes.edu.co.proyecto.repositorio.ProveedorRepository;
+import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
+
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,6 +26,12 @@ public class OrdenCompraController {
 
     @Autowired
     private OrdenCompraRepository ordenCompraRepository;
+
+    @Autowired
+    private SucursalRepository sucursalRepository;
+
+    @Autowired
+    private ProveedorRepository proveedorRepository;
 
     @GetMapping("/ordenesCompras")
     public String ordenesCompras(Model model) {
@@ -34,22 +45,37 @@ public class OrdenCompraController {
         }
     }
 
-    @PostMapping("/ordenesCompras/new/save")
-    public ResponseEntity<String> ordenCompraGuardar(@RequestBody OrdenCompra ordenCompra) {
-        try {
-            // Establecer el estado de la orden de compra a "Vigente"
-            ordenCompra.setEstado(Enumeraciones.EstadosOrden.VIGENTE);
+    @GetMapping("/ordenesCompras/new")
+    public String nuevaOrdenCompraForm(Model model) {
+        OrdenCompra ordenCompra = new OrdenCompra();
+        ordenCompra.setFecha_creacion(LocalDate.now().toString()); // Establecer la fecha de creación como la fecha actual
+        ordenCompra.setEstado(Enumeraciones.EstadosOrden.VIGENTE); // Establecer el estado por defecto como VIGENTE
+        model.addAttribute("ordenCompra", ordenCompra);
+        model.addAttribute("sucursales", sucursalRepository.darSucursales());
+        model.addAttribute("proveedores", proveedorRepository.darProveedores());
+        return "ordenCompraNuevo";
+    }
 
-            // Insertar la orden de compra en la base de datos
-            ordenCompraRepository.insertOrdenCompra(ordenCompra.getFecha_creacion(),
-                                                    ordenCompra.getFecha_entrega(),
-                                                    ordenCompra.getEstado().toString(),
-                                                    ordenCompra.getSucursal_asociada().getIdSucursal(),
-                                                    ordenCompra.getProveedor_asociado().getNIT());
-            return new ResponseEntity<>("Orden de compra creada existosamente", HttpStatus.CREATED);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear la orden de compra", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    @PostMapping("/ordenesCompras/new/save")
+    public String guardarNuevaOrdenCompra(@ModelAttribute OrdenCompra ordenCompra) {
+        ordenCompraRepository.save(ordenCompra);
+        return "redirect:/ordenesCompra";
+    }
+
+    @GetMapping("/ordenesCompras/{id}/edit")
+    public String editarOrdenCompraForm(@PathVariable("id") int id, Model model) {
+        OrdenCompra ordenCompra = ordenCompraRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Invalid order Id:" + id));
+        model.addAttribute("ordenCompra", ordenCompra);
+        model.addAttribute("sucursales", sucursalRepository.darSucursales());
+        model.addAttribute("proveedores", proveedorRepository.darProveedores());
+        model.addAttribute("estadosOrden", Enumeraciones.EstadosOrden.values());
+        return "ordenCompraEditar";
+    }
+
+    @PostMapping("/ordenesCompras/{id}/edit/save")
+    public String guardarOrdenCompraEditada(@PathVariable("id") int id, @ModelAttribute OrdenCompra ordenCompra) {
+        ordenCompraRepository.save(ordenCompra);
+        return "redirect:/ordenesCompra";
     }
 
     @PostMapping("/ordenesCompras/{id_orden_compra}/cambioEstado")
@@ -75,13 +101,9 @@ public class OrdenCompraController {
     }
 
     @GetMapping("/ordenesCompras/{id_orden_compra}/delete")
-    public ResponseEntity<String> ordenCompraEliminar(@PathVariable("id_orden_compra") int id_orden_compra) {
-        try {
-            ordenCompraRepository.eliminarOrdenCompra(id_orden_compra);
-            return new ResponseEntity<>("Orden de compra eliminada existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al eliminar la orden de compra", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    public String eliminarOrdenCompra(@PathVariable("id_orden_compra") int id_orden_compra) {
+        ordenCompraRepository.deleteById(id_orden_compra);
+        return "redirect:/ordenesCompras";
     }
 
 }
