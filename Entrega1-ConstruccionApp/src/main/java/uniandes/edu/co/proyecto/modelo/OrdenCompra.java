@@ -1,5 +1,9 @@
 package uniandes.edu.co.proyecto.modelo;
 
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,8 +21,12 @@ public class OrdenCompra {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id_orden_compra;
-    private String fecha_creacion;
-    private String fecha_entrega;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private LocalDate fecha_creacion;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private LocalDate fecha_entrega;
 
     @Enumerated(EnumType.STRING)
     private Enumeraciones.EstadosOrden estado;
@@ -35,7 +43,7 @@ public class OrdenCompra {
         ;
     }
 
-    public OrdenCompra(int id_orden_compra, String fecha_creacion, String fecha_entrega, Enumeraciones.EstadosOrden estado,
+    public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_entrega, Enumeraciones.EstadosOrden estado,
             Sucursal sucursal_asociada, Proveedor proveedor_asociado) {
         this.id_orden_compra = id_orden_compra;
         this.fecha_creacion = fecha_creacion;
@@ -49,19 +57,19 @@ public class OrdenCompra {
         this.id_orden_compra = id_orden_compra;
     }
 
-    public String getFecha_creacion() {
+    public LocalDate getFecha_creacion() {
         return fecha_creacion;
     }
 
-    public void setFecha_creacion(String fecha_creacion) {
+    public void setFecha_creacion(LocalDate fecha_creacion) {
         this.fecha_creacion = fecha_creacion;
     }
 
-    public String getFecha_entrega() {
+    public LocalDate getFecha_entrega() {
         return fecha_entrega;
     }
 
-    public void setFecha_entrega(String fecha_entrega) {
+    public void setFecha_entrega(LocalDate fecha_entrega) {
         this.fecha_entrega = fecha_entrega;
     }
 

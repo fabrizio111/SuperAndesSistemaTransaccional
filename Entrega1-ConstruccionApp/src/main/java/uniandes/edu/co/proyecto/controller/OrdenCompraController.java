@@ -3,6 +3,7 @@ package uniandes.edu.co.proyecto.controller;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,7 +53,7 @@ public class OrdenCompraController {
     @GetMapping("/ordenesCompras/new")
     public String nuevaOrdenCompraForm(Model model) {
         OrdenCompra ordenCompra = new OrdenCompra();
-        ordenCompra.setFecha_creacion(LocalDate.now().toString()); // Establecer la fecha de creación como la fecha actual
+        ordenCompra.setFecha_creacion(LocalDate.now()); // Establecer la fecha de creación como la fecha actual
         ordenCompra.setEstado(Enumeraciones.EstadosOrden.VIGENTE); // Establecer el estado por defecto como VIGENTE
         model.addAttribute("ordenCompra", ordenCompra);
         model.addAttribute("sucursales", sucursalRepository.darSucursales());
@@ -73,7 +74,6 @@ public class OrdenCompraController {
         OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(id);
 
         if (ordenCompra != null) {
-            ordenCompra.setFecha_creacion(ordenCompra.getFecha_creacion());
             model.addAttribute("ordenCompra", ordenCompra);
             model.addAttribute("sucursales", sucursalRepository.darSucursales());
             model.addAttribute("proveedores", proveedorRepository.darProveedores());
