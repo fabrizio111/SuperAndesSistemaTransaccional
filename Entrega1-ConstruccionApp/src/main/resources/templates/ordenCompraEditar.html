@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Proveedor</title>
+    <title>Editar Orden de Compra</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
 </head>
 <body>
-    <form th:action = "@{'/ordenesCompras/'+${id_orden_compra}+'/edit/save'}" th:object = "${ordenCompra}" method = "post">
-        <div th:replace = "~{fragments/ordenCompraForm :: ordenCompraForm(titulo='Editar Orden de Compra', ordenCompra=${ordenCompra})}">
+    <form th:action="@{'/ordenesCompras/'+${ordenCompra.id_orden_compra}+'/edit/save'}" th:object="${ordenCompra}" method="post">
+        <div th:replace="~{fragments/ordenCompraFormEdit :: ordenCompraFormEdit(titulo='Editar Orden de Compra', ordenCompra=${ordenCompra}, sucursales=${sucursales}, proveedores=${proveedores})}">
         </div>
-        </form>
+    </form>
 </body>
 </html>

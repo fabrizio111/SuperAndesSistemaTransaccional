@@ -8,13 +8,13 @@
 </head>
 <body>
 </br>
-    <div th:fragment="ordenCompraForm(titulo)" class="container border border-2 w-25">
+    <div th:fragment="ordenCompraFormEdit(titulo, ordenCompra, sucursales, proveedores)" class="container border border-2 w-25">
         <h1 class="text-center" th:text="${titulo}"></h1>
-        <form th:object="${ordenCompra}" th:action="@{/ordenesCompra/new/save}" method="post">
+        <form th:object="${ordenCompra}" th:action="@{/ordenesCompras/{id}/edit/save(id=${ordenCompra.id_orden_compra})}" method="post">
 
             <label class="col-form-label">Fecha de Creación:</label>
             <input class="form-control" type="date" id="fecha_creacion"
-            name="fecha_creacion" required th:value="${ordenCompra.fecha_creacion}" readonly />
+                name="fecha_creacion" required th:value="${ordenCompra.fecha_creacion}" />
 
             <label class="col-form-label">Fecha de Entrega:</label>
             <input class="form-control" type="date" id="fecha_entrega"

@@ -1,6 +1,8 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import org.springframework.ui.Model;
 import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
+import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
 import uniandes.edu.co.proyecto.repositorio.ProveedorRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
@@ -68,7 +71,9 @@ public class OrdenCompraController {
     @GetMapping("/ordenesCompras/{id}/edit")
     public String ordenCompraEditarForm(@PathVariable("id") int id, Model model) {
         OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(id);
+
         if (ordenCompra != null) {
+            ordenCompra.setFecha_creacion(ordenCompra.getFecha_creacion());
             model.addAttribute("ordenCompra", ordenCompra);
             model.addAttribute("sucursales", sucursalRepository.darSucursales());
             model.addAttribute("proveedores", proveedorRepository.darProveedores());
