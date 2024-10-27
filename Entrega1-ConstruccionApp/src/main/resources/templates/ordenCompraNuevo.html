@@ -7,8 +7,8 @@
     <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
 </head>
 <body>
-    <form action = "#" th:action = "@{/ordenesCompras/new/save}" method = "post">
-        <div th:replace = "~{fragments/ordenCompraForm :: ordenCompraForm(titulo='Crear Orden de Compra')}"></div>
+    <form th:action="@{/ordenesCompras/new/save}" method="post">
+        <div th:replace="~{fragments/ordenCompraFormCreate :: ordenCompraFormCreate(titulo='Crear Orden de Compra')}"></div>
     </form>
 </body>
 </html>

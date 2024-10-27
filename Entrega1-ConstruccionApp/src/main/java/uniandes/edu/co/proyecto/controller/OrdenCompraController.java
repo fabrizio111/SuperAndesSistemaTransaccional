@@ -66,18 +66,23 @@ public class OrdenCompraController {
     }
 
     @GetMapping("/ordenesCompras/{id}/edit")
-    public String editarOrdenCompraForm(@PathVariable("id") int id, Model model) {
-        OrdenCompra ordenCompra = ordenCompraRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Invalid order Id:" + id));
-        model.addAttribute("ordenCompra", ordenCompra);
-        model.addAttribute("sucursales", sucursalRepository.darSucursales());
-        model.addAttribute("proveedores", proveedorRepository.darProveedores());
-        model.addAttribute("estadosOrden", Enumeraciones.EstadosOrden.values());
-        return "ordenCompraEditar";
+    public String ordenCompraEditarForm(@PathVariable("id") int id, Model model) {
+        OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(id);
+        if (ordenCompra != null) {
+            model.addAttribute("ordenCompra", ordenCompra);
+            model.addAttribute("sucursales", sucursalRepository.darSucursales());
+            model.addAttribute("proveedores", proveedorRepository.darProveedores());
+            return "ordenCompraEditar";
+        } else {
+            return "redirect:/ordenesCompras";
+        }
     }
 
     @PostMapping("/ordenesCompras/{id}/edit/save")
     public String guardarOrdenCompraEditada(@PathVariable("id") int id, @ModelAttribute OrdenCompra ordenCompra) {
-        ordenCompraRepository.save(ordenCompra);
+        ordenCompraRepository.actualizarOrdenCompra(id, ordenCompra.getFecha_creacion(), ordenCompra.getFecha_entrega(),
+                ordenCompra.getEstado().toString(), ordenCompra.getSucursal_asociada().getIdSucursal(),
+                ordenCompra.getProveedor_asociado().getNIT());
         return "redirect:/ordenesCompras";
     }
 
