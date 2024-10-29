@@ -13,7 +13,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "localhost:8080/superandes/bodegas/consulta?listaProductos=\"123456789001\", \"123456789301\"&idSucursal=1",
+					"raw": "localhost:8080/superandes/bodegas/consulta?listaProductos=123456789001&listaProductos=123456789301&idSucursal=1\n",
 					"host": [
 						"localhost"
 					],
@@ -26,11 +26,15 @@
 					"query": [
 						{
 							"key": "listaProductos",
-							"value": "\"123456789001\", \"123456789301\""
+							"value": "123456789001"
+						},
+						{
+							"key": "listaProductos",
+							"value": "123456789301"
 						},
 						{
 							"key": "idSucursal",
-							"value": "1"
+							"value": "1\n"
 						}
 					]
 				}

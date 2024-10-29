@@ -45,42 +45,6 @@ public class BodegaController {
         }
     }
 
-
-    // @GetMapping("/bodegas/consulta")
-    // public ResponseEntity<?> bodegasConsulta(@RequestParam(required = false)
-    // String listaProductos,
-    // @RequestParam(required=false) Integer idSucursal){
-    // try{
-    // //int porcentaje =
-    // bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos,
-    // idSucursal);
-    // Map<String, Object> response = new HashMap<>();
-    // Collection<Bodega> bodegas = new ArrayList<>();
-    // Collection<Bodega> porcentaje = new ArrayList<>();
-    // System.out.println("Lista de productos: " + listaProductos);
-    // System.out.println("ID Sucursal: " + idSucursal);
-    // // Convertir listaProductos a una colección si no es null
-    // //Collection<String> listaProductosCollection = (lista_Productos != null &&
-    // !lista_Productos.isEmpty())
-    // //? Arrays.asList(lista_Productos.split(","))
-    // //: new ArrayList<>();
-    // if((listaProductos.isEmpty()) || (idSucursal == null )){
-    // bodegas = bodegaRepository.darBodegas();
-    // } else{
-    // porcentaje =
-    // bodegaRepository.mostrarPorcentajeOcupacionBodega(listaProductos,
-    // idSucursal);
-    // }
-    // response.put("bodegas", bodegas);
-    // response.put("porcentaje", porcentaje);
-    // return ResponseEntity.ok(response);
-
-    // } catch (Exception e){
-    // return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-
-    // }
-    // }
-
     @GetMapping("/bodegas/consulta")
     public ResponseEntity<?> bodegasConsulta(@RequestParam List<String> listaProductos,
             @RequestParam Integer idSucursal) {
@@ -90,12 +54,15 @@ public class BodegaController {
 
         // Procesar los resultados y devolver una respuesta adecuada
         List<Map<String, Object>> response = new ArrayList<>();
+        System.err.println("Resultados: " + resultados);
+        System.err.println("Resultados size: " + resultados.size());
 
         for (Object[] fila : resultados) {
             Map<String, Object> bodegaInfo = new HashMap<>();
             bodegaInfo.put("idBodega", ((BigDecimal) fila[0]).longValue()); // ID de la bodega
             bodegaInfo.put("capacidadTotal", ((BigDecimal) fila[1]).longValue()); // Capacidad total de la bodega
-            bodegaInfo.put("porcentajeOcupacion", (Double) fila[2]); // Porcentaje de ocupación calculado 
+            bodegaInfo.put("porcentajeOcupacion", ((BigDecimal) fila[2]).doubleValue()); // Porcentaje de ocupación
+                                                                                         // calculado
             response.add(bodegaInfo);
         }
 
