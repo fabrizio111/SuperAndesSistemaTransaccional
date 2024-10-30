@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Ocupación de Bodegas</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container border border-2 w-50 mt-5">
+        <h1 class="text-center">Consulta de Ocupación de Bodegas</h1>
+        <form th:action="@{/bodegas/consulta}" method="get">
+            <div class="mb-3">
+                <label for="sucursal" class="col-form-label">Seleccione la Sucursal:</label>
+                <select id="sucursal" name="idSucursal" class="form-control" required>
+                    <th:block th:each="sucursal : ${sucursales}">
+                        <option th:value="${sucursal.idSucursal}" th:text="${sucursal.nombre}"></option>
+                    </th:block>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="listaProductos" class="col-form-label">Seleccione los Productos (IDs separados por coma):</label>
+                <input type="text" class="form-control" id="listaProductos" name="listaProductos" placeholder="Ejemplo: 101,102,103" required>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Consultar</button>
+                <a th:href="@{/}" class="btn btn-secondary">Volver atrás</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

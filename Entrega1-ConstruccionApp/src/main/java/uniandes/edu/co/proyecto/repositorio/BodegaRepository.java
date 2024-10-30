@@ -52,4 +52,5 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                         @Param("idSucursal") Integer idSucursal);
         // Clase propia que determine el tipo de retorno esperada. Clase de respuesta,
         // para que pueda guardar lo que esta devolviendo, los atributos mapeados.
+
 }
