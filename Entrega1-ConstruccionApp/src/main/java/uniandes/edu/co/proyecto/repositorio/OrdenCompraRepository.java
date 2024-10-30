@@ -10,9 +10,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
-
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
-
+import uniandes.edu.co.proyecto.modelo.Producto;
 
 public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Integer> {
 
@@ -25,7 +24,8 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
         @Modifying
         @Transactional
         @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_orden_compra.NEXTVAL, TO_DATE(:fecha_creacion, 'dd-MM-yyyy'), TO_DATE(:fecha_entrega, 'dd-MM-yyyy'), :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)
-        void insertOrdenCompra(@Param("fecha_creacion") LocalDate fecha_creacion, @Param("fecha_entrega") LocalDate fecha_entrega,
+        void insertOrdenCompra(@Param("fecha_creacion") LocalDate fecha_creacion,
+                        @Param("fecha_entrega") LocalDate fecha_entrega,
                         @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal,
                         @Param("proveedor_asociado") Integer proveedor);
 
@@ -33,7 +33,8 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
         @Transactional
         @Query(value = "UPDATE ordenes_compras SET fecha_creacion = TO_DATE(:fecha_creacion, 'dd-MM-yyyy'), fecha_entrega = TO_DATE(:fecha_entrega, 'dd-MM-yyyy'), estado = :estado, sucursal_asociada = :sucursal_asociada, proveedor_asociado = :proveedor_asociado WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
         void actualizarOrdenCompra(@Param("id_orden_compra") int id_orden_compra,
-                        @Param("fecha_creacion") LocalDate fecha_creacion, @Param("fecha_entrega") LocalDate fecha_entrega,
+                        @Param("fecha_creacion") LocalDate fecha_creacion,
+                        @Param("fecha_entrega") LocalDate fecha_entrega,
                         @Param("estado") String estado, @Param("sucursal_asociada") Integer sucursal_asociada,
                         @Param("proveedor_asociado") Integer proveedor_asociado);
 
@@ -46,5 +47,9 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
         @Transactional
         @Query(value = "DELETE FROM ordenes_compras WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
         void eliminarOrdenCompra(@Param("id_orden_compra") int id_orden_compra);
+
+        @Modifying
+        @Query("UPDATE OrdenCompra o SET o.estado = 'ENTREGADA' WHERE o.id = :ordenCompraId")
+        void actualizarEstadoOrdenCompra(@Param("ordenCompraId") Long ordenCompraId);
 
 }

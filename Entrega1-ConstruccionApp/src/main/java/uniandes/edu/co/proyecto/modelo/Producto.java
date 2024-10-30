@@ -23,7 +23,8 @@ public class Producto {
     @JoinColumn(name = "categoria", referencedColumnName = "Codigo")
     private Categoria categoria;
 
-    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, float espacioOcupado, float pesoOcupado, String fechaExpiracion, Categoria categoria) {
+    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, float espacioOcupado,
+            float pesoOcupado, String fechaExpiracion, Categoria categoria) {
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
@@ -99,6 +100,11 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public void forEach(Object object) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'forEach'");
     }
 
 }

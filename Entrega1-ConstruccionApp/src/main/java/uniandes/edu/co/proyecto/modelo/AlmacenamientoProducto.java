@@ -8,6 +8,7 @@ import jakarta.persistence.Table;
 @Table(name = "almacenamiento_productos")
 public class AlmacenamientoProducto {
 
+    public static final int List = 0;
     @EmbeddedId
     private AlmacenamientoProductoPK pk;
     private float costoPromProd;

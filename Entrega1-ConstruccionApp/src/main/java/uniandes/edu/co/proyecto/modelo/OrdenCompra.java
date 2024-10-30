@@ -1,9 +1,11 @@
 package uniandes.edu.co.proyecto.modelo;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -39,11 +42,15 @@ public class OrdenCompra {
     @JoinColumn(name = "proveedor_asociado", referencedColumnName = "NIT")
     private Proveedor proveedor_asociado;
 
+    @OneToMany(mappedBy = "ordenCompra", cascade = CascadeType.ALL)
+    private List<Compra> compras;
+
     public OrdenCompra() {
         ;
     }
 
-    public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_entrega, Enumeraciones.EstadosOrden estado,
+    public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_entrega,
+            Enumeraciones.EstadosOrden estado,
             Sucursal sucursal_asociada, Proveedor proveedor_asociado) {
         this.id_orden_compra = id_orden_compra;
         this.fecha_creacion = fecha_creacion;
@@ -51,6 +58,10 @@ public class OrdenCompra {
         this.estado = estado;
         this.sucursal_asociada = sucursal_asociada;
         this.proveedor_asociado = proveedor_asociado;
+    }
+
+    public int getId() {
+        return id_orden_compra;
     }
 
     public void setId_orden_compra(int id_orden_compra) {
@@ -101,5 +112,16 @@ public class OrdenCompra {
         return id_orden_compra;
     }
 
-}
+    public List<Producto> getProductos() {
+        return compras.stream().map(compra -> compra.getCompraPK().getProducto()).toList();
+    }
 
+    public List<Compra> getCompras() {
+        return compras;
+    }
+
+    public void setCompras(List<Compra> compras) {
+        this.compras = compras;
+    }
+
+}
