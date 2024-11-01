@@ -1,55 +1,107 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consulta de Productos en Bodega</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
+
 <body>
     <div class="container border border-2 w-50 mt-5">
         <h1 class="text-center">Consulta de Productos en Bodega</h1>
-        <form th:action="@{/bodegas/reporte}" method="get">
+        <form id="consultaForm">
             <div class="mb-3">
-                <label for="sucursal" class="col-form-label">Seleccione la Sucursal:</label>
-                <select id="sucursal" name="nombreSucursal" class="form-control" required onchange="loadBodegas(this.value)">
-                    <th:block th:each="sucursal : ${sucursales}">
-                        <option th:value="${sucursal.nombre}" th:text="${sucursal.nombre}"></option>
-                    </th:block>
-                </select>
+                <label for="sucursal" class="col-form-label">Nombre de la Sucursal:</label>
+                <input type="text" id="sucursal" name="nombreSucursal" class="form-control" placeholder="Escriba el nombre de la sucursal" required>
             </div>
 
             <div class="mb-3">
-                <label for="bodega" class="col-form-label">Seleccione la Bodega:</label>
-                <select id="bodega" name="nombreBodega" class="form-control" required>
-                    <option value="">Seleccione una bodega</option>
-                </select>
+                <label for="bodega" class="col-form-label">Nombre de la Bodega:</label>
+                <input type="text" id="bodega" name="nombreBodega" class="form-control" placeholder="Escriba el nombre de la bodega" required>
             </div>
 
             <div class="text-center">
                 <button type="submit" class="btn btn-primary">Consultar</button>
-                <a th:href="@{/}" class="btn btn-secondary">Volver atrás</a>
             </div>
         </form>
     </div>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Reporte de Productos en Bodega</h1>
+        <div id="noProductos" class="alert alert-warning text-center" style="display: none;">
+            No se encontraron productos en la bodega seleccionada.
+        </div>
+
+        <table id="tablaProductos" class="table table-hover table-bordered mt-3" style="display: none;">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID Producto</th>
+                    <th>Nombre</th>
+                    <th>Costo en Bodega</th>
+                    <th>Precio Unitario</th>
+                    <th>Espacio Ocupado</th>
+                    <th>Peso</th>
+                    <th>Fecha de Expiración</th>
+                    <th>Categoría</th>
+                    <th>Almacenamiento</th>
+                </tr>
+            </thead>
+            <tbody id="productosBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        document.getElementById("consultaForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const sucursal = document.getElementById("sucursal").value;
+            const bodega = document.getElementById("bodega").value;
+
+            console.log("Sucursal:", sucursal); 
+            console.log("Bodega:", bodega); 
+
+            fetch(`/superandes/productos/consulta?nombreSucursal=Sucursal Oriente&nombreBodega=Bodega Oriente`)
+                .then(response => response.json())
+                .then(data => {
+                    const productosBody = document.getElementById("productosBody");
+                    const tablaProductos = document.getElementById("tablaProductos");
+                    const noProductos = document.getElementById("noProductos");
+
+                    productosBody.innerHTML = ""; // Limpia la tabla de productos
+
+                    // Verificar si existen productos en `inventarioBodega`
+                    if (data.inventarioBodega && data.inventarioBodega.length > 0) {
+                        noProductos.style.display = "none";
+                        tablaProductos.style.display = "table";
+
+                        data.inventarioBodega.forEach(producto => {
+                            const row = document.createElement("tr");
+                            row.innerHTML = `
+                                <td>${producto.codigoBarras}</td>
+                                <td>${producto.nombre}</td>
+                                <td>${producto.costoBodega}</td>
+                                <td>${producto.precioUnitario}</td>
+                                <td>${producto.espacioOcupado} m³</td>
+                                <td>${producto.pesoOcupado} kg</td>
+                                <td>${new Date(producto.fechaExpiracion).toISOString().split('T')[0]}</td>
+                                <td>${producto.categoria.nombre}</td>
+                                <td>${producto.categoria.almacenamiento}</td>
+                            `;
+                            productosBody.appendChild(row);
+                        });
+                    } else {
+                        tablaProductos.style.display = "none";
+                        noProductos.style.display = "block";
+                    }
+                })
+                .catch(error => console.error("Error al consultar productos:", error));
+        });
+    </script>
 </body>
 </html>
+ {% endcomment %}
 
-<script>
-    function loadBodegas(nombreSucursal) {
-        fetch(`/sucursales/${nombreSucursal}/bodegas`)
-            .then(response => response.json())
-            .then(bodegas => {
-                const bodegaSelect = document.getElementById("bodega");
-                bodegaSelect.innerHTML = '<option value="">Seleccione una bodega</option>';
-                bodegas.forEach(bodega => {
-                    const option = document.createElement("option");
-                    option.value = bodega.nombre;
-                    option.textContent = bodega.nombre;
-                    bodegaSelect.appendChild(option);
-                });
-            })
-            .catch(error => console.error("Error al cargar las bodegas:", error));
-    }
-</script>
+
+
 

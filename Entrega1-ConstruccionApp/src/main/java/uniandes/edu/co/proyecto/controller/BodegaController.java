@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
+import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 
@@ -101,4 +102,5 @@ public class BodegaController {
         bodegaRepository.eliminarBodega(idBodega);
         return "redirect:/bodegas";
     }
+
 }
