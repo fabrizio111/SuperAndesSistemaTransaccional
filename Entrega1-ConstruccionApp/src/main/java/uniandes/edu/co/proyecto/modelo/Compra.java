@@ -24,6 +24,10 @@ public class Compra {
         ;
     }
 
+    public Producto getProducto() {
+        return compraPK.getProducto();
+    }
+
     public CompraPK getCompraPK() {
         return compraPK;
     }

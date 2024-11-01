@@ -48,8 +48,9 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
         @Query(value = "DELETE FROM ordenes_compras WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
         void eliminarOrdenCompra(@Param("id_orden_compra") int id_orden_compra);
 
+        // Cambiar estado a ENTREGADA
         @Modifying
         @Query("UPDATE OrdenCompra o SET o.estado = 'ENTREGADA' WHERE o.id = :ordenCompraId")
-        void actualizarEstadoOrdenCompra(@Param("ordenCompraId") Long ordenCompraId);
+        void actualizarEstadoOrdenCompra(@Param("ordenCompraId") int id_orden_compra);
 
 }
