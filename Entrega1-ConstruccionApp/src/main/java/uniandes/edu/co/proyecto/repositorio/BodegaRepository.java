@@ -59,11 +59,15 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
         // Clase propia que determine el tipo de retorno esperada. Clase de respuesta,
         // para que pueda guardar lo que esta devolviendo, los atributos mapeados.
 
-        @Modifying
-        @Transactional
-        @Query("UPDATE AlmacenamientoProducto ap SET ap.cantidad = ap.cantidad + :cantidad, ap.costoPromedio = :nuevoCostoPromedio WHERE ap.producto.id = :productoId AND ap.bodega.id = :bodegaId")
-        void actualizarInventario(@Param("productoId") Long productoId, @Param("bodegaId") Long bodegaId,
-                        @Param("cantidad") int cantidad, @Param("nuevoCostoPromedio") double nuevoCostoPromedio);
+        // @Modifying
+        // @Transactional
+        // @Query("UPDATE AlmacenamientoProducto ap SET ap.cantidad = ap.cantidad +
+        // :cantidad, ap.costoPromedio = :nuevoCostoPromedio WHERE ap.producto.id =
+        // :productoId AND ap.bodega.id = :bodegaId")
+        // void actualizarInventario(@Param("productoId") Long productoId,
+        // @Param("bodegaId") Long bodegaId,
+        // @Param("cantidad") int cantidad, @Param("nuevoCostoPromedio") double
+        // nuevoCostoPromedio);
 
         @Modifying
         @Transactional
@@ -88,32 +92,36 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                         @Param("categoria") String categoria,
                         @Param("fechaExpiracion") String fechaExpiracion);
 
-        @Modifying
-        @Transactional
-        default void registrarIngresoDeProductos(OrdenCompra ordenCompra, Integer bodegaId,
-                        RecepcionProductoRepository recepcionProductoRepository,
-                        CompraPK compraPK,
-                        AlmacenamientoProductoRepository almacenamientoProductoRepository) {
+        // @Modifying
+        // @Transactional
+        // default void registrarIngresoDeProductos(OrdenCompra ordenCompra, Integer
+        // bodegaId,
+        // RecepcionProductoRepository recepcionProductoRepository,
+        // CompraPK compraPK,
+        // AlmacenamientoProductoRepository almacenamientoProductoRepository) {
 
-                recepcionProductoRepository.insertRecepcionProducto(findById(bodegaId).orElseThrow(), ordenCompra,
-                                new Date(bodegaId).toString());
+        // recepcionProductoRepository.insertRecepcionProducto(findById(bodegaId).orElseThrow(),
+        // ordenCompra,
+        // new Date(bodegaId).toString());
 
-                ordenCompra.getCompras().forEach(compra -> {
-                        Long productoId = (long) ordenCompra.getId();
-                        int cantidadIngresada = (int) compra.getCantidadProd();
-                        double costoUnitario = compra.getPrecioProd();
+        // ordenCompra.getCompras().forEach(compra -> {
+        // Long productoId = (long) ordenCompra.getId();
+        // int cantidadIngresada = (int) compra.getCantidadProd();
+        // double costoUnitario = compra.getPrecioProd();
 
-                        // Calcular el nuevo costo promedio
-                        double nuevoCostoPromedio = calcularNuevoCostoPromedio(productoId, bodegaId.longValue(),
-                                        cantidadIngresada, costoUnitario,
-                                        almacenamientoProductoRepository);
+        // // Calcular el nuevo costo promedio
+        // double nuevoCostoPromedio = calcularNuevoCostoPromedio(productoId,
+        // bodegaId.longValue(),
+        // cantidadIngresada, costoUnitario,
+        // almacenamientoProductoRepository);
 
-                        // Actualizar el inventario
-                        actualizarInventario(productoId, bodegaId.longValue(), cantidadIngresada, nuevoCostoPromedio);
-                });
+        // // Actualizar el inventario
+        // actualizarInventario(productoId, bodegaId.longValue(), cantidadIngresada,
+        // nuevoCostoPromedio);
+        // });
 
-                actualizarEstadoOrdenCompra(ordenCompra.getId_orden_compra());
-        }
+        // actualizarEstadoOrdenCompra(ordenCompra.getId_orden_compra());
+        // }
 
         private double calcularNuevoCostoPromedio(Long productoId, Long bodegaId, int cantidadIngresada,
                         double costoUnitario,
