@@ -2,6 +2,7 @@ package uniandes.edu.co.proyecto.modelo;
 
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -14,6 +15,9 @@ public class Compra {
     private float cantidadProd;
     private float precioProd;
 
+    @ManyToOne
+    private OrdenCompra ordenCompra;
+
     public Compra(Producto producto, OrdenCompra ordenCompra, float cantidadProd, float precioProd) {
         this.compraPK = new CompraPK(producto, ordenCompra);
         this.cantidadProd = cantidadProd;
@@ -22,6 +26,10 @@ public class Compra {
 
     public Compra() {
         ;
+    }
+
+    public Producto getProducto() {
+        return compraPK.getProducto();
     }
 
     public CompraPK getCompraPK() {

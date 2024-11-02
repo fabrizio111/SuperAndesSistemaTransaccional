@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Ocupación de Bodegas</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Porcentaje de Ocupación de Bodegas</h1>
+
+        
+        <div class="card-body">
+            <form th:action="@{/bodegas/consulta}" method="get">
+                <div class="mb-3">
+                    <label for="idSucursal" class="form-label">ID de la Sucursal:</label>
+                    <input type="number" class="form-control" id="idSucursal" name="idSucursal" placeholder="Ingrese el ID de la Sucursal" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="listaProductos" class="form-label">Lista de Productos (separados por comas):</label>
+                    <input type="text" class="form-control" id="listaProductos" name="listaProductos" placeholder="Ejemplo: 123456789001,123456789002" required>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary">Consultar</button>
+                </div>
+            </form>
+        </div>
+
+        
+        <div class="mt-5">
+            <h2 class="text-center mb-3">Resultados de Ocupación de Bodegas</h2>
+            <table class="table table-bordered table-hover mt-3" th:if="${isConsultaRealizada} and ${response.size() > 0}">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Bodega</th>
+                        <th>Capacidad Total</th>
+                        <th>Porcentaje de Ocupación (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="bodegaInfo : ${response}">
+                        <td th:text="${bodegaInfo.idBodega}"></td>
+                        <td th:text="${bodegaInfo.capacidadTotal}"></td>
+                        <td th:text="${bodegaInfo.porcentajeOcupacion}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            
+            <div th:if="${isConsultaRealizada} and ${response.size() == 0}" class="alert alert-warning text-center">
+                No se encontraron resultados para la consulta.
+            </div>
+        </div>
+
+        
+        <div class="text-center mt-4">
+            <a th:href="@{/}" class="btn btn-secondary">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

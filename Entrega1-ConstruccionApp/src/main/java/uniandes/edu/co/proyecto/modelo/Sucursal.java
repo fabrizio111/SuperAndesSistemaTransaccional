@@ -1,15 +1,18 @@
 package uniandes.edu.co.proyecto.modelo;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="sucursales")
+@Table(name = "sucursales")
 public class Sucursal {
 
     @Id
@@ -23,9 +26,14 @@ public class Sucursal {
     @ManyToOne
     @JoinColumn(name = "ciudad_ubicada", referencedColumnName = "codigo_Ciudad")
     private Ciudad ciudadUbicada;
+    // Falta relacionar sucursal con Bodega
 
+    @OneToMany
+    @JoinColumn(name = "sucursal_atendida", referencedColumnName = "idSucursal")
+    private List<Bodega> bodegas;
 
-    public Sucursal(Integer idSucursal, String nombre, int tamano, String direccion, String telefono, Ciudad ciudadUbicada) {
+    public Sucursal(Integer idSucursal, String nombre, int tamano, String direccion, String telefono,
+            Ciudad ciudadUbicada) {
         this.nombre = nombre;
         this.tamano = tamano;
         this.direccion = direccion;
@@ -34,8 +42,9 @@ public class Sucursal {
 
     }
 
-    public Sucursal()
-    {;}
+    public Sucursal() {
+        ;
+    }
 
     public Integer getIdSucursal() {
         return idSucursal;
@@ -83,6 +92,14 @@ public class Sucursal {
 
     public void setCiudadUbicada(Ciudad ciudadUbicada) {
         this.ciudadUbicada = ciudadUbicada;
+    }
+
+    public List<Bodega> getBodegas() {
+        return bodegas;
+    }
+
+    public void setBodegas(List<Bodega> bodegas) {
+        this.bodegas = bodegas;
     }
 
 }
