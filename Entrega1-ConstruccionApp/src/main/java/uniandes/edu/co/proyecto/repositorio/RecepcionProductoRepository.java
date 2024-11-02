@@ -53,10 +53,10 @@ public interface RecepcionProductoRepository extends JpaRepository<RecepcionProd
                         JOIN PROVEEDORES p ON o.proveedor_asociado = p.NIT 
                         WHERE s.id_Sucursal = :idSucursal
                         AND b.id_Bodega = :idBodega
-                        AND r.fecha >= CURRENT_DATE - INTERVAL '30 days';
+                        AND r.fecha >= SYSDATE - INTERVAL '30' DAY
                         """, nativeQuery = true)
         Collection<Object[]>mostrarDocumentosIngresoProductosABodega(
-                @Param("idSucursal") int idSucursal,
-                @Param("idBodega") int idBodega);
+                @Param("idSucursal") Integer idSucursal,
+                @Param("idBodega") Integer idBodega);
                 
 }
