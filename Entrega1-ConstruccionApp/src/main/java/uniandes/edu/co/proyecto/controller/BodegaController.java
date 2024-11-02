@@ -152,23 +152,26 @@ public class BodegaController {
         return "redirect:/bodegas";
     }
 
-    @PostMapping("/registro-ingreso")
-    public ResponseEntity<?> registrarIngreso(@RequestParam Integer ordenCompraId, @RequestParam Integer bodegaId) {
-        try {
+    // @PostMapping("/registro-ingreso")
+    // public ResponseEntity<?> registrarIngreso(@RequestParam Integer
+    // ordenCompraId, @RequestParam Integer bodegaId) {
+    // try {
 
-            OrdenCompra ordenCompra = ordenCompraRepository.findById(ordenCompraId)
-                    .orElseThrow(() -> new RuntimeException("Orden de compra no encontrada"));
+    // OrdenCompra ordenCompra = ordenCompraRepository.findById(ordenCompraId)
+    // .orElseThrow(() -> new RuntimeException("Orden de compra no encontrada"));
 
-            bodegaRepository.registrarIngresoDeProductos(ordenCompra, bodegaId, recepcionProductoRepository, null,
-                    null);
-            ;
+    // bodegaRepository.registrarIngresoDeProductos(ordenCompra, bodegaId,
+    // recepcionProductoRepository, null,
+    // null);
+    // ;
 
-            return ResponseEntity.ok("Ingreso de productos registrado exitosamente.");
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error al registrar el ingreso de productos: " + e.getMessage());
-        }
+    // return ResponseEntity.ok("Ingreso de productos registrado exitosamente.");
+    // } catch (Exception e) {
+    // return ResponseEntity.status(500).body("Error al registrar el ingreso de
+    // productos: " + e.getMessage());
+    // }
 
-    }
+    // }
 
     @GetMapping("/bodegas/formulario")
     public String mostrarFormulario(Model model) {

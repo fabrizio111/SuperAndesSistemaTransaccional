@@ -120,6 +120,8 @@ public class OrdenCompraController {
     }
 
     // FALTA ESTABLECER EL PATH
+
+    @GetMapping("/ordenesCompras/{id_orden_compra}/recibir")
     @Transactional
     public String recibirOrdenCompraenBodega(@PathVariable("id_orden_compra") int id_orden_compra) {
         OrdenCompra ordenCompra = ordenCompraRepository.findById(id_orden_compra).orElseThrow();
