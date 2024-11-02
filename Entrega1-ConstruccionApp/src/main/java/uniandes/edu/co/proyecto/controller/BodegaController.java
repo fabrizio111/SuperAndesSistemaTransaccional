@@ -15,8 +15,11 @@ import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 
 import uniandes.edu.co.proyecto.modelo.Bodega;
+import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
+import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
+import uniandes.edu.co.proyecto.repositorio.RecepcionProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +37,12 @@ public class BodegaController {
 
     @Autowired
     private SucursalRepository sucursalRepository;
+
+    @Autowired
+    private OrdenCompraRepository ordenCompraRepository;
+
+    @Autowired
+    private RecepcionProductoRepository recepcionProductoRepository;
 
     @GetMapping("/bodegas")
     public String bodegas(Model model) {
@@ -141,6 +150,24 @@ public class BodegaController {
     public String bodegaEliminar(@PathVariable("idBodega") int idBodega) {
         bodegaRepository.eliminarBodega(idBodega);
         return "redirect:/bodegas";
+    }
+
+    @PostMapping("/registro-ingreso")
+    public ResponseEntity<?> registrarIngreso(@RequestParam Integer ordenCompraId, @RequestParam Integer bodegaId) {
+        try {
+
+            OrdenCompra ordenCompra = ordenCompraRepository.findById(ordenCompraId)
+                    .orElseThrow(() -> new RuntimeException("Orden de compra no encontrada"));
+
+            bodegaRepository.registrarIngresoDeProductos(ordenCompra, bodegaId, recepcionProductoRepository, null,
+                    null);
+            ;
+
+            return ResponseEntity.ok("Ingreso de productos registrado exitosamente.");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Error al registrar el ingreso de productos: " + e.getMessage());
+        }
+
     }
 
     @GetMapping("/bodegas/formulario")
