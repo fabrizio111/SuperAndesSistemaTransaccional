@@ -5,41 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sucursales</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
-    <script th:src="@{/css/jquery.min.js}"></script>
-    <script th:src="@{/css/bootstrap.min.js}"></script>
 </head>
 <body>
     <div class="text-center">
         <h1>Lista de Sucursales</h1>
-        <p>
-            <div class = "container w-25">
-                <div class = "card border border-2 mx-auto">
-                    <h5 class = "card-header" rol = "button" id = "headingOne">
-                        <a href = "#" class = "collapsed d-block" data-toggle = "collapse"
-                           data-target = "#busqueda" >
-                           Búsqueda avanzada
-                        </a>
-                    </h5>
-                    <div id = "busqueda" class = "collapse">
-                        <form th:action="@{/sucursales}" method="get">
-                            <label class = "col-form-label">Codigo de Barras del Producto:</label>
-                            <input class = "form-control" type = "text" id = "codigoBarras" name = "codigoBarras"/>
-                            <label class = "col-form-label">Nombre del producto:</label>
-                            <select class = "form-control" id = "nombreProd" name = "nombreProd">
-                                <option value = "">Seleccione el producto</option>
-                                <th:block th:each = "producto : ${productos}">
-                                    <option th:value = "${producto.nombre}" th:text = "${producto.nombre}"></option>
-                                </th:block>
-                            </select><br>
-                            <div class="text-center">
-                                <button type = "submit" class = "btn btn-secondary">Buscar el producto</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </p>
-        <br>
         <table class="table table-hover table-bordered">
             <thead class="thead-dark">
                 <tr>
