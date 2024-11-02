@@ -39,6 +39,7 @@ public interface RecepcionProductoRepository extends JpaRepository<RecepcionProd
         @Query(value = "DELETE FROM recepciones_productos WHERE id_recepcion = :idRecepcion", nativeQuery = true)
         void eliminarRecepcionProducto(@Param("idRecepcion") int idRecepcion);
 
+
         @Query(value = """
                         SELECT s.NOMBRE AS nombreSucursal,
                         b.NOMBRE AS nombreBodega,

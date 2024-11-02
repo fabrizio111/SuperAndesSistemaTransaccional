@@ -8,6 +8,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+// Orden: 
+// 1. Cambiar estado a entregada. 2 Tabla intermedia actuwlizar fecha 3. Sacar todos los productos de la orden de compra
+// 4. Registrar los productos en la bodega 
+// FIN
+
 @Entity
 @Table(name = "bodegas")
 public class Bodega {
@@ -29,8 +34,9 @@ public class Bodega {
         this.sucursalAtendida = sucursalAtendida;
     }
 
-    public Bodega()
-    {;}
+    public Bodega() {
+        ;
+    }
 
     public int getIdBodega() {
         return idBodega;

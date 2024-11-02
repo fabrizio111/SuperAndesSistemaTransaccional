@@ -48,10 +48,10 @@ public class ProductoController {
         return "productoNuevo";
     }
 
-
     @PostMapping("/productos/new/save")
     public String productoGuardar(@ModelAttribute Producto producto) {
-        productoRepository.insertProducto(producto.getCodigoBarras(), producto.getNombre(), producto.getCostoBodega(), producto.getPrecioUnitario(),
+        productoRepository.insertProducto(producto.getCodigoBarras(), producto.getNombre(), producto.getCostoBodega(),
+                producto.getPrecioUnitario(),
                 producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
                 producto.getCategoria().getCodigo());
         return "redirect:/productos";
@@ -73,10 +73,12 @@ public class ProductoController {
     public String productoEditarGuardar(@PathVariable("codigoBarras") String codigoBarras,
             @ModelAttribute Producto producto) {
         productoRepository.actualizarProducto(codigoBarras, producto.getNombre(), producto.getCostoBodega(),
-                producto.getPrecioUnitario(),producto.getEspacioOcupado(), producto.getPesoOcupado(), producto.getFechaExpiracion(),
+                producto.getPrecioUnitario(), producto.getEspacioOcupado(), producto.getPesoOcupado(),
+                producto.getFechaExpiracion(),
                 producto.getCategoria().getCodigo());
         return "redirect:/productos";
     }
+
     @GetMapping("/productos/{codigoBarras}/delete")
     public String productoEliminar(@PathVariable("codigoBarras") String codigoBarras) {
         productoRepository.eliminarProducto(codigoBarras);
@@ -85,8 +87,8 @@ public class ProductoController {
 
     @GetMapping("/productos/buscar")
     public String buscarProducto(@RequestParam(value = "codigo", required = false) String codigo,
-                                 @RequestParam(value = "nombre", required = false) String nombre,
-                                 Model model) {
+            @RequestParam(value = "nombre", required = false) String nombre,
+            Model model) {
         Collection<Producto> productos = null;
         if (codigo != null && !codigo.isEmpty()) {
             productos = productoRepository.buscarPorCodigoBarras(codigo);
@@ -98,29 +100,33 @@ public class ProductoController {
     }
 
     @GetMapping("/productos/consulta")
-    public ResponseEntity<?> productosConsulta(@RequestParam(required=false) Float precio_min,
-                                            @RequestParam(required=false) Float precio_max,
-                                            @RequestParam(required=false) String fecha_expiracion_min,
-                                            @RequestParam(required=false) String nombreCategoria,
-                                            @RequestParam(required=false) String nombreSucursal,
-                                            @RequestParam(required=false) String nombreBodega){
-        try{
+    public ResponseEntity<?> productosConsulta(@RequestParam(required = false) Float precio_min,
+            @RequestParam(required = false) Float precio_max,
+            @RequestParam(required = false) String fecha_expiracion_min,
+            @RequestParam(required = false) String nombreCategoria,
+            @RequestParam(required = false) String nombreSucursal,
+            @RequestParam(required = false) String nombreBodega) {
+        try {
             Map<String, Object> response = new HashMap<>();
             Collection<Producto> productos = new ArrayList<>();
             Collection<Producto> productosCaracteristicas = new ArrayList<>();
             Collection<Producto> productosOrdenCompra = new ArrayList<>();
             Collection<Producto> productosInventarioBodega = new ArrayList<>();
-            System.out.println("precio_min" + precio_min);
-            System.out.println("precio_max" + precio_max);
-            System.out.println("fecha_expiracion" + fecha_expiracion_min);
-            System.out.println("categoria" + nombreCategoria);
-            System.out.println("nombresucursal" + nombreSucursal);
-            System.out.println("nombrebodega" + nombreBodega);
+            // System.out.println("precio_min" + precio_min);
+            // System.out.println("precio_max" + precio_max);
+            // System.out.println("fecha_expiracion" + fecha_expiracion_min);
+            // System.out.println("categoria" + nombreCategoria);
+            // System.out.println("nombresucursal" + nombreSucursal);
+            // System.out.println("nombrebodega" + nombreBodega);
+            System.out.println("Bodega: " + nombreBodega + ", Sucursal: " + nombreSucursal);
+
             productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
-            if(precio_min != null || precio_max != null || fecha_expiracion_min != null ) {
-                productosCaracteristicas = productoRepository.mostrarProductosCaracteristicas(precio_min, precio_max,fecha_expiracion_min,nombreSucursal, nombreCategoria);
-            } else if (nombreBodega != null || nombreSucursal != null){
+            if (precio_min != null || precio_max != null || fecha_expiracion_min != null) {
+                productosCaracteristicas = productoRepository.mostrarProductosCaracteristicas(precio_min,
+                        precio_max, fecha_expiracion_min, nombreSucursal, nombreCategoria);
+            } else if (nombreBodega != null || nombreSucursal != null) {
                 productosInventarioBodega = productoRepository.mostrarInventarioBodega(nombreSucursal, nombreBodega);
+
             } else {
                 productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
                 productos = productoRepository.darProductos();
@@ -131,10 +137,33 @@ public class ProductoController {
             response.put("inventarioBodega", productosInventarioBodega);
             return ResponseEntity.ok(response);
 
-        }catch (Exception e){
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 
         }
+    }
+
+    @GetMapping("/productos/formulario")
+    public String productosConsulta(
+            @RequestParam(required = false) Float precio_min,
+            @RequestParam(required = false) Float precio_max,
+            @RequestParam(required = false) String fecha_expiracion_min,
+            @RequestParam(required = false) String nombreCategoria,
+            @RequestParam(required = false) String nombreSucursal,
+            @RequestParam(required = false) String nombreBodega,
+            Model model) {
+
+        System.out.println("Bodega: " + nombreBodega + ", Sucursal: " + nombreSucursal);
+
+        Collection<Producto> productosInventarioBodega = new ArrayList<>();
+
+        if (nombreBodega != null || nombreSucursal != null) {
+            productosInventarioBodega = productoRepository.mostrarInventarioBodega(nombreSucursal, nombreBodega);
+        }
+
+        model.addAttribute("productosInventarioBodega", productosInventarioBodega);
+
+        return "ConsultaInvBodegas";
     }
 
 }
