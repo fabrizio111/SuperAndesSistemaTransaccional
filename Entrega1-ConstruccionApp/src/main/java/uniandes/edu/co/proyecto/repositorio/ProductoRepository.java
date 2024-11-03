@@ -53,24 +53,21 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
         @Query(value = "DELETE FROM productos WHERE codigo_Barras = :codigoBarras", nativeQuery = true)
         void eliminarProducto(@Param("codigoBarras") String codigoBarras);
 
-        @Query(value = "SELECT p.*\r\n" + //
-                        "FROM PRODUCTOS p\r\n" + //
-                        "INNER JOIN\r\n" + //
-                        "ALMACENAMIENTO_PRODUCTOS ap ON p.CODIGO_BARRAS = ap.PRODUCTO_ASOCIADO\r\n" + //
-                        "INNER JOIN\r\n" + //
-                        "BODEGAS b ON ap.BODEGA_ASOCIADA = b.ID_BODEGA\r\n" +
-                        "INNER JOIN SUCURSALES s ON b.SUCURSAL_ATENDIDA = s.ID_SUCURSAL\r\n" + //
-                        "INNER JOIN CATEGORIAS c ON p.CATEGORIA = c.CODIGO\r\n" + //
-                        "WHERE\r\n" + //
-                        "p.PRECIO_UNITARIO BETWEEN :precioMinimo AND :precioMaximo\r\n" + //
-                        "AND p.FECHA_EXPIRACION >= TO_DATE(:fechaVencimiento, 'YYYY-MM-DD')\r\n" + //
-                        "AND (:nombreSucursal IS NULL OR b.SUCURSAL_ATENDIDA = :nombreSucursal)\r\n" + //
-                        "AND (:nombreCategoria IS NULL OR p.CATEGORIA = :nombreCategoria)", nativeQuery = true)
-        Collection<Producto> mostrarProductosCaracteristicas(@Param("precioMinimo") Float precioMinimo,
-                        @Param("precioMaximo") Float precioMaximo,
-                        @Param("fechaVencimiento") String fechaVencimiento,
-                        @Param("nombreSucursal") String nombreSucursal,
-                        @Param("nombreCategoria") String nombreCategoria);
+        @Query(value = "SELECT p.* FROM PRODUCTOS p " +
+                   "INNER JOIN ALMACENAMIENTO_PRODUCTOS ap ON p.CODIGO_BARRAS = ap.PRODUCTO_ASOCIADO " +
+                   "INNER JOIN BODEGAS b ON ap.BODEGA_ASOCIADA = b.ID_BODEGA " +
+                   "INNER JOIN SUCURSALES s ON b.SUCURSAL_ATENDIDA = s.ID_SUCURSAL " +
+                   "INNER JOIN CATEGORIAS c ON p.CATEGORIA = c.CODIGO " +
+                   "WHERE p.PRECIO_UNITARIO BETWEEN :precio_min AND :precio_max " +
+                   "AND p.FECHA_EXPIRACION >= TO_DATE(:fecha_expiracion_min, 'YYYY-MM-DD') " +
+                   "AND (:nombre_Sucursal IS NULL OR s.NOMBRE = :nombre_Sucursal) " +
+                   "AND (:categoria IS NULL OR c.NOMBRE = :categoria)"
+                   , nativeQuery = true)
+    Collection<Producto> mostrarProductosCaracteristicas(@Param("precio_min") Float precio_Min,
+                                                         @Param("precio_max") Float precio_Max,
+                                                         @Param("fecha_expiracion_min") String fecha_expiracion_min,
+                                                         @Param("nombre_Sucursal") String nombre_Sucursal,
+                                                         @Param("categoria") String categoria);
 
         @Query(value = "SELECT \r\n" +
                         "p.*,\r\n" +

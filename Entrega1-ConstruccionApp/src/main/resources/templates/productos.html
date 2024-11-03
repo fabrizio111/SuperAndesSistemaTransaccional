@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productos</title>
     <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+    <script th:src="@{/css/jquery.min.js}"></script>
+    <script th:src="@{/css/bootstrap.min.js}"></script>
 </head>
 <body>
     <div class="text-center">
@@ -14,6 +16,48 @@
             <input type="text" name="nombre" class="form-control mr-2" placeholder="Buscar por nombre">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </form>
+        <p>
+            <div class = "container w-25">
+                <div class = "card border border-2 mx-auto">
+                    <h5 class = "card-header" role = "button" id = "headingOne">
+                        <a href = "#" class = "collapsed d-block" data-toggle = "collapse"
+                           data-target = "#busqueda" >
+                           Búsqueda avanzada
+                        </a>
+                    </h5>
+                    <div id = "busqueda" class = "collapse">
+                        <form th:action="@{/productos}" method="get">
+                            <label class = "col-form-label">Precio Mínimo:</label>
+                            <input class = "form-control" type = "text" id = "precioMinStr" name = "precioMinStr"/>
+                            <label class = "col-form-label">Precio Máximo:</label>
+                            <input class = "form-control" type = "text" id = "precioMaxStr" name = "precioMaxStr"/>
+                            <label class = "col-form-label">Fecha de Expiración:</label>
+                            <!--<input class = "form-control" type = "date" id = "fechaExpiracionMin" name = "fechaExpiracionMin"/>
+                            -->
+                            <input class="form-control" type="text" id="fechaExpiracionMin" name="fechaExpiracionMin" placeholder="YYYY-MM-DD"/>
+                            <label class = "col-form-label">Nombre de la Categoría:</label>
+                            <select class = "form-control" id = "nombreCategoria" name = "nombreCategoria">
+                                <option value = "">Seleccione la categoría</option>
+                                <th:block th:each = "categoria : ${categorias}">
+                                    <option th:value = "${categoria.nombre}" th:text = "${categoria.nombre}"></option>
+                                </th:block>
+                            </select>
+                            <label class = "col-form-label">Nombre de la Sucursal:</label>
+                            <select class = "form-control" id = "nombreSucursal" name = "nombreSucursal">
+                                <option value = "">Seleccione la sucursal</option>
+                                <th:block th:each = "sucursal : ${sucursales}">
+                                    <option th:value = "${sucursal.nombre}" th:text = "${sucursal.nombre}"></option>
+                                </th:block>
+                            </select><br>
+                            <div class="text-center">
+                                <button type = "submit" class = "btn btn-secondary">Buscar el producto</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </p>
+        <br>
         <table class="table table-hover table-bordered">
             <thead class="thead-dark">
                 <tr>
