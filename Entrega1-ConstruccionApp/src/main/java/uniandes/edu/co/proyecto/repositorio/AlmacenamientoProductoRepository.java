@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import uniandes.edu.co.proyecto.modelo.AlmacenamientoProducto;
 import uniandes.edu.co.proyecto.modelo.AlmacenamientoProductoPK;
 import uniandes.edu.co.proyecto.modelo.Bodega;
@@ -19,28 +21,29 @@ public interface AlmacenamientoProductoRepository
         @Query(value = "SELECT * FROM almacenamiento_productos", nativeQuery = true)
         Collection<AlmacenamientoProducto> darAlmacenamientoProductos();
 
-        @Query(value = "SELECT * FROM almacenamiento_productos WHERE idAlmacenamientoProducto= :idAlmacenamientoProducto", nativeQuery = true)
+        @Query(value = "SELECT * FROM almacenamiento_productos WHERE bodega_asociada= :bodega_asociada AND producto_asociado = :producto_asociado", nativeQuery = true)
         AlmacenamientoProducto darAlmacenamientoProducto(
-                        @Param("idAlmacenamientoProducto") int idAlmacenamientoProducto);
+                        @Param("bodega_asociada") int bodega_asociada,
+                        @Param("producto_asociado") String producto_asociado);
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO almacenamiento_productos (id_Bodega, codigo_Barras, costoPromedioProducto, capacidadBodegaProducto, puntoReorden) VALUES (:bodegaAsociada, :productoAsociado, :costoPromedioProd, :capacidadBodegaProd, :puntoReOrden)", nativeQuery = true)
-        void insertAlmacenamientoProducto(@Param("bodegaAsociada") int bodegaAsociada,
-                        @Param("productoAsociado") String productoAsociado,
-                        @Param("costoPromedioProd") float costoPromedioProd,
-                        @Param("capacidadBodegaProd") int capacidadBodegaProd,
-                        @Param("puntoReOrden") int puntoReOrden);
+        @Query(value = "INSERT INTO almacenamiento_productos (bodega_asociada, producto_asociado, costo_prom_prod, capacidad_bod_prod, punto_re_orden) VALUES (:bodega_asociada, :producto_asociado, :costo_prom_prod, :capacidad_bod_prod, :punto_re_orden)", nativeQuery = true)
+        void insertAlmacenamientoProducto(@Param("bodega_asociada") int bodegaAsociada,
+                        @Param("producto_asociado") String productoAsociado,
+                        @Param("costo_prom_prod") float costoPromedioProd,
+                        @Param("capacidad_bod_prod") int capacidadBodegaProd,
+                        @Param("punto_re_orden") int puntoReOrden);
 
         @Modifying
         @Transactional
-        @Query(value = "UPDATE almacenamiento_productos SET bodegaAsociada = :bodegaAsociada, productoAsociado = :productoAsociado, costoPromedioProd = :costoPromedioProd, capacidadBodegaProd = :capacidadBodegaProd, puntoReOrden = :puntoReOrden WHERE idAlmacenamientoProducto = :idAlmacenamientoProducto", nativeQuery = true)
-        void actualizarAlmacenamientoProducto(@Param("idAlmacenamientoProducto") int idAlmacenamientoProducto,
-                        @Param("bodegaAsociada") String bodegaAsociada,
-                        @Param("productoAsociado") String productoAsociado,
-                        @Param("costoPromedioProd") double costoPromedioProd,
-                        @Param("capacidadBodegaProd") int capacidadBodegaProd,
-                        @Param("puntoReOrden") int puntoReOrden);
+        @Query(value = "UPDATE almacenamiento_productos SET bodega_asociada = :bodega_asociada, producto_asociado = :producto_asociado, costo_prom_prod = :costo_prom_prod, capacidad_bod_prod = :capacidad_bod_prod, punto_re_orden = :punto_re_orden WHERE bodega_asociada= :bodega_asociada AND producto_asociado = :producto_asociado", nativeQuery = true)
+        void actualizarAlmacenamientoProducto(
+                        @Param("bodega_asociada") int bodegaAsociada,
+                        @Param("producto_asociado") String productoAsociado,
+                        @Param("costo_prom_prod") float costoPromedioProd,
+                        @Param("capacidad_bod_prod") int capacidadBodegaProd,
+                        @Param("punto_re_orden") int puntoReOrden);
 
         @Modifying
         @Transactional

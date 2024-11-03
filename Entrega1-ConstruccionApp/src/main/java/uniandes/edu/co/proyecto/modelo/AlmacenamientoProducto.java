@@ -11,16 +11,17 @@ public class AlmacenamientoProducto {
     public static final int List = 0;
     @EmbeddedId
     private AlmacenamientoProductoPK pk;
-    private float costoPromProd;
-    private int capacidadBodProd;
-    private int puntoReOrden;
+    private float costo_prom_prod;
+    private int capacidad_bod_prod;
+    private int punto_re_orden;
 
-    public AlmacenamientoProducto(Bodega id_Bodega, Producto codigo_Barras, float costoPromedioProducto,
-            int capacidadBodProd, int puntoReorden) {
-        this.pk = new AlmacenamientoProductoPK(id_Bodega, codigo_Barras);
-        this.costoPromProd = costoPromedioProducto;
-        this.capacidadBodProd = capacidadBodProd;
-        this.puntoReOrden = puntoReorden;
+    public AlmacenamientoProducto(Bodega bodega_asociada, Producto producto_asociado, float costo_prom_prod,
+            int capacidad_bod_prod, int punto_re_orden) {
+        super();
+        this.pk = new AlmacenamientoProductoPK(bodega_asociada, producto_asociado);
+        this.costo_prom_prod = costo_prom_prod;
+        this.capacidad_bod_prod = capacidad_bod_prod;
+        this.punto_re_orden = punto_re_orden;
     }
 
     public AlmacenamientoProducto() {
@@ -36,27 +37,27 @@ public class AlmacenamientoProducto {
     }
 
     public float getCostoPromedioProducto() {
-        return costoPromProd;
+        return costo_prom_prod;
     }
 
     public void setCostoPromedioProducto(float costoPromedioProducto) {
-        this.costoPromProd = costoPromedioProducto;
+        this.costo_prom_prod = costoPromedioProducto;
     }
 
     public int getcapacidadBodProd() {
-        return capacidadBodProd;
+        return capacidad_bod_prod;
     }
 
     public void setcapacidadBodProd(int capacidadBodProd) {
-        this.capacidadBodProd = capacidadBodProd;
+        this.capacidad_bod_prod = capacidadBodProd;
     }
 
     public int getPuntoReorden() {
-        return puntoReOrden;
+        return punto_re_orden;
     }
 
     public void setPuntoReorden(int puntoReorden) {
-        this.puntoReOrden = puntoReorden;
+        this.punto_re_orden = puntoReorden;
     }
 
     public Bodega getBodega() {

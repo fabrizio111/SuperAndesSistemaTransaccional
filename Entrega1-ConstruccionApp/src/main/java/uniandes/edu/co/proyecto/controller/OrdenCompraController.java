@@ -15,12 +15,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
+import uniandes.edu.co.proyecto.modelo.AlmacenamientoProducto;
+import uniandes.edu.co.proyecto.modelo.AlmacenamientoProductoPK;
 import uniandes.edu.co.proyecto.modelo.Bodega;
 import uniandes.edu.co.proyecto.modelo.Ciudad;
 import uniandes.edu.co.proyecto.modelo.Compra;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.modelo.Producto;
+import uniandes.edu.co.proyecto.modelo.RecepcionProducto;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
@@ -56,10 +59,10 @@ public class OrdenCompraController {
 
     @Autowired
     private AlmacenamientoProductoRepository almacenamientoProductoRepository;
-    
+
     @Autowired
     private BodegaRepository bodegaRepository;
-    
+
     @Autowired
     private CompraRepository compraRepository;
 
@@ -131,8 +134,6 @@ public class OrdenCompraController {
         return "redirect:/ordenesCompras";
     }
 
-    // FALTA ESTABLECER EL PATH
-
     @GetMapping("/ordenesCompras/{id_orden_compra}/recibir")
     @Transactional
     public String recibirOrdenCompraenBodega(@PathVariable("id_orden_compra") int id_orden_compra) {
@@ -152,11 +153,35 @@ public class OrdenCompraController {
         List<Bodega> bodegas = bodegaRepository.darBodegasporSucursal(sucursal.getIdSucursal());
         Bodega bodega = bodegas.get(0);
 
-        recepcionProductoRepository.insertRecepcionProducto(bodega.getIdBodega(), ordenCompra.getId_orden_compra(), LocalDate.now());
+        AlmacenamientoProducto puntoreOrden = almacenamientoProductoRepository
+                .darAlmacenamientoProducto(bodega.getIdBodega(), productos.get(0).getCodigoBarras());
 
-        //TODO Completar
         for (Producto producto : productos) {
-            almacenamientoProductoRepository.insertAlmacenamientoProducto(bodega.getIdBodega(), producto.getCodigoBarras(), (float) 0.0, 1, 1);
+
+            if (almacenamientoProductoRepository.darAlmacenamientoProducto(bodega.getIdBodega(),
+                    producto.getCodigoBarras()) != null) {
+                almacenamientoProductoRepository.actualizarAlmacenamientoProducto(bodega.getIdBodega(),
+                        producto.getCodigoBarras(), puntoreOrden.getCostoPromedioProducto(),
+                        puntoreOrden.getcapacidadBodProd() + 1, puntoreOrden.getPuntoReorden());
+            }
+
+            RecepcionProducto recepcionProducto = (RecepcionProducto) recepcionProductoRepository
+                    .darRecepcionProducto(bodega.getIdBodega(), ordenCompra.getId_orden_compra());
+
+            recepcionProductoRepository.actualizarRecepcionProducto(bodega.getIdBodega(),
+                    ordenCompra.getId_orden_compra(), recepcionProducto.getFecha());
+
+            // AlmacenamientoProductoPK almacenamientoProductoPK = new
+            // AlmacenamientoProductoPK(bodega, producto);
+            // AlmacenamientoProducto almacenamientoProducto = new AlmacenamientoProducto();
+            // almacenamientoProducto.setPk(almacenamientoProductoPK);
+
+            // almacenamientoProductoRepository.insertAlmacenamientoProducto(
+            // almacenamientoProducto.getPk().getBodegaAsociada().getIdBodega(),
+            // almacenamientoProducto.getPk().getProductoAsociado().getCodigoBarras(),
+            // (float) 0.0,
+            // bodega.getCapacidadTotal(),
+            // puntoreOrden.getPuntoReorden());
         }
 
         return "redirect:/ordenesCompras";

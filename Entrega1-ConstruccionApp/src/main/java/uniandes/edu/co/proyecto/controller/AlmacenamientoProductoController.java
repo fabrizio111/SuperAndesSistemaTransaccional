@@ -23,7 +23,8 @@ public class AlmacenamientoProductoController {
     @GetMapping("/almacenamientosProductos")
     public ResponseEntity<Collection<AlmacenamientoProducto>> almacenamientoProductos() {
         try {
-            Collection<AlmacenamientoProducto> almacenamientoProductos = almacenamientoProductoRepository.darAlmacenamientoProductos();
+            Collection<AlmacenamientoProducto> almacenamientoProductos = almacenamientoProductoRepository
+                    .darAlmacenamientoProductos();
             return ResponseEntity.ok(almacenamientoProductos);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -34,8 +35,11 @@ public class AlmacenamientoProductoController {
     public ResponseEntity<String> almacenamientoProductoGuardar(
             @RequestBody AlmacenamientoProducto almacenamientoProducto) {
         try {
-            almacenamientoProductoRepository.insertAlmacenamientoProducto(almacenamientoProducto.getBodega().getIdBodega(), almacenamientoProducto.getProducto().getCodigoBarras(), almacenamientoProducto.getCostoPromedioProducto(),
-                    almacenamientoProducto.getcapacidadBodProd(),almacenamientoProducto.getPuntoReorden());
+            almacenamientoProductoRepository.insertAlmacenamientoProducto(
+                    almacenamientoProducto.getBodega().getIdBodega(),
+                    almacenamientoProducto.getProducto().getCodigoBarras(),
+                    almacenamientoProducto.getCostoPromedioProducto(),
+                    almacenamientoProducto.getcapacidadBodProd(), almacenamientoProducto.getPuntoReorden());
             return new ResponseEntity<>("Almacenamiento Producto creado existosamente", HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>("Error al crear el almacenamiento Producto", HttpStatus.INTERNAL_SERVER_ERROR);
@@ -43,22 +47,25 @@ public class AlmacenamientoProductoController {
 
     }
 
-    @PostMapping("/almacenamientosProductos/{idAlmacenamientoProducto}/edit/save")
-    public ResponseEntity<String> almacenamientoProductoEditarGuardar(
-            @PathVariable("idAlmacenamientoProducto") int idAlmacenamientoProducto,
-            @RequestBody AlmacenamientoProducto almacenamientoProducto) {
-        try {
-            almacenamientoProductoRepository.actualizarAlmacenamientoProducto(idAlmacenamientoProducto,
-                    almacenamientoProducto.getBodega().getNombre(), almacenamientoProducto.getProducto().getNombre(),
-                    almacenamientoProducto.getCostoPromedioProducto(),
-                    almacenamientoProducto.getcapacidadBodProd(), almacenamientoProducto.getPuntoReorden());
-            return new ResponseEntity<>("AlmacenamientoProducto actualizado existosamente", HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al actualizar el almacenamientoProducto",
-                    HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    // @PostMapping("/almacenamientosProductos/{idAlmacenamientoProducto}/edit/save")
+    // public ResponseEntity<String> almacenamientoProductoEditarGuardar(
+    // @PathVariable("idAlmacenamientoProducto") int idAlmacenamientoProducto,
+    // @RequestBody AlmacenamientoProducto almacenamientoProducto) {
+    // try {
+    // almacenamientoProductoRepository.actualizarAlmacenamientoProducto(idAlmacenamientoProducto,
+    // almacenamientoProducto.getBodega().getNombre(),
+    // almacenamientoProducto.getProducto().getNombre(),
+    // almacenamientoProducto.getCostoPromedioProducto(),
+    // almacenamientoProducto.getcapacidadBodProd(),
+    // almacenamientoProducto.getPuntoReorden());
+    // return new ResponseEntity<>("AlmacenamientoProducto actualizado
+    // existosamente", HttpStatus.OK);
+    // } catch (Exception e) {
+    // return new ResponseEntity<>("Error al actualizar el almacenamientoProducto",
+    // HttpStatus.INTERNAL_SERVER_ERROR);
+    // }
 
-    }
+    // }
 
     @GetMapping("/almacenamientosProductos/{idAlmacenamientoProducto}/delete")
     public ResponseEntity<String> almacenamientoProductoEliminar(
