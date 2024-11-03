@@ -1,5 +1,6 @@
 package uniandes.edu.co.proyecto.repositorio;
 
+import java.time.LocalDate;
 import java.util.Collection;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,10 +24,10 @@ public interface RecepcionProductoRepository extends JpaRepository<RecepcionProd
 
         @Modifying
         @Transactional
-        @Query(value = "INSERT INTO recepciones_productos (id_bodega, id_orden_compra, fecha) VALUES (:idBodega, :idOrdenCompra, :fecha)", nativeQuery = true)
-        void insertRecepcionProducto(@Param("idBodega") Bodega idBodega,
-                        @Param("idOrdenCompra") OrdenCompra idOrdenCompra,
-                        @Param("fecha") String fecha);
+        @Query(value = "INSERT INTO recepciones_productos (BODEGA_ASOCIADA, orden_compra_asociada, fecha) VALUES (:idBodega, :idOrdenCompra, :fecha)", nativeQuery = true)
+        void insertRecepcionProducto(@Param("idBodega") int idBodega,
+                        @Param("idOrdenCompra") int idOrdenCompra,
+                        @Param("fecha") LocalDate fecha);
 
         @Modifying
         @Transactional

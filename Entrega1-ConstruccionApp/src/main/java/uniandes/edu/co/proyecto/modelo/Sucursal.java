@@ -2,6 +2,7 @@ package uniandes.edu.co.proyecto.modelo;
 
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,6 +18,7 @@ public class Sucursal {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id_sucursal")
     private int idSucursal;
     private String nombre;
     private int tamano;
@@ -29,7 +31,7 @@ public class Sucursal {
     // Falta relacionar sucursal con Bodega
 
     @OneToMany
-    @JoinColumn(name = "sucursal_atendida", referencedColumnName = "idSucursal")
+    // @JoinColumn(name = "sucursal_atendida", referencedColumnName = "idBodega")
     private List<Bodega> bodegas;
 
     public Sucursal(Integer idSucursal, String nombre, int tamano, String direccion, String telefono,

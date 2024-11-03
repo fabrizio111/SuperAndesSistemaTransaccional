@@ -1,5 +1,6 @@
 package uniandes.edu.co.proyecto.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -11,12 +12,18 @@ import jakarta.persistence.Table;
 public class Producto {
 
     @Id
+    @Column(name="codigo_barras")
     private String codigoBarras;
     private String nombre;
+    @Column(name="costo_bodega")
     private Integer costoBodega;
+    @Column(name="precio_unitario")
     private float precioUnitario;
+    @Column(name="espacio_ocupado")
     private float espacioOcupado;
+    @Column(name="peso_ocupado")
     private float pesoOcupado;
+    @Column(name="fecha_expiracion")
     private String fechaExpiracion;
 
     @ManyToOne

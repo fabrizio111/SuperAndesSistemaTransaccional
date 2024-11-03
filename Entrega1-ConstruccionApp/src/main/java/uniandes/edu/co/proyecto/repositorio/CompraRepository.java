@@ -1,6 +1,7 @@
 package uniandes.edu.co.proyecto.repositorio;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -18,6 +19,9 @@ public interface CompraRepository extends JpaRepository<Compra, CompraPK> {
 
     @Query(value = "SELECT * FROM compras WHERE id_compra= :id_compra", nativeQuery = true)
     Compra darCompra(@Param("id_compra") int id_compra);
+
+    @Query(value= "SELECT * FROM compras where orden_compra_asociada = :id_orden_compra", nativeQuery = true)
+    List<Compra> darCompraPorOrdenCompra(@Param("id_orden_compra")int id_orden);
 
     @Modifying
     @Transactional

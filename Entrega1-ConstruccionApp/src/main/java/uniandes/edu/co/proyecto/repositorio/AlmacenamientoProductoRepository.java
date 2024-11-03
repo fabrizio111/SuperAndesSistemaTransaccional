@@ -26,8 +26,8 @@ public interface AlmacenamientoProductoRepository
         @Modifying
         @Transactional
         @Query(value = "INSERT INTO almacenamiento_productos (id_Bodega, codigo_Barras, costoPromedioProducto, capacidadBodegaProducto, puntoReorden) VALUES (:bodegaAsociada, :productoAsociado, :costoPromedioProd, :capacidadBodegaProd, :puntoReOrden)", nativeQuery = true)
-        void insertAlmacenamientoProducto(@Param("bodegaAsociada") Bodega bodegaAsociada,
-                        @Param("productoAsociado") Producto productoAsociado,
+        void insertAlmacenamientoProducto(@Param("bodegaAsociada") int bodegaAsociada,
+                        @Param("productoAsociado") String productoAsociado,
                         @Param("costoPromedioProd") float costoPromedioProd,
                         @Param("capacidadBodegaProd") int capacidadBodegaProd,
                         @Param("puntoReOrden") int puntoReOrden);

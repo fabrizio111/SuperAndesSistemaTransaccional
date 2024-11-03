@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -18,10 +19,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "ordenes_compras")
+@Table(name = "\"ordenes_compras\"")
 public class OrdenCompra {
 
     @Id
+    @Column(name = "\"id_orden_compra\"")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id_orden_compra;
 
@@ -35,14 +37,22 @@ public class OrdenCompra {
     private Enumeraciones.EstadosOrden estado;
 
     @ManyToOne
-    @JoinColumn(name = "sucursal_asociada", referencedColumnName = "idSucursal")
+    @JoinColumn(name = "sucursal_asociada", referencedColumnName = "id_sucursal")
     private Sucursal sucursal_asociada;
 
+    @Column(name= "sucursal_asociada", updatable = false, insertable = false)
+    private int sucursal_id;
+
+    
     @ManyToOne
     @JoinColumn(name = "proveedor_asociado", referencedColumnName = "NIT")
     private Proveedor proveedor_asociado;
+    
+    public int getSucursal_id() {
+        return sucursal_id;
+    }
 
-    @OneToMany(mappedBy = "ordenCompra", cascade = CascadeType.ALL)
+    @OneToMany
     private List<Compra> compras;
 
     public OrdenCompra() {

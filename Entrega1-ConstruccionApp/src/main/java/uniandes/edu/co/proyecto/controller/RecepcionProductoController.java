@@ -33,18 +33,18 @@ public class RecepcionProductoController {
         }
     }
 
-    @PostMapping("/recepcionesProductos/new/save")
-    public ResponseEntity<String> recepcionProductoGuardar(@RequestBody RecepcionProducto recepcionProducto) {
-        try {
-            recepcionProductoRepository.insertRecepcionProducto(
-                    recepcionProducto.getRecepcionProductoPK().getBodegaAsociada(),
-                    recepcionProducto.getRecepcionProductoPK().getOrdenCompraAsociada(),
-                    recepcionProducto.getFecha().toString());
-            return new ResponseEntity<>("Recepcion de producto creada existosamente", HttpStatus.CREATED);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Error al crear la recepcion de producto", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
+    // @PostMapping("/recepcionesProductos/new/save")
+    // public ResponseEntity<String> recepcionProductoGuardar(@RequestBody RecepcionProducto recepcionProducto) {
+    //     try {
+    //         recepcionProductoRepository.insertRecepcionProducto(
+    //                 recepcionProducto.getRecepcionProductoPK().getBodegaAsociada(),
+    //                 recepcionProducto.getRecepcionProductoPK().getOrdenCompraAsociada(),
+    //                 recepcionProducto.getFecha().toString());
+    //         return new ResponseEntity<>("Recepcion de producto creada existosamente", HttpStatus.CREATED);
+    //     } catch (Exception e) {
+    //         return new ResponseEntity<>("Error al crear la recepcion de producto", HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
 
     @PostMapping("/recepcionesProductos/{idRecepcion}/edit/save")
     public ResponseEntity<String> recepcionProductoEditarGuardar(@PathVariable("idRecepcion") int idRecepcion,

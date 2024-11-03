@@ -23,10 +23,13 @@ import uniandes.edu.co.proyecto.modelo.OrdenCompra;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 import uniandes.edu.co.proyecto.repositorio.OrdenCompraRepository;
+import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.ProveedorRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
 import uniandes.edu.co.proyecto.repositorio.RecepcionProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.AlmacenamientoProductoRepository;
+import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
+import uniandes.edu.co.proyecto.repositorio.CompraRepository;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -53,6 +56,15 @@ public class OrdenCompraController {
 
     @Autowired
     private AlmacenamientoProductoRepository almacenamientoProductoRepository;
+    
+    @Autowired
+    private BodegaRepository bodegaRepository;
+    
+    @Autowired
+    private CompraRepository compraRepository;
+
+    @Autowired
+    private ProductoRepository productoRepository;
 
     @GetMapping("/ordenesCompras")
     public String ordenesCompras(Model model) {
@@ -124,20 +136,27 @@ public class OrdenCompraController {
     @GetMapping("/ordenesCompras/{id_orden_compra}/recibir")
     @Transactional
     public String recibirOrdenCompraenBodega(@PathVariable("id_orden_compra") int id_orden_compra) {
-        OrdenCompra ordenCompra = ordenCompraRepository.findById(id_orden_compra).orElseThrow();
-        ordenCompraRepository.actualizarEstadoOrdenCompra(id_orden_compra);
-        List<Compra> compras = ordenCompra.getCompras();
+        System.out.println("Recibiendo orden de compra" + id_orden_compra);
+        OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(id_orden_compra); // bien
+        ordenCompraRepository.actualizarEstadoOrdenCompra(id_orden_compra); // bien
+        // List<Compra> compras = ordenCompra.getCompras(); // bien
+        // Get compras by orden compra
+        List<Compra> compras = compraRepository.darCompraPorOrdenCompra(id_orden_compra);
+
         List<Producto> productos = new ArrayList<Producto>();
         for (Compra compra : compras) {
-            productos.add(compra.getProducto());
+            Producto produto = productoRepository.darProducto(compra.getProducto_fk());
+            productos.add(produto);
         }
-        Sucursal sucursal = ordenCompra.getSucursal_asociada();
-        List<Bodega> bodegas = sucursal.getBodegas();
+        Sucursal sucursal = sucursalRepository.darSucursal(ordenCompra.getSucursal_id());
+        List<Bodega> bodegas = bodegaRepository.darBodegasporSucursal(sucursal.getIdSucursal());
         Bodega bodega = bodegas.get(0);
-        recepcionProductoRepository.insertRecepcionProducto(bodega, ordenCompra, LocalDate.now().toString());
 
+        recepcionProductoRepository.insertRecepcionProducto(bodega.getIdBodega(), ordenCompra.getId_orden_compra(), LocalDate.now());
+
+        //TODO Completar
         for (Producto producto : productos) {
-            almacenamientoProductoRepository.insertAlmacenamientoProducto(bodega, producto, (float) 0.0, 1, 1);
+            almacenamientoProductoRepository.insertAlmacenamientoProducto(bodega.getIdBodega(), producto.getCodigoBarras(), (float) 0.0, 1, 1);
         }
 
         return "redirect:/ordenesCompras";

@@ -1,7 +1,9 @@
 package uniandes.edu.co.proyecto.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -12,20 +14,33 @@ public class Compra {
 
     @EmbeddedId
     private CompraPK compraPK;
+    @Column(name= "cantidad_prod")
     private float cantidadProd;
+    @Column(name = "precio_prod")
     private float precioProd;
 
-    @ManyToOne
-    private OrdenCompra ordenCompra;
+    // @ManyToOne
+    // @JoinColumn(name = "orden_compra_asociada", referencedColumnName =
+    // "id_orden_compra")
+    // private OrdenCompra ordenCompra;
 
+    // productos fk
+    @Column(name="productos_id", insertable = false, updatable = false)
+    private String producto_fk;
+    
     public Compra(Producto producto, OrdenCompra ordenCompra, float cantidadProd, float precioProd) {
         this.compraPK = new CompraPK(producto, ordenCompra);
         this.cantidadProd = cantidadProd;
         this.precioProd = precioProd;
     }
-
+    
     public Compra() {
         ;
+    }
+    
+
+    public String getProducto_fk() {
+        return producto_fk;
     }
 
     public Producto getProducto() {

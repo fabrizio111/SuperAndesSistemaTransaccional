@@ -10,7 +10,7 @@ import jakarta.persistence.OneToOne;
 @Embeddable
 public class RecepcionProductoPK implements Serializable{
     @ManyToOne
-    @JoinColumn(name = "bodega_asociada", referencedColumnName = "idBodega")
+    @JoinColumn(name = "bodega_asociada", referencedColumnName = "id_bodega")
     private Bodega bodegaAsociada;
 
     @OneToOne
