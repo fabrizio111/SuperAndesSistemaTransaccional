@@ -39,6 +39,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.transaction.Transactional;
 
@@ -134,9 +135,15 @@ public class OrdenCompraController {
         return "redirect:/ordenesCompras";
     }
 
-    @GetMapping("/ordenesCompras/{id_orden_compra}/recibir")
+    @GetMapping("/ordenesCompras/recepcion")
+    public String recibirOrdenCompra(Model model) {
+        return "consultaRecibirIngresoProductos";
+    }
+
+    @GetMapping("/ordenesCompras/recibir")
     @Transactional
-    public String recibirOrdenCompraenBodega(@PathVariable("id_orden_compra") int id_orden_compra) {
+    public String recibirOrdenCompraenBodega(
+            @RequestParam(value = "id_orden_compra", required = true) int id_orden_compra) {
         System.out.println("Recibiendo orden de compra" + id_orden_compra);
         OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(id_orden_compra); // bien
         ordenCompraRepository.actualizarEstadoOrdenCompra(id_orden_compra); // bien
@@ -153,17 +160,21 @@ public class OrdenCompraController {
         List<Bodega> bodegas = bodegaRepository.darBodegasporSucursal(sucursal.getIdSucursal());
         Bodega bodega = bodegas.get(0);
 
-        AlmacenamientoProducto puntoreOrden = almacenamientoProductoRepository
-                .darAlmacenamientoProducto(bodega.getIdBodega(), productos.get(0).getCodigoBarras());
-
         for (Producto producto : productos) {
+            AlmacenamientoProducto puntoreOrden = almacenamientoProductoRepository
+                    .darAlmacenamientoProducto(bodega.getIdBodega(), producto.getCodigoBarras());
 
             if (almacenamientoProductoRepository.darAlmacenamientoProducto(bodega.getIdBodega(),
                     producto.getCodigoBarras()) != null) {
                 almacenamientoProductoRepository.actualizarAlmacenamientoProducto(bodega.getIdBodega(),
                         producto.getCodigoBarras(), puntoreOrden.getCostoPromedioProducto(),
                         puntoreOrden.getcapacidadBodProd() + 1, puntoreOrden.getPuntoReorden());
-            }
+            } else
+                almacenamientoProductoRepository.insertAlmacenamientoProducto(bodega.getIdBodega(),
+                        producto.getCodigoBarras(), puntoreOrden.getCostoPromedioProducto(),
+                        puntoreOrden.getcapacidadBodProd() + 1, puntoreOrden.getPuntoReorden())
+
+                ;
 
             RecepcionProducto recepcionProducto = (RecepcionProducto) recepcionProductoRepository
                     .darRecepcionProducto(bodega.getIdBodega(), ordenCompra.getId_orden_compra());
@@ -185,6 +196,7 @@ public class OrdenCompraController {
         }
 
         return "redirect:/ordenesCompras";
+        // return "redirect:/ordenesCompras";
 
     }
 

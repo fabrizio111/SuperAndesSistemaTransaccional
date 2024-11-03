@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepción de Ingreso de Productos a Bodega </title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Ingreso de Productos </h1>
+
+        <div class="card-body">
+           
+            <form th:action="@{/ordenesCompras/recibir}" method="get">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="id_orden_compra">Nombre de la Orden de Compra:</label>     
+                        <input type="number" class="form-control" id="id_orden_compra" name="id_orden_compra" placeholder="Ingrese el nombre de la Orden de Compra" required>
+                    </div>
+                </div>  
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </form>
+            
+        </div> 
+
+        <div class="text-center mt-4">
+            <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </div>
+    </div>
+</body>
+</html> 
