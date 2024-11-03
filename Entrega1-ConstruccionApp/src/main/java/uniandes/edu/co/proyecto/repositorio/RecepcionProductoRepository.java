@@ -57,6 +57,7 @@ public interface RecepcionProductoRepository extends JpaRepository<RecepcionProd
                         WHERE s.id_Sucursal = :idSucursal
                         AND b.id_Bodega = :idBodega
                         AND r.fecha >= SYSDATE - INTERVAL '30' DAY
+                        AND o.estado = 'ENTREGADA'
                         """, nativeQuery = true)
         Collection<Object[]> mostrarDocumentosIngresoProductosABodega(
                         @Param("idSucursal") Integer idSucursal,

@@ -16,6 +16,8 @@ import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.RecepcionProducto;
 import uniandes.edu.co.proyecto.repositorio.RecepcionProductoRepository;
+import uniandes.edu.co.proyecto.servicios.RecepcionesServicio;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,6 +29,9 @@ public class RecepcionProductoController {
 
     @Autowired
     private RecepcionProductoRepository recepcionProductoRepository;
+
+    @Autowired
+    private RecepcionesServicio recepcionesServicio;
 
     @GetMapping("/recepcionesProductos")
     public String recepcionesProductos(Model model) {
@@ -85,67 +90,23 @@ public class RecepcionProductoController {
     }
 
     @GetMapping("/recepcionesProductos/consultaSerializable")
-    @Transactional(isolation = Isolation.SERIALIZABLE, rollbackFor = Exception.class)
     public String recepcionProductosConsultaS(@RequestParam(required = false) Integer idSucursal,
-            @RequestParam(required = false) Integer idBodega, Model model) throws InterruptedException {
-        System.out.println("idSucursal: " + idSucursal); // Agregar esta línea para depurar
-        System.out.println("idBodega: " + idBodega); // Agregar esta línea para depurar
-        // try{
-        if (idSucursal != null && idBodega != null) {
-            Thread.sleep(30000);
-        }
-        Collection<Object[]> resultados = recepcionProductoRepository
-                .mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega);
-        List<Map<String, Object>> documentos = new ArrayList<>();
-        for (Object[] fila : resultados) {
-            Map<String, Object> documento = new HashMap<>();
-            documento.put("nombreSucursal", fila[0]);
-            documento.put("nombreBodega", fila[1]);
-            documento.put("numeroDocumento", fila[2]);
-            documento.put("fechaRecepcion", fila[3]);
-            documento.put("nombreProveedor", fila[4]);
-            documentos.add(documento);
-        }
+        @RequestParam(required = false) Integer idBodega, Model model) throws InterruptedException {
+    
+        List<Map<String, Object>> documentos = recepcionesServicio.recepcionProductosConsultaS(idSucursal, idBodega);
         model.addAttribute("documentos", documentos);
         return "consultaIngresoProductosBodegaS";
-        // } catch (InterruptedException e){
-        // Thread.currentThread().interrupt();
-        // return "error";
-        // } catch(Exception e){
-        // return "error";
-        // }
-    }
+}
+
 
     @GetMapping("/recepcionesProductos/consultaReadCommited")
-    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public String recepcionProductosConsultaR(@RequestParam(required = false) Integer idSucursal,
             @RequestParam(required = false) Integer idBodega, Model model) throws InterruptedException {
 
-        // try{
-        if (idSucursal != null && idBodega != null) {
-            Thread.sleep(30000);
+            List<Map<String, Object>> documentos = recepcionesServicio.recepcionProductosConsultaRC(idSucursal, idBodega);
+            model.addAttribute("documentos", documentos);
+            return "consultaIngresoProductosBodegaRC";
         }
-        Collection<Object[]> resultados = recepcionProductoRepository
-                .mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega);
-        List<Map<String, Object>> documentos = new ArrayList<>();
-        for (Object[] fila : resultados) {
-            Map<String, Object> documento = new HashMap<>();
-            documento.put("nombreSucursal", fila[0]);
-            documento.put("nombreBodega", fila[1]);
-            documento.put("numeroDocumento", fila[2]);
-            documento.put("fechaRecepcion", fila[3]);
-            documento.put("nombreProveedor", fila[4]);
-            documentos.add(documento);
-        }
-        model.addAttribute("documentos", documentos);
-        return "consultaIngresoProductosBodegaRC";
-        // } catch (InterruptedException e){
-        // Thread.currentThread().interrupt();
-        // return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        // } catch(Exception e){
-        // return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        // }
-    }
 
     /*
      * @GetMapping("/recepcionProductos/consulta")
