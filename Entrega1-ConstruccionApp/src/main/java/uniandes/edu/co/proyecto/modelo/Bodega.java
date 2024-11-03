@@ -1,5 +1,6 @@
 package uniandes.edu.co.proyecto.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,13 +19,15 @@ import jakarta.persistence.Table;
 public class Bodega {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name="id_bodega")
     private int idBodega;
     private String nombre;
     private int tamano;
+    @Column(name="capacidad_total")
     private int capacidadTotal;
 
     @ManyToOne
-    @JoinColumn(name = "sucursal_atendida", referencedColumnName = "idSucursal")
+    @JoinColumn(name = "sucursal_atendida", referencedColumnName = "id_sucursal")
     private Sucursal sucursalAtendida;
 
     public Bodega(String nombre, int tamano, int capacidadTotal, Sucursal sucursalAtendida) {

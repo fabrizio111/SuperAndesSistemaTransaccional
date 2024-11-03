@@ -50,7 +50,7 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
 
         // Cambiar estado a ENTREGADA
         @Modifying
-        @Query("UPDATE OrdenCompra o SET o.estado = 'ENTREGADA' WHERE o.id = :ordenCompraId")
-        void actualizarEstadoOrdenCompra(@Param("ordenCompraId") int id_orden_compra);
+        @Query(value = "UPDATE ordenes_compras  SET estado = 'ENTREGADA' WHERE id_orden_compra = :id_orden_compra", nativeQuery = true)
+        void actualizarEstadoOrdenCompra(@Param("id_orden_compra") int id_orden_compra);
 
 }

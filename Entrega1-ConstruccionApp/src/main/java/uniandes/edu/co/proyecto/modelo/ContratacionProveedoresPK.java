@@ -1,4 +1,5 @@
 package uniandes.edu.co.proyecto.modelo;
+
 import java.io.Serializable;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.JoinColumn;
@@ -12,7 +13,7 @@ public class ContratacionProveedoresPK implements Serializable {
     private Proveedor proveedor;
 
     @ManyToOne
-    @JoinColumn(name = "sucursalAsociada", referencedColumnName = "idSucursal")
+    @JoinColumn(name = "sucursalAsociada", referencedColumnName = "id_sucursal")
     private Sucursal sucursalAsociada;
 
     public ContratacionProveedoresPK() {

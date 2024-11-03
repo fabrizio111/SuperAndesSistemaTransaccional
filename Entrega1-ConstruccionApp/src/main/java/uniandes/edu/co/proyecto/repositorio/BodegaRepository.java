@@ -140,4 +140,7 @@ public interface BodegaRepository extends JpaRepository<Bodega, Integer> {
                                 / (cantidadActual + cantidadIngresada);
                 return nuevoCostoPromedio;
         }
+
+        @Query(value="select * from bodegas where sucursal_atendida = :id_bodega", nativeQuery = true)
+        List<Bodega> darBodegasporSucursal(@Param("id_bodega") int id_bodega);
 }

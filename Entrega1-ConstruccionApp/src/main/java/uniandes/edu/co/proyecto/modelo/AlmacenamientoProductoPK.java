@@ -9,11 +9,11 @@ import jakarta.persistence.ManyToOne;
 public class AlmacenamientoProductoPK implements Serializable{
 
     @ManyToOne
-    @JoinColumn(name = "bodega_asociada", referencedColumnName = "idBodega")
+    @JoinColumn(name = "bodega_asociada", referencedColumnName = "id_bodega")
     private Bodega bodegaAsociada;
 
     @ManyToOne
-    @JoinColumn(name = "producto_asociado", referencedColumnName = "codigoBarras")
+    @JoinColumn(name = "producto_asociado", referencedColumnName = "codigo_barras")
     private Producto productoAsociado;
 
     public AlmacenamientoProductoPK(Bodega id_Bodega, Producto codigo_Barras) {

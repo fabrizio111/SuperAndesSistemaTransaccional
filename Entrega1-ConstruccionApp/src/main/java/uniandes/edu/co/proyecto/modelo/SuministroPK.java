@@ -7,7 +7,7 @@ import jakarta.persistence.ManyToOne;
 @Embeddable
 public class SuministroPK implements Serializable {
     @ManyToOne
-    @JoinColumn(name = "producto_asociado", referencedColumnName = "codigoBarras")
+    @JoinColumn(name = "producto_asociado", referencedColumnName = "codigo_barras")
     private Producto producto;
 
     @ManyToOne
