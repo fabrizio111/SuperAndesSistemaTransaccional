@@ -166,4 +166,17 @@ public class ProductoController {
         return "ConsultaInvBodegas";
     }
 
+    @GetMapping("/productos/orden-compra")
+    public String consultaProductosOrdenCompra(Model model) {
+    // Llama a la consulta que muestra productos que necesitan orden de compra
+        Collection<Producto> productosOrdenCompra = new ArrayList<>();
+        productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
+        System.out.println("Productosordencompra: "+ productosOrdenCompra);
+    // Añadir los resultados al modelo para la vista
+        model.addAttribute("productosOrdenCompra", productosOrdenCompra);
+
+        return "consultaOrdenCompra";  
+}
+
+
 }

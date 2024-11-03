@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Productos para Orden de Compra</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+    <div class="container">
+        <h1>Productos para Orden de Compra</h1>
+        <form th:action="@{/productos/orden-compra}" method="get"></form>
+
+        <!-- Tabla para mostrar los productos que necesitan ser ordenados -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Codigo Barras</th>
+                    <th>Nombre</th>
+                    <th>Costo Bodega</th>
+                    <th>Precio Unitario</th>
+                    <th>Espacio Ocupado</th>
+                    <th>Peso Ocupado</th>
+                    <th>Fecha Expiracion</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="producto : ${productosOrdenCompra}">
+                    <td th:text="${producto.codigoBarras}">Codigo Barras</td>
+                    <td th:text="${producto.nombre}">Nombre</td>
+                    <td th:text="${producto.costoBodega}">Costo Bodega</td>
+                    <td th:text="${producto.precioUnitario}">Precio Unitario</td>
+                    <td th:text="${producto.espacioOcupado}">Espacio Ocupado</td>
+                    <td th:text="${producto.pesoOcupado}">Peso Ocupado</td>
+                    <td th:text="${producto.fechaExpiracion}">Fecha Expiracion</td>
+                    <td th:text="${producto.categoria.getNombre()}">Categoria</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

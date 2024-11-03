@@ -99,8 +99,7 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
                         "INNER JOIN Almacenamiento_Productos ap ON p.CODIGO_BARRAS = ap.PRODUCTO_ASOCIADO\r\n" +
                         "INNER JOIN Bodegas b ON ap.BODEGA_ASOCIADA = b.ID_BODEGA\r\n" +
                         "INNER JOIN Sucursales s ON b.SUCURSAL_ATENDIDA = s.ID_SUCURSAL\r\n" +
-                        "INNER JOIN Suministros su ON p.CODIGO_BARRAS = su.PRODUCTO_ASOCIADO\r\n" +
-                        "WHERE ap.CAPACIDAD_BOD_PROD < ap.PUNTO_RE_ORDEN", nativeQuery = true)
+                        "INNER JOIN Suministros su ON p.CODIGO_BARRAS = su.PRODUCTO_ASOCIADO\r\n", nativeQuery = true)
         Collection<Producto> mostrarProductosOrdenCompra();
 
 }
