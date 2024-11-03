@@ -14,6 +14,8 @@ import org.springframework.ui.Model;
 import uniandes.edu.co.proyecto.modelo.Producto;
 import uniandes.edu.co.proyecto.repositorio.CategoriaRepository;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
+import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,15 +31,33 @@ public class ProductoController {
     @Autowired
     private CategoriaRepository categoriaRepository;
 
+    @Autowired
+    private SucursalRepository sucursalRepository;
+
     @GetMapping("/productos")
-    public String productos(Model model) {
-        try {
+    public String productos(Model model,
+                            String precioMinStr,
+                            String precioMaxStr,
+                            String fechaExpiracionMin,
+                            String nombreSucursal,
+                            String nombreCategoria) {
+        model.addAttribute("categorias", categoriaRepository.darCategorias());
+        model.addAttribute("sucursales", sucursalRepository.darSucursales());
+        if ((precioMinStr == null || precioMinStr.equals(""))|| (precioMaxStr == null || precioMaxStr.equals("")) || (fechaExpiracionMin == null || fechaExpiracionMin.equals("")) || (nombreCategoria == null || nombreCategoria.equals("")) || (nombreSucursal == null || nombreSucursal.equals(""))) {
             Collection<Producto> productos = productoRepository.darProductos();
             model.addAttribute("productos", productos);
             return "productos";
-        } catch (Exception e) {
-            model.addAttribute("error", "Error al obtener los productos");
-            return "errorListado";
+        } else {
+            Float precioMin = Float.parseFloat(precioMinStr);
+            Float precioMax = Float.parseFloat(precioMaxStr);
+            System.out.println("Precio Min: " + precioMin+precioMin.getClass());
+            System.out.println("Precio Max: " + precioMax+ precioMax.getClass());
+            System.out.println("Fecha Expiración: " + fechaExpiracionMin+fechaExpiracionMin.getClass());
+            System.out.println("Nombre Categoría: " + nombreCategoria+nombreCategoria.getClass());
+            System.out.println("Nombre Sucursal: " + nombreSucursal+nombreSucursal.getClass());
+            model.addAttribute("productos",productoRepository.mostrarProductosCaracteristicas(precioMin, precioMax, fechaExpiracionMin, nombreSucursal, nombreCategoria));
+            //model.addAttribute("productos",productoRepository.mostrarProductosCaracteristicas(precioMin, precioMax,fechaExpiracionMin,nombreSucursal));
+            return "productos";
         }
     }
 
@@ -122,8 +142,7 @@ public class ProductoController {
 
             productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
             if (precio_min != null || precio_max != null || fecha_expiracion_min != null) {
-                productosCaracteristicas = productoRepository.mostrarProductosCaracteristicas(precio_min,
-                        precio_max, fecha_expiracion_min, nombreSucursal, nombreCategoria);
+                productosCaracteristicas = productoRepository.mostrarProductosCaracteristicas(precio_min,precio_max, fecha_expiracion_min, nombreSucursal, nombreCategoria);
             } else if (nombreBodega != null || nombreSucursal != null) {
                 productosInventarioBodega = productoRepository.mostrarInventarioBodega(nombreSucursal, nombreBodega);
 
@@ -165,5 +184,18 @@ public class ProductoController {
 
         return "ConsultaInvBodegas";
     }
+
+    @GetMapping("/productos/orden-compra")
+    public String consultaProductosOrdenCompra(Model model) {
+    // Llama a la consulta que muestra productos que necesitan orden de compra
+        Collection<Producto> productosOrdenCompra = new ArrayList<>();
+        productosOrdenCompra = productoRepository.mostrarProductosOrdenCompra();
+        System.out.println("Productosordencompra: "+ productosOrdenCompra);
+    // Añadir los resultados al modelo para la vista
+        model.addAttribute("productosOrdenCompra", productosOrdenCompra);
+
+        return "consultaOrdenCompra";  
+}
+
 
 }
