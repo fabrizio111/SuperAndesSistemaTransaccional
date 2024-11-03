@@ -1,11 +1,17 @@
 package uniandes.edu.co.proyecto.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.RecepcionProducto;
@@ -14,6 +20,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class RecepcionProductoController {
@@ -71,4 +78,112 @@ public class RecepcionProductoController {
             return new ResponseEntity<>("Error al eliminar la recepcion de producto", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    @GetMapping("/recepcionesProductos/consultaSerializable")
+    @Transactional(isolation = Isolation.SERIALIZABLE, rollbackFor=Exception.class)
+    public String recepcionProductosConsultaS(@RequestParam(required = false) Integer idSucursal, 
+                    @RequestParam(required = false) Integer idBodega, Model model) throws InterruptedException{
+        System.out.println("idSucursal: " + idSucursal); // Agregar esta línea para depurar
+        System.out.println("idBodega: " + idBodega); // Agregar esta línea para depurar
+        //try{
+            if (idSucursal != null && idBodega != null){
+                Thread.sleep(30000);
+            }
+            Collection<Object[]> resultados = recepcionProductoRepository.mostrarDocumentosIngresoProductosABodega(idSucursal,idBodega);
+            List<Map<String, Object>> documentos = new ArrayList<>();
+        for (Object[] fila : resultados) {
+            Map<String, Object> documento = new HashMap<>();
+            documento.put("nombreSucursal", fila[0]);
+            documento.put("nombreBodega", fila[1]);
+            documento.put("numeroDocumento", fila[2]);
+            documento.put("fechaRecepcion", fila[3]);
+            documento.put("nombreProveedor", fila[4]);
+            documentos.add(documento);
+        }
+        model.addAttribute("documentos", documentos);
+        return "consultaIngresoProductosBodegaS";
+        //} catch (InterruptedException e){
+            //Thread.currentThread().interrupt();
+            //return "error";
+        //} catch(Exception e){
+           // return "error";
+        //}
+    }
+
+    @GetMapping("/recepcionesProductos/consultaReadCommited")
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor=Exception.class)
+    public String recepcionProductosConsultaR(@RequestParam(required = false) Integer idSucursal, @RequestParam(required = false) Integer idBodega, Model model) throws InterruptedException{
+
+        //try{
+        if (idSucursal != null && idBodega != null){
+            Thread.sleep(30000);
+        }
+            Collection<Object[]> resultados = recepcionProductoRepository.mostrarDocumentosIngresoProductosABodega(idSucursal,idBodega);
+            List<Map<String, Object>> documentos = new ArrayList<>();
+        for (Object[] fila : resultados) {
+            Map<String, Object> documento = new HashMap<>();
+            documento.put("nombreSucursal", fila[0]);
+            documento.put("nombreBodega", fila[1]);
+            documento.put("numeroDocumento", fila[2]);
+            documento.put("fechaRecepcion", fila[3]);
+            documento.put("nombreProveedor", fila[4]);
+            documentos.add(documento);
+        }
+        model.addAttribute("documentos", documentos);
+        return "consultaIngresoProductosBodegaRC";
+        //} catch (InterruptedException e){
+          //  Thread.currentThread().interrupt();
+            //return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        //} catch(Exception e){
+            //return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        //}
+    }
+        
+/* 
+    @GetMapping("/recepcionProductos/consulta")
+    public ResponseEntity<?> consultaRecepcionProductos(
+        @RequestParam int idSucursal, 
+        @RequestParam int idBodega, 
+        @RequestParam String tipoConsulta) {
+    try {
+        List<Map<String, Object>> documentos;
+        if ("SERIALIZABLE".equalsIgnoreCase(tipoConsulta)) {
+            documentos = recepcionProductosConsultaS(idSucursal, idBodega);
+        } else if ("READ_COMMITTED".equalsIgnoreCase(tipoConsulta)) {
+            documentos = recepcionProductosConsultaR(idSucursal, idBodega);
+        } else {
+            return ResponseEntity.badRequest().body("Tipo de consulta no válido");
+        }
+        return ResponseEntity.ok(documentos);
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    }
+}
+
+    private List<Map<String, Object>> recepcionProductosConsultaS(int idSucursal, int idBodega) throws InterruptedException {
+        Thread.sleep(30000);  // Simulación de tiempo de espera
+    return mapResultados(recepcionProductoRepository.mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
+}
+
+private List<Map<String, Object>> recepcionProductosConsultaR(int idSucursal, int idBodega) throws InterruptedException {
+    Thread.sleep(30000);  // Simulación de tiempo de espera
+    return mapResultados(recepcionProductoRepository.mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
+}
+
+private List<Map<String, Object>> mapResultados(Collection<Object[]> resultados) {
+    List<Map<String, Object>> documentos = new ArrayList<>();
+    for (Object[] fila : resultados) {
+        Map<String, Object> documento = new HashMap<>();
+        documento.put("nombreSucursal", fila[0]);
+        documento.put("nombreBodega", fila[1]);
+        documento.put("numeroDocumento", fila[2]);
+        documento.put("fechaRecepcion", fila[3]);
+        documento.put("nombreProveedor", fila[4]);
+        documentos.add(documento);
+    }
+    return documentos;
+}
+*/
+
+
 }

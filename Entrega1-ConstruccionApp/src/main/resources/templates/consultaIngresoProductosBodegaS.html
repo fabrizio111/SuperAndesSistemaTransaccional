@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Recepción de Productos (Serializable)</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+</head>
+
+
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Consulta de Recepción de Productos - Serializable</h1>
+        <div class="card-body">
+            <form th:action="@{/recepcionesProductos/consultaSerializable}" method="get">
+                <div class="form-group">
+                    <label for="id_Sucursal" class="form-label">ID de la Sucursal:</label>
+                    <input type="number" class="form-control" id="id_Sucursal" name="idSucursal" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_Bodega" class="form-label">ID de la Bodega:</label>
+                    <input type="number" class="form-control" id="id_Bodega" name="idBodega" required>
+                </div>
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary">Consultar</button>
+                </div>
+            </form>
+        </div>
+        <!-- Sección para mostrar los resultados -->
+        <div class="mt-5">
+            <h2 class="text-center mb-3">Resultados</h2>
+            <table class="table table-bordered table-hover mt-3" th:if="${documentos != null}">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre Sucursal</th>
+                        <th>Nombre Bodega</th>
+                        <th>Número de Documento</th>
+                        <th>Fecha de Recepción</th>
+                        <th>Nombre del Proveedor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="documento : ${documentos}">
+                        <td th:text="${documento.nombreSucursal}"></td>
+                        <td th:text="${documento.nombreBodega}"></td>
+                        <td th:text="${documento.numeroDocumento}"></td>
+                        <td th:text="${documento.fechaRecepcion}"></td>
+                        <td th:text="${documento.nombreProveedor}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div th:if="${documentos == null || documentos.size() == 0}" class="alert alert-warning text-center">
+                No se encontraron resultados.
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a th:href="@{/}" class="btn btn-secondary">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>
