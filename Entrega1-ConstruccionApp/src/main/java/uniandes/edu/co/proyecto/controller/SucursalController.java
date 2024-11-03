@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import uniandes.edu.co.proyecto.modelo.Sucursal;
 import uniandes.edu.co.proyecto.repositorio.CiudadRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
+import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,16 +31,20 @@ public class SucursalController {
     @Autowired
     private CiudadRepository ciudadRepository;
 
+    @Autowired
+    private ProductoRepository productoRepository;
+
     @GetMapping("/sucursales")
-    public String sucursales(Model model) {
-        try {
+    public String sucursales(Model model, String codigoBarras, String nombreProd) {
+        model.addAttribute("productos", productoRepository.darProductos());
+        if ((codigoBarras == null || codigoBarras.equals("")) && (nombreProd == null || nombreProd.equals(""))) {
             Collection<Sucursal> sucursales = sucursalRepository.darSucursales();
             model.addAttribute("sucursales", sucursales);
-            return "sucursales";
-        } catch (Exception e) {
-            model.addAttribute("error", "Error al obtener las sucursales");
-            return "errorListado";
+        } else {
+            model.addAttribute("sucursales", sucursalRepository.mostrarSucursalesDisponibilidadProducto(codigoBarras, nombreProd));
         }
+        return "sucursales";
+
     }
 
     @GetMapping("/sucursales/consulta")
