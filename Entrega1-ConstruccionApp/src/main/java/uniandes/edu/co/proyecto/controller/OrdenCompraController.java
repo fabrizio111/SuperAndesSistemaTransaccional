@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import uniandes.edu.co.proyecto.modelo.AlmacenamientoProducto;
 import uniandes.edu.co.proyecto.modelo.AlmacenamientoProductoPK;
 import uniandes.edu.co.proyecto.modelo.Bodega;
-import uniandes.edu.co.proyecto.modelo.Ciudad;
+import uniandes.edu.co.proyecto.modelo.*;
 import uniandes.edu.co.proyecto.modelo.Compra;
 import uniandes.edu.co.proyecto.modelo.Enumeraciones;
 import uniandes.edu.co.proyecto.modelo.OrdenCompra;

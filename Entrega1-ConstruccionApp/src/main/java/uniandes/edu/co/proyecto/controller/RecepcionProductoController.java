@@ -108,58 +108,58 @@ public class RecepcionProductoController {
             return "consultaIngresoProductosBodegaRC";
         }
 
-    /*
-     * @GetMapping("/recepcionProductos/consulta")
-     * public ResponseEntity<?> consultaRecepcionProductos(
-     * 
-     * @RequestParam int idSucursal,
-     * 
-     * @RequestParam int idBodega,
-     * 
-     * @RequestParam String tipoConsulta) {
-     * try {
-     * List<Map<String, Object>> documentos;
-     * if ("SERIALIZABLE".equalsIgnoreCase(tipoConsulta)) {
-     * documentos = recepcionProductosConsultaS(idSucursal, idBodega);
-     * } else if ("READ_COMMITTED".equalsIgnoreCase(tipoConsulta)) {
-     * documentos = recepcionProductosConsultaR(idSucursal, idBodega);
-     * } else {
-     * return ResponseEntity.badRequest().body("Tipo de consulta no válido");
-     * }
-     * return ResponseEntity.ok(documentos);
-     * } catch (Exception e) {
-     * return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-     * }
-     * }
-     * 
-     * private List<Map<String, Object>> recepcionProductosConsultaS(int idSucursal,
-     * int idBodega) throws InterruptedException {
-     * Thread.sleep(30000); // Simulación de tiempo de espera
-     * return mapResultados(recepcionProductoRepository.
-     * mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
-     * }
-     * 
-     * private List<Map<String, Object>> recepcionProductosConsultaR(int idSucursal,
-     * int idBodega) throws InterruptedException {
-     * Thread.sleep(30000); // Simulación de tiempo de espera
-     * return mapResultados(recepcionProductoRepository.
-     * mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
-     * }
-     * 
-     * private List<Map<String, Object>> mapResultados(Collection<Object[]>
-     * resultados) {
-     * List<Map<String, Object>> documentos = new ArrayList<>();
-     * for (Object[] fila : resultados) {
-     * Map<String, Object> documento = new HashMap<>();
-     * documento.put("nombreSucursal", fila[0]);
-     * documento.put("nombreBodega", fila[1]);
-     * documento.put("numeroDocumento", fila[2]);
-     * documento.put("fechaRecepcion", fila[3]);
-     * documento.put("nombreProveedor", fila[4]);
-     * documentos.add(documento);
-     * }
-     * return documentos;
-     * }
-     */
+    ///*
+    // * @GetMapping("/recepcionProductos/consulta")
+    // * public ResponseEntity<?> consultaRecepcionProductos(
+    // * 
+    // * @RequestParam int idSucursal,
+    // * 
+    // * @RequestParam int idBodega,
+    // * 
+    // * @RequestParam String tipoConsulta) {
+    // * try {
+    // * List<Map<String, Object>> documentos;
+    // * if ("SERIALIZABLE".equalsIgnoreCase(tipoConsulta)) {
+    // * documentos = recepcionProductosConsultaS(idSucursal, idBodega);
+    // * } else if ("READ_COMMITTED".equalsIgnoreCase(tipoConsulta)) {
+    // * documentos = recepcionProductosConsultaR(idSucursal, idBodega);
+    // * } else {
+    // * return ResponseEntity.badRequest().body("Tipo de consulta no válido");
+    // * }
+    // * return ResponseEntity.ok(documentos);
+    // * } catch (Exception e) {
+    // * return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    // * }
+    // * }
+    // * 
+    // * private List<Map<String, Object>> recepcionProductosConsultaS(int idSucursal,
+    // * int idBodega) throws InterruptedException {
+    // * Thread.sleep(30000); // Simulación de tiempo de espera
+    // * return mapResultados(recepcionProductoRepository.
+    // * mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
+    // * }
+    // * 
+    // * private List<Map<String, Object>> recepcionProductosConsultaR(int idSucursal,
+    // * int idBodega) throws InterruptedException {
+    // * Thread.sleep(30000); // Simulación de tiempo de espera
+    // * return mapResultados(recepcionProductoRepository.
+    // * mostrarDocumentosIngresoProductosABodega(idSucursal, idBodega));
+    // * }
+    // * 
+    // * private List<Map<String, Object>> mapResultados(Collection<Object[]>
+    // * resultados) {
+    // * List<Map<String, Object>> documentos = new ArrayList<>();
+    // * for (Object[] fila : resultados) {
+    // * Map<String, Object> documento = new HashMap<>();
+    // * documento.put("nombreSucursal", fila[0]);
+    // * documento.put("nombreBodega", fila[1]);
+    // * documento.put("numeroDocumento", fila[2]);
+    // * documento.put("fechaRecepcion", fila[3]);
+    // * documento.put("nombreProveedor", fila[4]);
+    // * documentos.add(documento);
+    // * }
+    // * return documentos;
+    // * }
+    // */
 
 }
