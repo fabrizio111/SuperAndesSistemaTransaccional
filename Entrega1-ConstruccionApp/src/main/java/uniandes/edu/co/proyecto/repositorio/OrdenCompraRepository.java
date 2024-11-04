@@ -21,6 +21,9 @@ public interface OrdenCompraRepository extends JpaRepository<OrdenCompra, Intege
         @Query(value = "SELECT * FROM ordenes_compras WHERE id_orden_compra= :id_orden_compra", nativeQuery = true)
         OrdenCompra darOrdenCompra(@Param("id_orden_compra") int id_orden_compra);
 
+        @Query(value = "SELECT * FROM ordenes_compras ORDER BY id_orden_compra DESC FETCH FIRST 1 ROW ONLY", nativeQuery = true)
+        OrdenCompra findLastInsertedOrder();
+
         @Modifying
         @Transactional
         @Query(value = "INSERT INTO ordenes_compras (id_orden_compra, fecha_creacion, fecha_entrega, estado, sucursal_asociada, proveedor_asociado ) VALUES (secuencia_orden_compra.NEXTVAL, TO_DATE(:fecha_creacion, 'dd-MM-yyyy'), TO_DATE(:fecha_entrega, 'dd-MM-yyyy'), :estado, :sucursal_asociada, :proveedor_asociado)", nativeQuery = true)

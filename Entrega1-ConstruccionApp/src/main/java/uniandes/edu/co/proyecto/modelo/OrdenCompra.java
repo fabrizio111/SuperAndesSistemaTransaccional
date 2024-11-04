@@ -19,11 +19,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "\"ordenes_compras\"")
+@Table(name = "ordenes_compras")
 public class OrdenCompra {
 
     @Id
-    @Column(name = "\"id_orden_compra\"")
+    @Column(name = "id_orden_compra")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id_orden_compra;
 
@@ -43,11 +43,10 @@ public class OrdenCompra {
     @Column(name= "sucursal_asociada", updatable = false, insertable = false)
     private int sucursal_id;
 
-    
     @ManyToOne
     @JoinColumn(name = "proveedor_asociado", referencedColumnName = "NIT")
     private Proveedor proveedor_asociado;
-    
+
     public int getSucursal_id() {
         return sucursal_id;
     }

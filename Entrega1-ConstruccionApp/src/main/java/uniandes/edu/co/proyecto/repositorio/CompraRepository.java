@@ -15,28 +15,34 @@ import uniandes.edu.co.proyecto.modelo.CompraPK;
 public interface CompraRepository extends JpaRepository<Compra, CompraPK> {
 
     @Query(value = "SELECT * FROM compras", nativeQuery = true)
-    Collection<Compra> darCompras();
+    Collection<Compra> darComprasProductos();
 
-    @Query(value = "SELECT * FROM compras WHERE id_compra= :id_compra", nativeQuery = true)
-    Compra darCompra(@Param("id_compra") int id_compra);
+    @Query(value = "SELECT * FROM compras WHERE productos_id = :productos_id AND orden_compra_asociada = :orden_compra_asociada", nativeQuery = true)
+    Compra darCompra(@Param("productos_id") String productos_id,
+                     @Param("orden_compra_asociada") int orden_compra_asociada);
 
-    @Query(value= "SELECT * FROM compras where orden_compra_asociada = :id_orden_compra", nativeQuery = true)
-    List<Compra> darCompraPorOrdenCompra(@Param("id_orden_compra")int id_orden);
-
-    @Modifying
-    @Transactional
-    @Query(value = "INSERT INTO compras (id_compra, cantidadProd, precioProd) VALUES (secuencia_compras.NEXTVAL, :cantidadProd, :precioProd)", nativeQuery = true)
-    void insertCompra(@Param("cantidadProd") float cantidadProd, @Param("precioProd") float precioProd);
+    @Query(value= "SELECT * FROM compras WHERE orden_compra_asociada = :orden_compra_asociada", nativeQuery = true)
+    List<Compra> darCompraPorOrdenCompra(@Param("orden_compra_asociada") int orden_compra_asociada);
 
     @Modifying
     @Transactional
-    @Query(value = "UPDATE compras SET cantidadProd = :cantidadProd, precioProd = :precioProd WHERE id_compra = :id_compra", nativeQuery = true)
-    void actualizarCompra(@Param("id_compra") int id_compra, @Param("cantidadProd") float cantidadProd,
-            @Param("precioProd") float precioProd);
+    @Query(value = "INSERT INTO compras (productos_id, orden_compra_asociada, cantidad_Prod, precio_Prod) VALUES (:productos_id, :orden_compra_asociada, :cantidad_Prod, :precio_Prod)", nativeQuery = true)
+    void insertCompra(@Param("productos_id") String productos_id,
+                      @Param("orden_compra_asociada") int orden_compra_asociada,
+                      @Param("cantidad_Prod") float cantidad_Prod,
+                      @Param("precio_Prod") float precio_Prod);
 
     @Modifying
     @Transactional
-    @Query(value = "DELETE FROM compras WHERE id_compra = :id_compra", nativeQuery = true)
-    void eliminarCompra(@Param("id_compra") int id_compra);
+    @Query(value = "UPDATE compras SET  productos_id = :productos_id, orden_compra_asociada = :orden_compra_asociada, cantidad_Prod = :cantidad_Prod, precio_Prod = :precio_Prod WHERE productos_id = :productos_id AND orden_compra_asociada = :orden_compra_asociada", nativeQuery = true)
+    void actualizarCompra(@Param("productos_id") String productos_id,
+                          @Param("orden_compra_asociada") int orden_compra_asociada,
+                          @Param("cantidad_Prod") float cantidad_Prod,
+                          @Param("precio_Prod") float precio_Prod);
 
+    @Modifying
+    @Transactional
+    @Query(value = "DELETE FROM compras WHERE productos_id = :productos_id AND orden_compra_asociada = :orden_compra_asociada", nativeQuery = true)
+    void eliminarCompra(@Param("productos_id") String productos_id,
+                        @Param("orden_compra_asociada") int orden_compra_asociada);
 }

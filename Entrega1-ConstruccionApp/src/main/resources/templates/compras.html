@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bootstrap.min.css}" />
+    <script th:src="@{/css/jquery.min.js}"></script>
+    <script th:src="@{/css/bootstrap.min.js}"></script>
+</head>
+<body>
+    <div class="text-center">
+        <h1>Lista de Compras</h1>
+        <table class="table table-hover table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">Productos</th>
+                    <th scope="col">Orden Compra</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:each="compra : ${comprasProductos}">
+                    <tr>
+                        <td th:text="${compra.getProducto().getCodigoBarras()}"></td>
+                         <td th:text="${compra.getCompraPK().getOrdenCompra().getId()}"></td>
+                    <td th:text="${compra.cantidadProd}"></td>
+                        <td th:text="${compra.precioProd}"></td>
+                    </tr>
+                </th:block>
+            </tbody>
+        </table>
+        <div class = "text-center">
+            <a th:href="@{/}" class="btn btn-primary">Volver atrás</a>
+        </br>
+        </div>
+    </div>
+</body>
+</html>

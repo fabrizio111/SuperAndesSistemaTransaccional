@@ -10,36 +10,36 @@ public class CompraPK implements Serializable {
 
     @ManyToOne
     @JoinColumn(name = "productos_id", referencedColumnName = "codigo_barras")
-    private Producto producto;
+    private Producto productos_id;
 
     @ManyToOne
     @JoinColumn(name = "orden_compra_asociada", referencedColumnName = "id_orden_compra")
-    private OrdenCompra ordenCompra;
+    private OrdenCompra orden_compra_asociada;
 
     public CompraPK() {
         super();
     }
 
-    public CompraPK(Producto producto, OrdenCompra ordenCompra) {
+    public CompraPK(Producto productos_id, OrdenCompra orden_compra_asociada) {
         super();
-        this.producto = producto;
-        this.ordenCompra = ordenCompra;
+        this.productos_id = productos_id;
+        this.orden_compra_asociada = orden_compra_asociada;
     }
 
     public Producto getProducto() {
-        return producto;
+        return productos_id;
     }
 
-    public void setProducto(Producto producto) {
-        this.producto = producto;
+    public void setProducto(Producto productos_id) {
+        this.productos_id = productos_id;
     }
 
     public OrdenCompra getOrdenCompra() {
-        return ordenCompra;
+        return orden_compra_asociada;
     }
 
-    public void setOrdenCompra(OrdenCompra ordenCompra) {
-        this.ordenCompra = ordenCompra;
+    public void setOrdenCompra(OrdenCompra orden_compra_asociada) {
+        this.orden_compra_asociada = orden_compra_asociada;
     }
 
 }

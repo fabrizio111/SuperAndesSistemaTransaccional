@@ -47,9 +47,9 @@ public interface AlmacenamientoProductoRepository
 
         @Modifying
         @Transactional
-        @Query(value = "DELETE FROM almacenamiento_productos WHERE idAlmacenamientoProducto = :idAlmacenamientoProducto", nativeQuery = true)
-        void eliminarAlmacenamientoProducto(@Param("idAlmacenamientoProducto") int idAlmacenamientoProducto);
-
+        @Query(value = "DELETE FROM almacenamiento_productos WHERE bodega_asociada= :bodega_asociada AND producto_asociado = :producto_asociado", nativeQuery = true)
+        void eliminarAlmacenamientoProducto(@Param("bodega_asociada") int bodega_asociada,
+                                        @Param("producto_asociado") String producto_asociado);
         // @Modifying
         // @Query("UPDATE AlmacenamientoProducto ap SET ap.cantidad = ap.cantidad +
         // :cantidad, ap.costoPromedio = :nuevoCostoPromedio WHERE ap.producto.id =

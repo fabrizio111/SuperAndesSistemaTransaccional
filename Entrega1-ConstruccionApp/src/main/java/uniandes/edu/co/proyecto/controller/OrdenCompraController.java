@@ -104,7 +104,10 @@ public class OrdenCompraController {
         ordenCompraRepository.insertOrdenCompra(ordenCompra.getFecha_creacion(), ordenCompra.getFecha_entrega(),
                 ordenCompra.getEstado().toString(), ordenCompra.getSucursal_asociada().getIdSucursal(),
                 ordenCompra.getProveedor_asociado().getNIT());
-        return "redirect:/ordenesCompras";
+        OrdenCompra ordenGuardada = ordenCompraRepository.findLastInsertedOrder();
+        String idOrdenCompraStr = String.valueOf(ordenGuardada.getId_orden_compra());
+        System.out.println("Orden de compra guardada con id: " + idOrdenCompraStr);
+        return "redirect:/compras/new/" + idOrdenCompraStr;
     }
 
     @GetMapping("/ordenesCompras/{id}/edit")

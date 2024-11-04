@@ -9,7 +9,6 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "compras")
-
 public class Compra {
 
     @EmbeddedId
@@ -27,17 +26,16 @@ public class Compra {
     // productos fk
     @Column(name="productos_id", insertable = false, updatable = false)
     private String producto_fk;
-    
+
     public Compra(Producto producto, OrdenCompra ordenCompra, float cantidadProd, float precioProd) {
         this.compraPK = new CompraPK(producto, ordenCompra);
         this.cantidadProd = cantidadProd;
         this.precioProd = precioProd;
     }
-    
+
     public Compra() {
         ;
     }
-    
 
     public String getProducto_fk() {
         return producto_fk;
