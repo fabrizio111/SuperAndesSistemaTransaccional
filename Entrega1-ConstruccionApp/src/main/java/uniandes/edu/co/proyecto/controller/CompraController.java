@@ -53,7 +53,8 @@ public class CompraController {
     public String comprasGuardar(@ModelAttribute("productos_id") String productos_id,
                                  @ModelAttribute("orden_compra_asociada") int orden_compra_asociada,
                                  @ModelAttribute("cantidad_Prod") float cantidad_Prod,
-                                 @ModelAttribute("precio_Prod") float precio_Prod){
+                                 @ModelAttribute("precio_Prod") float precio_Prod,
+                                 Model model){
         Producto producto = productoRepository.darProducto(productos_id);
         OrdenCompra ordenCompra = ordenCompraRepository.darOrdenCompra(orden_compra_asociada);
         CompraPK pk = new CompraPK(producto, ordenCompra);
@@ -62,7 +63,10 @@ public class CompraController {
         compra.setCantidadProd(cantidad_Prod);
         compra.setPrecioProd(precio_Prod);
         compraRepository.insertCompra(productos_id, orden_compra_asociada, cantidad_Prod, precio_Prod);
-        return "redirect:/compras";
+        // Redirige al formulario con un mensaje para continuar agregando
+        model.addAttribute("mensaje", "Producto agregado. ¿Quieres agregar otro?");
+        return "redirect:/compras/new/" + orden_compra_asociada;  // Cambia al formulario para agregar otro producto
+        //return "redirect:/compras";
     }
 
     @GetMapping("/compras/{productos_id}/{orden_compra_asociada}/delete")

@@ -11,15 +11,15 @@
     <form th:action="@{/compras/new/save}" method="post">
         <label class="col-form-label">Orden compra:</label>
             <input class="form-control" type="number" id="ordenCompra"
-            name="ordenCompra" required th:value="${ordenCompra.id_orden_compra}" readonly />
-
+            name="orden_compra_asociada" required th:value="${ordenCompra.id_orden_compra}" readonly />
 
         <label class="col-form-label" for="producto_asociado">Producto:</label>
-        <select class="form-control" id="producto_asociado" name="producto_asociado" required>
+        <select class="form-control" id="producto_asociado" name="productos_id" required>
             <th:block th:each="producto : ${productos}">
                 <option th:value="${producto.codigoBarras}" th:text="${producto.nombre}"></option>
             </th:block>
         </select>
+        
 
         <label class="col-form-label">Cantidad:</label>
         <input class="form-control" type="number" id="cantidad_Prod" name="cantidad_Prod" required/>
@@ -28,11 +28,25 @@
         <input class="form-control" type="number" id="precio_Prod" name="precio_Prod" required/>
 
         <div class="text-center">
-            <input type="submit" value="Guardar" class="btn btn-primary">
+            <input type="submit" onclick="return confirmarAgregarOtro()" value="Guardar" class="btn btn-primary">
             <a th:href="@{/comprasProductos}" class="btn btn-primary">Cancelar</a>
             </div>
+
+        <!--<button type="submit" onclick="return confirmarAgregarOtro()">Guardar</button>-->
         </br>
     </form>
+
+    <script>
+        function confirmarAgregarOtro() {
+            const agregarOtro = confirm("Producto agregado. ¿Deseas agregar otro?");
+            if (agregarOtro) {
+                return true;  // Permite enviar el formulario y volver al mismo
+            } else {
+                window.location.href = "/superandes/comprasProductos";  // Redirige a la lista de compras
+                return false;  // Evita enviar el formulario
+            }
+        }
+    </script>
     </div>
 </body>
 </html>
