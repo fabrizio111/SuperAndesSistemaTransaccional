@@ -202,7 +202,6 @@ public class BodegaController {
 
         model.addAttribute("response", response);
         model.addAttribute("isConsultaRealizada", true);
-
         return "ConsultaIndiceOcup";
     }
 

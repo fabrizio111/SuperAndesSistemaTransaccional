@@ -16,13 +16,23 @@
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="nombre_bodega">Nombre de la Bodega:</label>
-                     
-                        <input type="text" class="form-control" id="nombre_bodega" name="nombreBodega" placeholder="Ingrese el nombre de la Bodega">
+                        <select class="form-control" id="nombre_bodega" name="nombreBodega">
+                            <option value="">Seleccione una Bodega</option>
+                            <th:block th:each="bodega : ${bodegas}">
+                                <option th:value="${bodega.nombre}" th:text="${bodega.nombre}"></option>
+                            </th:block>
+                        </select>
+                        <!--<input type="text" class="form-control" id="nombre_bodega" name="nombreBodega" placeholder="Ingrese el nombre de la Bodega">-->
                     </div>
                     <div class="form-group">
                         <label for="nombre_sucursal">Nombre Sucursal:</label>
-                 
-                        <input type="text" class="form-control" id="nombre_sucursal" name="nombreSucursal" placeholder="Ingrese el nombre de la Sucursal">
+                        <select class="form-control" id="nombre_sucursal" name="nombreSucursal">
+                            <option value="">Seleccione una Sucursal</option>
+                            <th:block th:each="sucursal : ${sucursales}">
+                                <option th:value="${sucursal.nombre}" th:text="${sucursal.nombre}"></option>
+                            </th:block>
+                        </select>
+                        <!--<input type="text" class="form-control" id="nombre_sucursal" name="nombreSucursal" placeholder="Ingrese el nombre de la Sucursal">-->
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary">Buscar</button>

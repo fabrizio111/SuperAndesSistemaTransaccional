@@ -23,9 +23,9 @@ public class Compra {
     // "id_orden_compra")
     // private OrdenCompra ordenCompra;
 
-    // productos fk
-    //@Column(name="productos_id", insertable = false, updatable = false)
-    //private String producto_fk;
+    //productos fk
+    @Column(name="productos_id", insertable = false, updatable = false)
+    private String producto_fk;
 
     public Compra(Producto producto, OrdenCompra ordenCompra, float cantidadProd, float precioProd) {
         this.compraPK = new CompraPK(producto, ordenCompra);
@@ -37,9 +37,9 @@ public class Compra {
         ;
     }
 
-    //public String getProducto_fk() {
-    //    return producto_fk;
-    //}
+    public String getProducto_fk() {
+        return producto_fk;
+    }
 
     public Producto getProducto() {
         return compraPK.getProducto();

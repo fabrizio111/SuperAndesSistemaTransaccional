@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
 import uniandes.edu.co.proyecto.modelo.Producto;
+import uniandes.edu.co.proyecto.repositorio.BodegaRepository;
 import uniandes.edu.co.proyecto.repositorio.CategoriaRepository;
 import uniandes.edu.co.proyecto.repositorio.ProductoRepository;
 import uniandes.edu.co.proyecto.repositorio.SucursalRepository;
@@ -33,6 +34,9 @@ public class ProductoController {
 
     @Autowired
     private SucursalRepository sucursalRepository;
+
+    @Autowired
+    private BodegaRepository bodegaRepository;
 
     @GetMapping("/productos")
     public String productos(Model model,
@@ -181,6 +185,8 @@ public class ProductoController {
         }
 
         model.addAttribute("productosInventarioBodega", productosInventarioBodega);
+        model.addAttribute("sucursales", sucursalRepository.darSucursales());
+        model.addAttribute("bodegas", bodegaRepository.darBodegas());
 
         return "ConsultaInvBodegas";
     }
