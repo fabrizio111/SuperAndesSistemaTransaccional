@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "DemoApplication",
+            "request": "launch",
+            "mainClass": "uniandes.edu.co.demo.DemoApplication",
+            "projectName": "parranderos"
+        },
+        {
+            "type": "java",
             "name": "ProyectoApplication",
             "request": "launch",
             "mainClass": "uniandes.edu.co.proyecto.ProyectoApplication",
