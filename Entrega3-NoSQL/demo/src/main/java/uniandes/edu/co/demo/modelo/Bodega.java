@@ -21,7 +21,7 @@ public class Bodega {
     private String nombre;
     private int tamano;
     private int cantidadMinimaReq;
-    private List<Inventario> inventarios;
+    private List<Inventario> inventario;
     private List<OrdenCompra> ordenesCompra;
 
     public Bodega(String nombre, int tamano, int cantidadMinimaReq) {
@@ -68,11 +68,11 @@ public class Bodega {
     }
 
     public List<Inventario> getInventarios() {
-        return inventarios;
+        return inventario;
     }
 
     public void setInventarios(List<Inventario> inventarios) {
-        this.inventarios = inventarios;
+        this.inventario = inventarios;
     }
 
     public List<OrdenCompra> getOrdenesCompra() {

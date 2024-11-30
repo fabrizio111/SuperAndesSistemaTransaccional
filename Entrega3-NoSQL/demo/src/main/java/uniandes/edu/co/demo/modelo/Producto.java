@@ -11,14 +11,11 @@ import lombok.ToString;
 @ToString
 public class Producto {
 
-    @Id
-
-    private String idProducto;
     private String nombre;
     private Integer costoBodega;
     private float precioUnitario;
     private String presentacion;
-    private String cantidadPresentacion;
+    private Integer cantidadPresentacion;
     private String unidadMedida;
     private String empacado;
     private String fechaExpiracion;
@@ -27,11 +24,10 @@ public class Producto {
     private List<String> bodegas;
     private List<String> sucursales;
 
-    public Producto(String idProducto, String nombre, Integer costoBodega, float precioUnitario, String presentacion,
-            String cantidadPresentacion, String unidadMedida, String empacado, String fechaExpiracion,
+    public Producto(String nombre, Integer costoBodega, float precioUnitario, String presentacion,
+            Integer cantidadPresentacion, String unidadMedida, String empacado, String fechaExpiracion,
             String codigoBarras, List<String> proveedores, List<String> bodegas, List<String> sucursales) {
 
-        this.idProducto = idProducto;
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
@@ -49,14 +45,6 @@ public class Producto {
 
     public Producto() {
         ;
-    }
-
-    public String getIdProducto() {
-        return idProducto;
-    }
-
-    public void setIdProducto(String idProducto) {
-        this.idProducto = idProducto;
     }
 
     public String getCodigoBarras() {
@@ -107,11 +95,11 @@ public class Producto {
         this.presentacion = presentacion;
     }
 
-    public String getCantidadPresentacion() {
+    public Integer getCantidadPresentacion() {
         return cantidadPresentacion;
     }
 
-    public void setCantidadPresentacion(String cantidadPresentacion) {
+    public void setCantidadPresentacion(Integer cantidadPresentacion) {
         this.cantidadPresentacion = cantidadPresentacion;
     }
 

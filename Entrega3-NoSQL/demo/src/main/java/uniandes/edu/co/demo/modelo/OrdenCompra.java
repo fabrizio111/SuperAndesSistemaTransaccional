@@ -18,10 +18,10 @@ public class OrdenCompra {
     private LocalDate fecha_entrega;
     private Enumeraciones.EstadosOrden estado;
     private List<Detalle> detalle;
-    private List<String> proveedor;
+    private String proveedor;
 
     public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_esperada, LocalDate fecha_entrega,
-            Enumeraciones.EstadosOrden estado, List<Detalle> detalle, List<String> proveedor) {
+            Enumeraciones.EstadosOrden estado, List<Detalle> detalle, String proveedor) {
         this.id_orden_compra = id_orden_compra;
         this.fecha_creacion = fecha_creacion;
         this.fecha_esperada = fecha_esperada;
@@ -43,11 +43,11 @@ public class OrdenCompra {
         this.detalle = detalle;
     }
 
-    public List<String> getProveedor() {
+    public String getProveedor() {
         return proveedor;
     }
 
-    public void setProveedor(List<String> proveedor) {
+    public void setProveedor(String proveedor) {
         this.proveedor = proveedor;
     }
 
