@@ -5,40 +5,27 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.ToString;
 
-@Document(collection = "compras")
+@Document(collection = "detalles")
 @ToString
-public class Compra {
+public class Detalle {
 
     @Id
-    private CompraPK compraPK;
+    private Producto nombreProducto;
     private float cantidadProd;
     private float precioProd;
-    private String producto_fk;
 
-    public Compra(Producto producto, OrdenCompra ordenCompra, float cantidadProd, float precioProd) {
-        this.compraPK = new CompraPK(producto, ordenCompra);
+    public Detalle(Producto nombreProducto, float cantidadProd, float precioProd) {
+        this.nombreProducto = nombreProducto;
         this.cantidadProd = cantidadProd;
         this.precioProd = precioProd;
     }
 
-    public Compra() {
+    public Detalle() {
         ;
     }
 
-    public String getProducto_fk() {
-        return producto_fk;
-    }
-
-    public Producto getProducto() {
-        return compraPK.getProducto();
-    }
-
-    public CompraPK getCompraPK() {
-        return compraPK;
-    }
-
-    public void setCompraPK(CompraPK compraPK) {
-        this.compraPK = compraPK;
+    public Producto getNombreProducto() {
+        return nombreProducto;
     }
 
     public float getCantidadProd() {

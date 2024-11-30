@@ -20,14 +20,12 @@ public class Bodega {
     private int idBodega;
     private String nombre;
     private int tamano;
-    private int capacidadTotal;
-    private List<OrdenCompra> ordenesCompra;
-    // private List<Inventario> inventario;
+    private int cantidadMinimaReq;
 
-    public Bodega(String nombre, int tamano, int capacidadTotal) {
+    public Bodega(String nombre, int tamano, int cantidadMinimaReq) {
         this.nombre = nombre;
         this.tamano = tamano;
-        this.capacidadTotal = capacidadTotal;
+        this.cantidadMinimaReq = cantidadMinimaReq;
 
     }
 
@@ -59,12 +57,12 @@ public class Bodega {
         this.tamano = tamano;
     }
 
-    public int getCapacidadTotal() {
-        return capacidadTotal;
+    public int getCantidadMinimaReq() {
+        return cantidadMinimaReq;
     }
 
-    public void setCapacidadTotal(int capacidadTotal) {
-        this.capacidadTotal = capacidadTotal;
+    public void setCantidadMinimaReq(int cantidadMinimaReq) {
+        this.cantidadMinimaReq = cantidadMinimaReq;
     }
 
 }

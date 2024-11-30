@@ -12,21 +12,30 @@ import lombok.ToString;
 public class OrdenCompra {
 
     @Id
-
     private int id_orden_compra;
     private LocalDate fecha_creacion;
+    private LocalDate fecha_esperada;
     private LocalDate fecha_entrega;
     private Enumeraciones.EstadosOrden estado;
-    private List<Compra> compras;
+    private List<Detalle> detalle;
 
-    public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_entrega,
-            Enumeraciones.EstadosOrden estado, List<Compra> compras) {
+    public OrdenCompra(int id_orden_compra, LocalDate fecha_creacion, LocalDate fecha_esperada, LocalDate fecha_entrega,
+            Enumeraciones.EstadosOrden estado, List<Detalle> detalle) {
         this.id_orden_compra = id_orden_compra;
         this.fecha_creacion = fecha_creacion;
+        this.fecha_esperada = fecha_esperada;
         this.fecha_entrega = fecha_entrega;
         this.estado = estado;
-        this.compras = compras;
+        this.detalle = detalle;
 
+    }
+
+    public OrdenCompra() {
+        ;
+    }
+
+    public List<Detalle> getDetalle() {
+        return detalle;
     }
 
     public int getId() {
@@ -53,6 +62,14 @@ public class OrdenCompra {
         this.fecha_entrega = fecha_entrega;
     }
 
+    public LocalDate getFecha_esperada() {
+        return fecha_esperada;
+    }
+
+    public void setFecha_esperada(LocalDate fecha_esperada) {
+        this.fecha_esperada = fecha_esperada;
+    }
+
     public Enumeraciones.EstadosOrden getEstado() {
         return estado;
     }
@@ -63,18 +80,6 @@ public class OrdenCompra {
 
     public int getId_orden_compra() {
         return id_orden_compra;
-    }
-
-    public List<Producto> getProductos() {
-        return compras.stream().map(compra -> compra.getCompraPK().getProducto()).toList();
-    }
-
-    public List<Compra> getCompras() {
-        return compras;
-    }
-
-    public void setCompras(List<Compra> compras) {
-        this.compras = compras;
     }
 
 }

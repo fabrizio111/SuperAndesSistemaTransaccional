@@ -1,5 +1,7 @@
 package uniandes.edu.co.demo.modelo;
 
+import java.util.List;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -10,23 +12,38 @@ import lombok.ToString;
 public class Producto {
 
     @Id
-    private String codigoBarras;
+
     private String nombre;
     private Integer costoBodega;
     private float precioUnitario;
-    private float espacioOcupado;
-    private float pesoOcupado;
+    private String presentacion;
+    private String cantidadPresentacion;
+    private String unidadMedida;
+    private String empacado;
     private String fechaExpiracion;
+    private String codigoBarras;
+    private List<String> proveedores;
+    private List<String> bodegas;
+    private List<String> sucursales;
+    private Boolean perecedero;
 
-    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, float espacioOcupado,
-            float pesoOcupado, String fechaExpiracion) {
+    public Producto(String nombre, Integer costoBodega, float precioUnitario, String presentacion,
+            String cantidadPresentacion, String unidadMedida, String empacado, String fechaExpiracion,
+            String codigoBarras, List<String> proveedores, List<String> bodegas, List<String> sucursales,
+            Boolean perecedero) {
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
-        this.espacioOcupado = espacioOcupado;
-        this.pesoOcupado = pesoOcupado;
+        this.presentacion = presentacion;
+        this.cantidadPresentacion = cantidadPresentacion;
+        this.unidadMedida = unidadMedida;
+        this.empacado = empacado;
         this.fechaExpiracion = fechaExpiracion;
-
+        this.codigoBarras = codigoBarras;
+        this.proveedores = proveedores;
+        this.bodegas = bodegas;
+        this.sucursales = sucursales;
+        this.perecedero = perecedero;
     }
 
     public Producto() {
@@ -65,28 +82,76 @@ public class Producto {
         this.precioUnitario = precioUnitario;
     }
 
-    public float getEspacioOcupado() {
-        return espacioOcupado;
-    }
-
-    public void setEspacioOcupado(float espacioOcupado) {
-        this.espacioOcupado = espacioOcupado;
-    }
-
-    public float getPesoOcupado() {
-        return pesoOcupado;
-    }
-
-    public void setPesoOcupado(float pesoOcupado) {
-        this.pesoOcupado = pesoOcupado;
-    }
-
     public String getFechaExpiracion() {
         return fechaExpiracion;
     }
 
     public void setFechaExpiracion(String fechaExpiracion) {
         this.fechaExpiracion = fechaExpiracion;
+    }
+
+    public String getPresentacion() {
+        return presentacion;
+    }
+
+    public void setPresentacion(String presentacion) {
+        this.presentacion = presentacion;
+    }
+
+    public String getCantidadPresentacion() {
+        return cantidadPresentacion;
+    }
+
+    public void setCantidadPresentacion(String cantidadPresentacion) {
+        this.cantidadPresentacion = cantidadPresentacion;
+    }
+
+    public String getUnidadMedida() {
+        return unidadMedida;
+    }
+
+    public void setUnidadMedida(String unidadMedida) {
+        this.unidadMedida = unidadMedida;
+    }
+
+    public String getEmpacado() {
+        return empacado;
+    }
+
+    public void setEmpacado(String empacado) {
+        this.empacado = empacado;
+    }
+
+    public List<String> getProveedores() {
+        return proveedores;
+    }
+
+    public void setProveedores(List<String> proveedores) {
+        this.proveedores = proveedores;
+    }
+
+    public List<String> getBodegas() {
+        return bodegas;
+    }
+
+    public void setBodegas(List<String> bodegas) {
+        this.bodegas = bodegas;
+    }
+
+    public List<String> getSucursales() {
+        return sucursales;
+    }
+
+    public void setSucursales(List<String> sucursales) {
+        this.sucursales = sucursales;
+    }
+
+    public Boolean getPerecedero() {
+        return perecedero;
+    }
+
+    public void setPerecedero(Boolean perecedero) {
+        this.perecedero = perecedero;
     }
 
 }
