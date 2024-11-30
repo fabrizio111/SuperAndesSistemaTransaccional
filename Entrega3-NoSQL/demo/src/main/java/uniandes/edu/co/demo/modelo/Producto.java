@@ -26,12 +26,10 @@ public class Producto {
     private List<String> proveedores;
     private List<String> bodegas;
     private List<String> sucursales;
-    private Boolean perecedero;
 
     public Producto(String idProducto, String nombre, Integer costoBodega, float precioUnitario, String presentacion,
             String cantidadPresentacion, String unidadMedida, String empacado, String fechaExpiracion,
-            String codigoBarras, List<String> proveedores, List<String> bodegas, List<String> sucursales,
-            Boolean perecedero) {
+            String codigoBarras, List<String> proveedores, List<String> bodegas, List<String> sucursales) {
 
         this.idProducto = idProducto;
         this.nombre = nombre;
@@ -46,7 +44,7 @@ public class Producto {
         this.proveedores = proveedores;
         this.bodegas = bodegas;
         this.sucursales = sucursales;
-        this.perecedero = perecedero;
+
     }
 
     public Producto() {
@@ -155,14 +153,6 @@ public class Producto {
 
     public void setSucursales(List<String> sucursales) {
         this.sucursales = sucursales;
-    }
-
-    public Boolean getPerecedero() {
-        return perecedero;
-    }
-
-    public void setPerecedero(Boolean perecedero) {
-        this.perecedero = perecedero;
     }
 
 }

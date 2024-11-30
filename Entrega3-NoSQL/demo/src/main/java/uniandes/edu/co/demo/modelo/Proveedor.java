@@ -1,5 +1,7 @@
 package uniandes.edu.co.demo.modelo;
 
+import java.util.List;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -15,6 +17,7 @@ public class Proveedor {
     private String direccion;
     private String nombreContacto;
     private String telefonoContacto;
+    private List<String> productos;
 
     public Proveedor(int NIT, String nombre, String direccion, String nombreContacto, String telefonoContacto) {
         this.nombre = nombre;
@@ -66,6 +69,14 @@ public class Proveedor {
 
     public void setTelefonoContacto(String telefonoContacto) {
         this.telefonoContacto = telefonoContacto;
+    }
+
+    public List<String> getProductos() {
+        return productos;
+    }
+
+    public void setProductos(List<String> productos) {
+        this.productos = productos;
     }
 
 }

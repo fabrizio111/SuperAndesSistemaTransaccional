@@ -11,11 +11,11 @@ public class Inventario {
 
     @Id
     private Producto nomProducto;
-    private float cantidadProd;
-    private float costoPromedio;
+    private Integer cantidadProd;
+    private Integer costoPromedio;
     private Integer puntoReOrden;
 
-    public Inventario(Producto nomProducto, float cantidadProd, float costoPromedio, Integer puntoReOrden) {
+    public Inventario(Producto nomProducto, Integer cantidadProd, Integer costoPromedio, Integer puntoReOrden) {
 
         this.nomProducto = nomProducto;
         this.cantidadProd = cantidadProd;
@@ -39,7 +39,7 @@ public class Inventario {
         return costoPromedio;
     }
 
-    public void setCostoPromedio(float costoPromedio) {
+    public void setCostoPromedio(Integer costoPromedio) {
         this.costoPromedio = costoPromedio;
     }
 
@@ -55,7 +55,7 @@ public class Inventario {
         return cantidadProd;
     }
 
-    public void setCantidadProd(float cantidadProd) {
+    public void setCantidadProd(Integer cantidadProd) {
         this.cantidadProd = cantidadProd;
     }
 

@@ -11,52 +11,74 @@ import lombok.ToString;
 @ToString
 public class Categoria {
     @Id
-    private int Codigo;
-    private String Nombre;
-    private String Descripcion;
-    private String Almacenamiento;
+    private int codigo;
+    private String nombre;
+    private String descripcion;
+    private String almacenamiento;
+    private Boolean perecedero;
     private List<Producto> productos;
 
-    public Categoria(int codigo, String nombre, String descripcion, String almacenamiento) {
-        Nombre = nombre;
-        Descripcion = descripcion;
-        Almacenamiento = almacenamiento;
+    public Categoria(int codigo, String nombre, String descripcion, String almacenamiento, Boolean perecedero,
+            List<Producto> productos) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.almacenamiento = almacenamiento;
+        this.perecedero = perecedero;
+        this.productos = productos;
+
     }
 
     public Categoria() {
         ;
     }
 
-    public Integer getCodigo() {
-        return Codigo;
+    public int getCodigo() {
+        return codigo;
     }
 
-    public void setCodigo(Integer codigo) {
-        Codigo = codigo;
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
     }
 
     public String getNombre() {
-        return Nombre;
+        return nombre;
     }
 
     public void setNombre(String nombre) {
-        Nombre = nombre;
+        this.nombre = nombre;
     }
 
     public String getDescripcion() {
-        return Descripcion;
+        return descripcion;
     }
 
     public void setDescripcion(String descripcion) {
-        Descripcion = descripcion;
+        this.descripcion = descripcion;
     }
 
     public String getAlmacenamiento() {
-        return Almacenamiento;
+        return almacenamiento;
     }
 
     public void setAlmacenamiento(String almacenamiento) {
-        Almacenamiento = almacenamiento;
+        this.almacenamiento = almacenamiento;
+    }
+
+    public Boolean getPerecedero() {
+        return perecedero;
+    }
+
+    public void setPerecedero(Boolean perecedero) {
+        this.perecedero = perecedero;
+    }
+
+    public List<Producto> getProductos() {
+        return productos;
+    }
+
+    public void setProductos(List<Producto> productos) {
+        this.productos = productos;
     }
 
 }

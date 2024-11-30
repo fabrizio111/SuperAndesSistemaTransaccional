@@ -11,10 +11,10 @@ public class Detalle {
 
     @Id
     private Producto nombreProducto;
-    private float cantidadProd;
-    private float precioProd;
+    private Integer cantidadProd;
+    private Integer precioProd;
 
-    public Detalle(Producto nombreProducto, float cantidadProd, float precioProd) {
+    public Detalle(Producto nombreProducto, Integer cantidadProd, Integer precioProd) {
         this.nombreProducto = nombreProducto;
         this.cantidadProd = cantidadProd;
         this.precioProd = precioProd;
@@ -32,7 +32,7 @@ public class Detalle {
         return cantidadProd;
     }
 
-    public void setCantidadProd(float cantidadProd) {
+    public void setCantidadProd(Integer cantidadProd) {
         this.cantidadProd = cantidadProd;
     }
 
@@ -40,7 +40,7 @@ public class Detalle {
         return precioProd;
     }
 
-    public void setPrecioProd(float precioProd) {
+    public void setPrecioProd(Integer precioProd) {
         this.precioProd = precioProd;
     }
 
