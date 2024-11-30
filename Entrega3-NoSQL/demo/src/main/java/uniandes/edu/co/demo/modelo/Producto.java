@@ -1,0 +1,92 @@
+package uniandes.edu.co.demo.modelo;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.ToString;
+
+@Document(collection = "productos")
+@ToString
+public class Producto {
+
+    @Id
+    private String codigoBarras;
+    private String nombre;
+    private Integer costoBodega;
+    private float precioUnitario;
+    private float espacioOcupado;
+    private float pesoOcupado;
+    private String fechaExpiracion;
+
+    public Producto(String codigoBarras, String nombre, Integer costoBodega, float precioUnitario, float espacioOcupado,
+            float pesoOcupado, String fechaExpiracion) {
+        this.nombre = nombre;
+        this.costoBodega = costoBodega;
+        this.precioUnitario = precioUnitario;
+        this.espacioOcupado = espacioOcupado;
+        this.pesoOcupado = pesoOcupado;
+        this.fechaExpiracion = fechaExpiracion;
+
+    }
+
+    public Producto() {
+        ;
+    }
+
+    public String getCodigoBarras() {
+        return codigoBarras;
+    }
+
+    public void setCodigoBarras(String codigoBarras) {
+        this.codigoBarras = codigoBarras;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public Integer getCostoBodega() {
+        return costoBodega;
+    }
+
+    public void setCostoBodega(Integer costoBodega) {
+        this.costoBodega = costoBodega;
+    }
+
+    public double getPrecioUnitario() {
+        return precioUnitario;
+    }
+
+    public void setPrecioUnitario(float precioUnitario) {
+        this.precioUnitario = precioUnitario;
+    }
+
+    public float getEspacioOcupado() {
+        return espacioOcupado;
+    }
+
+    public void setEspacioOcupado(float espacioOcupado) {
+        this.espacioOcupado = espacioOcupado;
+    }
+
+    public float getPesoOcupado() {
+        return pesoOcupado;
+    }
+
+    public void setPesoOcupado(float pesoOcupado) {
+        this.pesoOcupado = pesoOcupado;
+    }
+
+    public String getFechaExpiracion() {
+        return fechaExpiracion;
+    }
+
+    public void setFechaExpiracion(String fechaExpiracion) {
+        this.fechaExpiracion = fechaExpiracion;
+    }
+
+}
