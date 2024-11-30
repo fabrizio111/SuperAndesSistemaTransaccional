@@ -19,8 +19,6 @@ public class Sucursal {
     private String telefono;
     private String ciudadUbicada;
     private List<Bodega> bodegas;
-    private List<Inventario> inventarios;
-    private List<OrdenCompra> ordenesCompra;
 
     public Sucursal(Integer idSucursal, String nombre, int tamano, String direccion, String telefono,
             String ciudadUbicada) {
@@ -90,22 +88,6 @@ public class Sucursal {
 
     public void setBodegas(List<Bodega> bodegas) {
         this.bodegas = bodegas;
-    }
-
-    public List<Inventario> getInventarios() {
-        return inventarios;
-    }
-
-    public void setInventarios(List<Inventario> inventarios) {
-        this.inventarios = inventarios;
-    }
-
-    public List<OrdenCompra> getOrdenesCompra() {
-        return ordenesCompra;
-    }
-
-    public void setOrdenesCompra(List<OrdenCompra> ordenesCompra) {
-        this.ordenesCompra = ordenesCompra;
     }
 
 }

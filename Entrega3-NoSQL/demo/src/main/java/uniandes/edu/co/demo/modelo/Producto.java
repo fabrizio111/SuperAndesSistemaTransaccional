@@ -13,6 +13,7 @@ public class Producto {
 
     @Id
 
+    private String idProducto;
     private String nombre;
     private Integer costoBodega;
     private float precioUnitario;
@@ -27,10 +28,12 @@ public class Producto {
     private List<String> sucursales;
     private Boolean perecedero;
 
-    public Producto(String nombre, Integer costoBodega, float precioUnitario, String presentacion,
+    public Producto(String idProducto, String nombre, Integer costoBodega, float precioUnitario, String presentacion,
             String cantidadPresentacion, String unidadMedida, String empacado, String fechaExpiracion,
             String codigoBarras, List<String> proveedores, List<String> bodegas, List<String> sucursales,
             Boolean perecedero) {
+
+        this.idProducto = idProducto;
         this.nombre = nombre;
         this.costoBodega = costoBodega;
         this.precioUnitario = precioUnitario;
@@ -48,6 +51,14 @@ public class Producto {
 
     public Producto() {
         ;
+    }
+
+    public String getIdProducto() {
+        return idProducto;
+    }
+
+    public void setIdProducto(String idProducto) {
+        this.idProducto = idProducto;
     }
 
     public String getCodigoBarras() {
