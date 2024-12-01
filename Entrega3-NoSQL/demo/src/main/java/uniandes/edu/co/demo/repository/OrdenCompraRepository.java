@@ -34,7 +34,7 @@ public interface OrdenCompraRepository extends MongoRepository<OrdenCompra, Inte
     @Update("{ $set: { fecha_creacion: ?1, fecha_esperada: ?2, fecha_entrega: ?3, estado: ?4, detalle: ?5, proveedor: ?6 }}")
     void actualizarOrdenCompra(int idOrdenCompra, LocalDate fecha_creacion, LocalDate fecha_esperada,
             LocalDate fecha_entrega,
-            Enumeraciones.EstadosOrden estado, List<Detalle> detalle, List<String> proveedor);
+            Enumeraciones.EstadosOrden estado, List<Detalle> detalle, String proveedor);
 
     // Eliminar una orden de compra por su ID
     @Query(value = "{_id: ?0}", delete = true)

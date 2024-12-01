@@ -29,7 +29,7 @@ public interface ProductoRepository extends MongoRepository<Producto, Integer> {
     // Actualizar un producto por su ID
     @Query("{ _id: ?0 }")
     @Update("{ $set: { nombre: ?1, costoBodega: ?2, precioUnitario: ?3, presentacion: ?4, cantidadPresentacion: ?5, unidadMedida: ?6, empacado: ?7, fechaExpiracion: ?8, codigoBarras: ?9, proveedor; ?10, bodega: ?11, sucursal: ?12 }}")
-    void actualizarProducto(int idProducto, String nombre, Integer costoBodega, Integer precioUnitario,
+    void actualizarProducto(int idProducto, String nombre, Integer costoBodega, Double precioUnitario,
             String presentacion, Integer cantidadPresentacion, String unidadMedida, String empacado,
             String fechaExpiracion, String codigoBarras, List<String> proveedor, List<String> bodega,
             List<String> sucursal);

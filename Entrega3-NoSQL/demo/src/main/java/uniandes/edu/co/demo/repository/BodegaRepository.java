@@ -34,7 +34,7 @@ public interface BodegaRepository extends MongoRepository<Bodega, Integer> {
 
         // Eliminar un bodega por su ID
         @Query(value = "{_id: ?0}", delete = true)
-        void eliminarBarPorId(int idBodega);
+        void eliminarBodegaPorId(int idBodega);
 
         // Obtener todas las ordenes de compra de una bodega por su ID
         @Query(value = "{_id: ?0}", fields = "{ 'inventarios': 1 }")
